@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FluidChat Design System · NodeKAT</title>
+  <meta name="theme-color" content="#1e2125" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       FluidChat tokens — copied from apps/web/src/styles/tokens/*.css
+       Dark default :root, .dark · Light [data-theme="light"] · Compact [data-density="compact"]
+       ===================================================================== */
+    :root, .dark {
+      --brand-color-primary: #59b9de;
+      --brand-color-primary-bg: #1f333f;
+      --brand-color-primary-bg-hover: #25485a;
+      --brand-color-primary-border: #335766;
+      --brand-color-primary-border-hover: #3d7287;
+      --brand-color-primary-hover: #81d0e9;
+      --brand-color-primary-active: #4b95b3;
+      --brand-color-primary-text: #d8f3f8;
+      --brand-color-success: #53c398;
+      --brand-color-success-bg: #1f3633;
+      --brand-color-success-border: #315a4e;
+      --brand-color-success-hover: #7dd9b1;
+      --brand-color-success-active: #469d7d;
+      --brand-color-warning: #dda331;
+      --brand-color-warning-bg: #392f1f;
+      --brand-color-warning-border: #624f29;
+      --brand-color-warning-hover: #e9bc57;
+      --brand-color-warning-active: #b0842e;
+      --brand-color-error: #db6864;
+      --brand-color-error-bg: #382327;
+      --brand-color-error-border: #613a3b;
+      --brand-color-error-hover: #e9938d;
+      --brand-color-error-active: #ae5755;
+      --brand-color-info: #59b9de;
+      --brand-color-info-bg: #1f333f;
+      --brand-color-info-border: #335766;
+      --brand-color-link: #59b9de;
+      --brand-color-link-hover: #81d0e9;
+      --brand-color-link-active: #4b95b3;
+      --brand-color-text: #d7d9dc;
+      --brand-color-text-secondary: #acaeb1;
+      --brand-color-text-tertiary: #808386;
+      --brand-color-text-quaternary: #55575b;
+      --brand-color-fill: #45484c;
+      --brand-color-fill-secondary: #383b3f;
+      --brand-color-fill-tertiary: #2f3236;
+      --brand-color-fill-quaternary: #272a2e;
+      --brand-color-bg-layout: #272a2e;
+      --brand-color-bg-container: #1e2125;
+      --brand-color-bg-elevated: #2f3236;
+      --brand-color-border: #45484c;
+      --brand-color-border-secondary: #383b3f;
+      --brand-primary-palette-1: #1f333f;
+      --brand-primary-palette-2: #25485a;
+      --brand-primary-palette-3: #335766;
+      --brand-primary-palette-4: #3d7287;
+      --brand-primary-palette-5: #4b95b3;
+      --brand-primary-palette-6: #59b9de;
+      --brand-primary-palette-7: #81d0e9;
+      --brand-primary-palette-8: #ade6f4;
+      --brand-primary-palette-9: #d8f3f8;
+      --brand-primary-palette-10: #ecf9fb;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --brand-color-primary: #3d7287;
+      --brand-color-primary-hover: #4b95b3;
+      --brand-color-primary-active: #335766;
+      --brand-color-primary-bg: #ecf9fb;
+      --brand-color-primary-bg-hover: #d8f3f8;
+      --brand-color-primary-border: #81d0e9;
+      --brand-color-primary-border-hover: #ade6f4;
+      --brand-color-primary-text: #1f333f;
+      --brand-color-success: #267a5e;
+      --brand-color-success-bg: #e6f4ee;
+      --brand-color-success-border: #9fd4c0;
+      --brand-color-success-hover: #1d6349;
+      --brand-color-success-active: #14503c;
+      --brand-color-warning: #8a6410;
+      --brand-color-warning-bg: #faf3e0;
+      --brand-color-warning-border: #e3cd96;
+      --brand-color-warning-hover: #6e4f0c;
+      --brand-color-warning-active: #523a08;
+      --brand-color-error: #b93a36;
+      --brand-color-error-bg: #fbe9e8;
+      --brand-color-error-border: #efb3b1;
+      --brand-color-error-hover: #962c29;
+      --brand-color-error-active: #7a2320;
+      --brand-color-info: #3d7287;
+      --brand-color-info-bg: #ecf9fb;
+      --brand-color-info-border: #81d0e9;
+      --brand-color-link: #3d7287;
+      --brand-color-link-hover: #335766;
+      --brand-color-link-active: #25485a;
+      --brand-color-text: #33363b;
+      --brand-color-text-secondary: #55575b;
+      --brand-color-text-tertiary: #808386;
+      --brand-color-text-quaternary: #a6a9ad;
+      --brand-color-fill: #c8cbcf;
+      --brand-color-fill-secondary: #d6d9dc;
+      --brand-color-fill-tertiary: #e3e6e9;
+      --brand-color-fill-quaternary: #edeff1;
+      --brand-color-bg-layout: #f1f5f9;
+      --brand-color-bg-container: #f8fafc;
+      --brand-color-bg-elevated: #ffffff;
+      --brand-color-border: #c6c9cd;
+      --brand-color-border-secondary: #dcdfe3;
+    }
+
+    :root {
+      color-scheme: dark;
+      --brand-font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --brand-font-family-accent: 'Audiowide', 'Montserrat', cursive;
+      --brand-font-family-code: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      --brand-font-size: 16px;
+      --brand-font-size-sm: 14px;
+      --brand-font-size-lg: 20px;
+      --brand-font-size-xl: 24px;
+      --brand-font-size-heading-1: 44px;
+      --brand-font-size-heading-2: 36px;
+      --brand-font-size-heading-3: 30px;
+      --brand-font-size-heading-4: 24px;
+      --brand-font-size-heading-5: 20px;
+      --brand-line-height: 1.5;
+      --brand-line-height-heading: 1.2222222222222223;
+      --brand-font-weight-strong: 600;
+      --brand-size-xxs: 4px;
+      --brand-size-xs: 8px;
+      --brand-size-sm: 12px;
+      --brand-size: 16px;
+      --brand-size-md: 20px;
+      --brand-size-lg: 24px;
+      --brand-size-xl: 32px;
+      --brand-size-xxl: 48px;
+      --brand-border-radius-xs: 3px;
+      --brand-border-radius-sm: 7px;
+      --brand-border-radius: 10px;
+      --brand-border-radius-lg: 12px;
+      --brand-line-width: 1px;
+      --brand-control-height-xs: 20px;
+      --brand-control-height-sm: 30px;
+      --brand-control-height: 40px;
+      --brand-control-height-lg: 50px;
+      --brand-motion-duration-fast: 0.1s;
+      --brand-motion-duration-mid: 0.2s;
+      --brand-motion-duration-slow: 0.3s;
+      --brand-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+      --brand-motion-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    [data-density="compact"] {
+      --brand-size-xs: 8px;
+      --brand-size-sm: 8px;
+      --brand-size: 12px;
+      --brand-size-md: 16px;
+      --brand-size-lg: 16px;
+      --brand-size-xl: 24px;
+      --brand-size-xxl: 32px;
+      --brand-control-height-xs: 14px;
+      --brand-control-height-sm: 21px;
+      --brand-control-height: 28px;
+      --brand-control-height-lg: 35px;
+    }
+
+    /* =====================================================================
+       Base
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { height: 100%; -webkit-text-size-adjust: 100%; scrollbar-color: var(--brand-color-fill) var(--brand-color-bg-layout); }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--brand-color-bg-layout);
+      color: var(--brand-color-text);
+      font-family: var(--brand-font-family);
+      font-size: var(--brand-font-size);
+      line-height: var(--brand-line-height);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--brand-color-text); font-weight: var(--brand-font-weight-strong); line-height: var(--brand-line-height-heading); }
+    h1 { font-size: var(--brand-font-size-heading-1); }
+    h2 { font-size: var(--brand-font-size-heading-2); }
+    h3 { font-size: var(--brand-font-size-heading-3); }
+    h4 { font-size: var(--brand-font-size-heading-4); }
+    h5 { font-size: var(--brand-font-size-heading-5); }
+    h6 { font-size: var(--brand-font-size); }
+    p { margin: 0; }
+    a { color: var(--brand-color-link); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--brand-color-link-hover); }
+    button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+    button { cursor: pointer; }
+    button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; }
+    ::placeholder { color: var(--brand-color-text-secondary); }
+    code, pre, kbd, samp { font-family: var(--brand-font-family-code); }
+    :focus-visible { outline: 2px solid var(--brand-color-primary); outline-offset: 2px; }
+    ::selection { background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); }
+    [hidden] { display: none !important; }
+
+    /* =====================================================================
+       App component primitives (actual FluidChat class names)
+       ===================================================================== */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .lockup { display: inline-flex; align-items: center; gap: var(--brand-size-xs); }
+    .cat-glyph { display: block; flex: 0 0 auto; color: #00a8ff; }
+    .wordmark { font-family: var(--brand-font-family-accent); font-weight: 400; font-size: var(--brand-font-size-lg); line-height: 1; letter-spacing: 0.01em; color: #38bdf8; }
+    .kicker { margin: 0 0 var(--brand-size-sm); font-family: var(--brand-font-family-accent); font-size: var(--brand-font-size-sm); letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-color-primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--brand-size-xs);
+      min-height: var(--brand-control-height); padding: 0 var(--brand-size-md);
+      border: var(--brand-line-width) solid transparent; border-radius: var(--brand-border-radius);
+      font-family: var(--brand-font-family); font-size: var(--brand-font-size-sm); font-weight: 600; line-height: 1;
+      text-decoration: none; white-space: nowrap;
+      transition: background var(--brand-motion-duration-mid) var(--brand-motion-ease-in-out), border-color var(--brand-motion-duration-mid) var(--brand-motion-ease-in-out), color var(--brand-motion-duration-mid) var(--brand-motion-ease-in-out);
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--brand-color-primary); color: var(--brand-color-primary-bg); border-color: var(--brand-color-primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-color-primary-hover); border-color: var(--brand-color-primary-hover); }
+    [data-theme="light"] .btn-primary:hover:not(:disabled) { background: var(--brand-color-primary-active); border-color: var(--brand-color-primary-active); }
+    .btn-secondary { background: var(--brand-color-fill-tertiary); color: var(--brand-color-text); border-color: var(--brand-color-border-secondary); }
+    .btn-secondary:hover:not(:disabled) { background: var(--brand-color-fill-secondary); border-color: var(--brand-color-border); }
+    .btn-ghost { background: transparent; color: var(--brand-color-text-secondary); border-color: transparent; }
+    .btn-ghost:hover:not(:disabled) { background: var(--brand-color-fill-tertiary); color: var(--brand-color-text); }
+    .btn-danger { background: var(--brand-color-error); color: var(--brand-color-bg-container); border-color: var(--brand-color-error); }
+    .btn-danger:hover:not(:disabled) { background: var(--brand-color-error-hover); border-color: var(--brand-color-error-hover); }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: var(--brand-line-width) solid transparent; border-radius: var(--brand-border-radius-sm); background: transparent; color: var(--brand-color-text-secondary); }
+    .icon-btn:hover { background: var(--brand-color-fill-tertiary); color: var(--brand-color-text); }
+
+    .field { display: flex; flex-direction: column; gap: var(--brand-size-xxs); margin-bottom: var(--brand-size); }
+    .field-label { display: flex; align-items: baseline; justify-content: space-between; gap: var(--brand-size-sm); font-size: var(--brand-font-size-sm); font-weight: 600; color: var(--brand-color-text); }
+    .field-label-hint { font-weight: 400; color: var(--brand-color-text-secondary); }
+    .field-input { width: 100%; min-height: var(--brand-control-height-lg); padding: 0 var(--brand-size); background: var(--brand-color-bg-container); color: var(--brand-color-text); border: var(--brand-line-width) solid var(--brand-color-border); border-radius: var(--brand-border-radius); }
+    .field-input[aria-invalid="true"] { border-color: var(--brand-color-error); }
+    .field-input:disabled { background: var(--brand-color-fill-quaternary); color: var(--brand-color-text-secondary); }
+    .field-error { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--brand-color-error); font-size: var(--brand-font-size-sm); }
+    .field-hint { margin: 0; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); }
+
+    .banner { display: flex; align-items: flex-start; gap: var(--brand-size-sm); padding: var(--brand-size-sm) var(--brand-size); border: var(--brand-line-width) solid; border-radius: var(--brand-border-radius); font-size: var(--brand-font-size-sm); }
+    .banner-icon { flex: 0 0 auto; margin-top: 2px; }
+    .banner-body { flex: 1 1 auto; min-width: 0; }
+    .banner-title { margin: 0; font-weight: 600; color: var(--brand-color-text); }
+    .banner-text { margin-top: 2px; color: var(--brand-color-text-secondary); }
+    .banner-reference { margin-top: 4px; color: var(--brand-color-text-secondary); font-variant-numeric: tabular-nums; }
+    .banner-action { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: var(--brand-size-xs); }
+    .banner-error { background: var(--brand-color-error-bg); border-color: var(--brand-color-error-border); }
+    .banner-error .banner-icon { color: var(--brand-color-error); }
+    .banner-warning { background: var(--brand-color-warning-bg); border-color: var(--brand-color-warning-border); }
+    .banner-warning .banner-icon { color: var(--brand-color-warning); }
+    .banner-info { background: var(--brand-color-info-bg); border-color: var(--brand-color-info-border); }
+    .banner-info .banner-icon { color: var(--brand-color-info); }
+    .banner-success { background: var(--brand-color-success-bg); border-color: var(--brand-color-success-border); }
+    .banner-success .banner-icon { color: var(--brand-color-success); }
+
+    .modal-overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: var(--brand-size); }
+    .modal-overlay::before { content: ''; position: absolute; inset: 0; background: var(--brand-color-bg-layout); opacity: 0.8; }
+    .modal { position: relative; width: 100%; max-width: 560px; max-height: calc(100dvh - var(--brand-size-xxl)); overflow: auto; background: var(--brand-color-bg-elevated); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius-lg); box-shadow: 0 24px 60px var(--brand-color-fill-quaternary); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: var(--brand-size); padding: var(--brand-size) var(--brand-size-lg); border-bottom: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .modal-title { font-size: var(--brand-font-size-lg); }
+    .modal-body { display: flex; flex-direction: column; gap: var(--brand-size); padding: var(--brand-size-lg); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: var(--brand-size-xs); }
+
+    .toast { display: flex; align-items: flex-start; gap: var(--brand-size-xs); padding: var(--brand-size-sm) var(--brand-size); background: var(--brand-color-bg-elevated); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius); box-shadow: 0 12px 30px var(--brand-color-fill-quaternary); }
+    .toast-error { background: var(--brand-color-error-bg); border-color: var(--brand-color-error-border); }
+    .toast-error .toast-icon { color: var(--brand-color-error); }
+    .toast-warning { background: var(--brand-color-warning-bg); border-color: var(--brand-color-warning-border); }
+    .toast-warning .toast-icon { color: var(--brand-color-warning); }
+    .toast-info { background: var(--brand-color-info-bg); border-color: var(--brand-color-info-border); }
+    .toast-info .toast-icon { color: var(--brand-color-info); }
+    .toast-success { background: var(--brand-color-success-bg); border-color: var(--brand-color-success-border); }
+    .toast-success .toast-icon { color: var(--brand-color-success); }
+    .toast-icon { flex: 0 0 auto; margin-top: 2px; }
+    .toast-body { flex: 1 1 auto; min-width: 0; }
+    .toast-title { margin: 0; color: var(--brand-color-text); font-size: var(--brand-font-size-sm); font-weight: 600; }
+    .toast-text { margin: 2px 0 0; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); }
+
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+    .status-dot-success { background: var(--brand-color-success); box-shadow: 0 0 0 4px var(--brand-color-success-bg); }
+    .admin-badge { display: inline-flex; align-items: center; gap: var(--brand-size-xxs); padding: 2px 8px; border: var(--brand-line-width) solid; border-radius: 999px; color: var(--brand-color-text); font-size: var(--brand-font-size-sm); font-weight: var(--brand-font-weight-strong); white-space: nowrap; }
+    .admin-badge-success { background: var(--brand-color-success-bg); border-color: var(--brand-color-success-border); }
+    .admin-badge-success svg { color: var(--brand-color-success); }
+    .admin-badge-warning { background: var(--brand-color-warning-bg); border-color: var(--brand-color-warning-border); }
+    .admin-badge-warning svg { color: var(--brand-color-warning); }
+    .admin-badge-error { background: var(--brand-color-error-bg); border-color: var(--brand-color-error-border); }
+    .admin-badge-error svg { color: var(--brand-color-error); }
+    .admin-badge-info { background: var(--brand-color-info-bg); border-color: var(--brand-color-info-border); }
+    .admin-badge-info svg { color: var(--brand-color-info); }
+    .admin-badge-neutral { background: var(--brand-color-fill-tertiary); border-color: var(--brand-color-border-secondary); }
+    .admin-badge-neutral svg { color: var(--brand-color-text-secondary); }
+    .connector-status-pill-progress { border-style: dashed; }
+
+    /* Chat */
+    .chat-welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--brand-size-lg); padding: var(--brand-size-xl); background: var(--brand-color-bg-container); }
+    .chat-welcome-copy { text-align: center; }
+    .chat-welcome-accent { margin: 0; color: var(--brand-color-primary); font-family: var(--brand-font-family-accent); font-size: var(--brand-font-size-sm); font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+    .chat-welcome-lede { max-width: 48ch; margin: var(--brand-size-xs) 0 0; color: var(--brand-color-text-secondary); }
+    .chat-welcome-input { width: min(720px, 100%); text-align: left; }
+    .chat-welcome-suggestions { width: min(720px, 100%); }
+    .chat-suggestions { display: flex; flex-wrap: wrap; gap: var(--brand-size-xs); justify-content: center; }
+    .chat-user-bubble { max-width: 80%; margin-left: auto; padding: var(--brand-size-xs) var(--brand-size-sm); background: var(--brand-color-primary-bg); color: var(--brand-color-text); border: var(--brand-line-width) solid var(--brand-color-primary-border); border-radius: var(--brand-border-radius-lg); line-height: var(--brand-line-height); overflow-wrap: anywhere; white-space: pre-wrap; }
+    .chat-attachment-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; padding: 0 var(--brand-size-sm); background: var(--brand-color-fill-secondary); color: var(--brand-color-text-secondary); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: 999px; font-family: var(--brand-font-family); font-size: var(--brand-font-size-sm); }
+    .chat-input-slot { display: flex; flex-direction: column; gap: var(--brand-size-xxs); width: 100%; max-width: 768px; margin-inline: auto; }
+    .demo-composer { display: flex; align-items: flex-end; gap: 8px; padding: 8px 8px 8px 12px; background: var(--brand-color-bg-container); border: var(--brand-line-width) solid var(--brand-color-primary-border); border-radius: var(--brand-border-radius-lg); box-shadow: 0 1px 2px var(--brand-color-fill-quaternary); }
+    .demo-composer:focus-within { border-color: var(--brand-color-primary); box-shadow: 0 0 0 3px var(--brand-color-primary-bg); }
+    .demo-composer textarea { flex: 1 1 auto; min-height: 36px; resize: none; border: 0; outline: none; background: transparent; color: var(--brand-color-text); font: inherit; line-height: 1.5; padding: 6px 0; }
+    .demo-send { width: 32px; height: 32px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--brand-color-primary); color: var(--brand-color-bg-container); }
+    .demo-send:disabled { pointer-events: auto; background: var(--brand-color-fill-tertiary); color: var(--brand-color-text-secondary); opacity: 1; cursor: not-allowed; }
+    .demo-add { width: 32px; height: 32px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: var(--brand-color-text-secondary); }
+    .demo-add:hover { background: var(--brand-color-fill-quaternary); color: var(--brand-color-text); }
+    .chat-conversion-hint { display: inline-flex; align-items: center; align-self: flex-start; gap: var(--brand-size-xs); margin: 0 0 var(--brand-size-xs); color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); }
+    .chat-editing-banner { display: flex; flex-direction: column; gap: var(--brand-size-xxs); margin: 0 0 var(--brand-size-xs); padding: var(--brand-size-xs) var(--brand-size-sm); background: var(--brand-color-fill-tertiary); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius); }
+    .chat-editing-banner-head { display: flex; align-items: center; gap: var(--brand-size-xs); }
+    .chat-editing-banner-copy { flex: 1 1 auto; margin: 0; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); }
+    .chat-editing-cancel { flex: 0 0 auto; min-height: var(--brand-control-height-sm); padding: 0 var(--brand-size-sm); background: var(--brand-color-fill-secondary); color: var(--brand-color-text); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius-sm); font-size: var(--brand-font-size-sm); }
+    .chat-answer-followups { display: flex; flex-direction: column; gap: var(--brand-size-xs); }
+    .chat-answer-followups-label { color: var(--brand-color-text-tertiary); font-size: var(--brand-font-size-sm); }
+    .chat-answer-followups-list { display: flex; flex-wrap: wrap; gap: var(--brand-size-xs); }
+    .chat-followup-chip, .chat-suggestion-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; max-width: 100%; padding: 0 var(--brand-size-sm); background: var(--brand-color-fill-secondary); color: var(--brand-color-text-secondary); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: 999px; font-family: var(--brand-font-family); font-size: var(--brand-font-size-sm); text-align: left; }
+    .chat-followup-chip:hover, .chat-suggestion-chip:hover { background: var(--brand-color-fill-tertiary); border-color: var(--brand-color-primary-border); color: var(--brand-color-text); }
+    .chat-sources-action { display: inline-flex; align-items: center; gap: var(--brand-size-xxs); min-height: 32px; padding: 0 var(--brand-size-xs); background: transparent; color: var(--brand-color-text-secondary); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius-sm); font: inherit; font-size: var(--brand-font-size-sm); }
+    .chat-sources-action:hover { background: var(--brand-color-fill-secondary); border-color: var(--brand-color-primary-border); color: var(--brand-color-text); }
+    .chat-sources-count { color: var(--brand-color-text-tertiary); font-weight: 400; }
+
+    .sources-panel { display: flex; flex-direction: column; gap: var(--brand-size-xxs); min-width: 0; }
+    .sources-panel-title { display: flex; align-items: baseline; gap: var(--brand-size-xs); margin: 0; color: var(--brand-color-text-secondary); font-family: var(--brand-font-family); font-size: var(--brand-font-size-sm); font-weight: var(--brand-font-weight-strong); }
+    .sources-panel-count { color: var(--brand-color-text-tertiary); font-weight: 400; }
+    .sources-list { display: flex; flex-wrap: wrap; gap: var(--brand-size-xs); margin: 0; padding: 0; list-style: none; }
+    .sources-list-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .sources-item { display: flex; min-width: 0; max-width: 100%; }
+    .source-item { display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 32px; max-width: 100%; padding: 0 var(--brand-size-sm); background: var(--brand-color-fill-secondary); color: var(--brand-color-text-secondary); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: 999px; font-family: var(--brand-font-family); font-size: var(--brand-font-size-sm); text-decoration: none; }
+    [data-theme="light"] .source-item { background: rgba(255, 255, 255, 0.55); }
+    a.source-item:hover { color: var(--brand-color-text); border-color: var(--brand-color-primary-border); box-shadow: 0 0 20px var(--brand-color-primary-bg); }
+    [data-theme="light"] a.source-item:hover { box-shadow: 0 0 30px rgba(61, 114, 135, 0.1); }
+    .source-item-icon { flex: 0 0 auto; color: var(--brand-color-primary); }
+    .source-item-body { display: flex; flex-direction: column; min-width: 0; }
+    .source-item-count { margin-inline-start: var(--brand-size-xxs); color: var(--brand-color-text-tertiary); font-size: 0.85em; white-space: nowrap; }
+    .source-item-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .source-item-card { align-items: flex-start; padding: var(--brand-size-xs) var(--brand-size-sm); border-radius: var(--brand-border-radius-lg); }
+    .source-item-card .source-item-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+    .source-item-url { overflow: hidden; color: var(--brand-color-text-tertiary); font-size: var(--brand-font-size-sm); text-overflow: ellipsis; white-space: nowrap; }
+    .source-item-gone { cursor: default; color: var(--brand-color-text-tertiary); text-decoration: line-through; }
+    .source-item-gone .source-item-icon { color: var(--brand-color-error); }
+    .sources-disclosure { display: flex; min-width: 0; flex-direction: column; margin-top: var(--brand-size-xs); overflow: hidden; background: var(--brand-color-bg-container); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius); }
+    .sources-region-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: var(--brand-size-xs); padding: var(--brand-size-xs) var(--brand-size-sm); border-bottom: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .sources-region-heading { display: flex; align-items: baseline; gap: var(--brand-size-xs); margin: 0; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); font-weight: var(--brand-font-weight-strong); }
+    .sources-region-count { color: var(--brand-color-text-tertiary); font-weight: 400; }
+    .sources-region-close { display: inline-flex; align-items: center; justify-content: center; width: var(--brand-size-xl); height: var(--brand-size-xl); padding: 0; background: transparent; color: var(--brand-color-text-secondary); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius-sm); }
+    .sources-region-close:hover { color: var(--brand-color-text); border-color: var(--brand-color-primary-border); }
+    .sources-list-row { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0; }
+    .sources-list-row .sources-item { border-bottom: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .sources-list-row .sources-item:last-child { border-bottom: 0; }
+    .source-item-row { width: 100%; min-height: 44px; align-items: flex-start; padding: var(--brand-size-xs) var(--brand-size-sm); background: transparent; border: 0; border-radius: 0; }
+    [data-theme="light"] .source-item-row { background: transparent; }
+    .source-item-row .source-item-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+    a.source-item-row:hover, [data-theme="light"] a.source-item-row:hover { background: var(--brand-color-fill-secondary); border-color: transparent; box-shadow: none; }
+
+    /* Graph evidence */
+    .graph-viewer { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--brand-color-bg-layout); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius-lg); }
+    .graph-viewer-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: var(--brand-size-sm); padding: var(--brand-size-xs) var(--brand-size-sm); border-bottom: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .graph-viewer-title { display: inline-flex; align-items: center; gap: var(--brand-size-xxs); color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); font-weight: var(--brand-font-weight-strong); }
+    .graph-viewer-counts { color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); }
+    .demo-graph-canvas { position: relative; min-height: 240px; overflow: hidden; background-image: radial-gradient(var(--brand-color-fill-tertiary) 1px, transparent 1px); background-size: 18px 18px; }
+    .graph-node { position: absolute; display: flex; align-items: center; gap: var(--brand-size-xs); width: 140px; padding: var(--brand-size-xs) var(--brand-size-sm); background: var(--brand-color-bg-elevated); border: var(--brand-line-width) solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius-sm); color: var(--brand-color-text-secondary); text-align: left; }
+    .graph-node-selected { background: var(--brand-color-primary-bg); border-color: var(--brand-color-primary); }
+    .graph-node-selected .graph-node-icon, .graph-node-selected .graph-node-label { color: var(--brand-color-primary); }
+    .graph-node-synthetic { border-style: dashed; }
+    .graph-node-icon { display: inline-flex; flex: 0 0 auto; color: var(--brand-color-text-secondary); }
+    .graph-node-body { display: flex; flex-direction: column; min-width: 0; }
+    .graph-node-label { overflow: hidden; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); font-weight: var(--brand-font-weight-strong); text-overflow: ellipsis; white-space: nowrap; }
+    .graph-node-meta { overflow: hidden; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); text-overflow: ellipsis; white-space: nowrap; }
+    .graph-edge-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .graph-edge-fact { stroke: var(--brand-color-primary); stroke-width: 1.5; }
+    .graph-edge-chunk { stroke: var(--brand-color-border-secondary); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .graph-viewer-diagnostics { flex: 0 0 auto; background: var(--brand-color-warning-bg); border-bottom: var(--brand-line-width) solid var(--brand-color-warning-border); color: var(--brand-color-text); font-size: var(--brand-font-size-sm); }
+    .graph-viewer-diagnostics-summary { display: flex; align-items: center; gap: var(--brand-size-xs); padding: var(--brand-size-xs) var(--brand-size-sm); cursor: pointer; }
+    .graph-viewer-diag-parse { color: var(--brand-color-error); }
+
+    /* Connector row + switch */
+    .connector-row { display: flex; flex-direction: column; gap: var(--brand-size-md); padding: var(--brand-size-lg); background: var(--brand-color-bg-elevated); border: 1px solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius-lg); }
+    .connector-row-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--brand-size-md); }
+    .connector-row-main { display: flex; align-items: flex-start; gap: var(--brand-size-sm); min-width: 0; flex: 1 1 auto; }
+    .connector-row-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; margin-top: 2px; color: var(--brand-color-text-secondary); }
+    .connector-row-heading { display: flex; flex-direction: column; gap: var(--brand-size-xxs); min-width: 0; }
+    .connector-row-name { margin: 0; font-size: var(--brand-font-size-lg); font-weight: var(--brand-font-weight-strong); color: var(--brand-color-text); }
+    .connector-row-description { margin: 0; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); overflow-wrap: anywhere; }
+    .connector-row-status { display: flex; align-items: center; gap: var(--brand-size-sm); flex: 0 0 auto; margin-left: auto; }
+    .connector-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--brand-size-sm); }
+    .connector-lock-note { margin: 0; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); }
+    .connector-switch { position: relative; display: inline-flex; align-items: center; width: 2.25rem; height: 1.25rem; padding: 0; background: var(--brand-color-fill-tertiary); border: var(--brand-line-width) solid var(--brand-color-border); border-radius: 999px; transition: background var(--brand-motion-duration-mid) var(--brand-motion-ease-out); }
+    .connector-switch-on { background: var(--brand-color-primary); border-color: var(--brand-color-primary); }
+    .connector-switch-thumb { position: absolute; top: 2px; left: 2px; width: 0.75rem; height: 0.75rem; background: var(--brand-color-bg-elevated); border-radius: 50%; transition: transform var(--brand-motion-duration-mid) var(--brand-motion-ease-out); }
+    .connector-switch-on .connector-switch-thumb { transform: translateX(1rem); }
+    .connector-facts { display: grid; gap: var(--brand-size-xs); margin: 0; padding-top: var(--brand-size-xs); border-top: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .connector-facts-row { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: var(--brand-size-sm); font-size: var(--brand-font-size-sm); }
+    .connector-facts-row dt { color: var(--brand-color-text-secondary); }
+    .connector-facts-row dd { margin: 0; color: var(--brand-color-text); overflow-wrap: anywhere; }
+
+    /* Settings / segmented / switch */
+    .settings-section-stack { display: flex; flex-direction: column; gap: var(--brand-size-xl); }
+    .settings-section { display: flex; flex-direction: column; gap: var(--brand-size-sm); }
+    .settings-section-title { font-size: var(--brand-font-size); font-weight: 600; }
+    .settings-help { max-width: 60ch; margin: 0; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); }
+    .settings-fieldset { margin: 0; padding: 0; border: 0; }
+    .save-status { margin: 0; color: var(--brand-color-text-tertiary); font-size: var(--brand-font-size-sm); }
+    .segmented { display: inline-flex; gap: var(--brand-size-xxs); padding: var(--brand-size-xxs); background: var(--brand-color-fill-quaternary); border-radius: var(--brand-border-radius); }
+    .segment { position: relative; }
+    .segment input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .segment-label { display: inline-flex; align-items: center; gap: var(--brand-size-xs); min-height: var(--brand-control-height); padding: 0 var(--brand-size); border: var(--brand-line-width) solid transparent; border-radius: var(--brand-border-radius-sm); color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); font-weight: 600; }
+    .segment input:checked + .segment-label { background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); border-color: var(--brand-color-primary-border); }
+    .segment input:focus-visible { outline: none; }
+    .segment input:focus-visible + .segment-label { outline: 2px solid var(--brand-color-primary); outline-offset: 2px; }
+    .period-thumb { border-radius: 999px; min-height: 30px; font-size: 14px; background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); border-color: var(--brand-color-primary-border); }
+    [data-theme="light"] .period-thumb { background: var(--brand-color-primary); color: var(--brand-color-bg-container); border-color: var(--brand-color-primary); }
+    .switch { display: flex; align-items: flex-start; gap: var(--brand-size-sm); max-width: 34rem; cursor: pointer; }
+    .switch input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .switch-track { position: relative; flex: 0 0 auto; width: 40px; height: 24px; margin-top: 2px; border: var(--brand-line-width) solid var(--brand-color-border); border-radius: 999px; background: var(--brand-color-fill); transition: background var(--brand-motion-duration-mid) var(--brand-motion-ease-in-out); }
+    .switch-thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-color-bg-elevated); box-shadow: 0 1px 2px var(--brand-color-fill-secondary); transition: transform var(--brand-motion-duration-mid) var(--brand-motion-ease-in-out); }
+    .switch input:checked + .switch-track { background: var(--brand-color-primary); border-color: var(--brand-color-primary); }
+    .switch input:checked + .switch-track .switch-thumb { transform: translateX(16px); }
+    .switch input:focus-visible { outline: none; }
+    .switch input:focus-visible + .switch-track { outline: 2px solid var(--brand-color-primary); outline-offset: 2px; }
+    .switch-text { display: flex; flex-direction: column; gap: 2px; }
+    .switch-title { color: var(--brand-color-text); font-size: var(--brand-font-size-sm); font-weight: 600; }
+    .switch-help { color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); }
+
+    /* Sidebar shell */
+    .app-shell { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100%; background: var(--brand-color-bg-layout); border: 1px solid var(--brand-color-border-secondary); border-radius: var(--brand-border-radius-lg); overflow: hidden; }
+    .app-sidebar { display: flex; flex-direction: column; min-height: 520px; background: var(--brand-color-bg-layout); border-right: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .sidebar-brand { display: flex; align-items: center; min-height: 56px; padding: 0 var(--brand-size); border-bottom: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .sidebar-org-block { display: flex; align-items: center; gap: var(--brand-size-xs); padding: var(--brand-size-sm) var(--brand-size); border-bottom: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .sidebar-org-avatar { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--brand-border-radius-sm); background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+    .sidebar-org { margin: 0; overflow: hidden; color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .sidebar-actions { padding: var(--brand-size); }
+    .sidebar-threads { flex: 1 1 auto; padding: 0 var(--brand-size) var(--brand-size); }
+    .sidebar-section-label { margin: 0 0 var(--brand-size-xs); color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .thread-search { position: relative; margin-bottom: var(--brand-size-xs); }
+    .thread-search-icon { position: absolute; top: 50%; left: var(--brand-size-sm); color: var(--brand-color-text-secondary); transform: translateY(-50%); pointer-events: none; }
+    .thread-search-input { min-height: var(--brand-control-height-sm); padding-left: calc(var(--brand-size-sm) + 15px + var(--brand-size-xs)); padding-right: calc(var(--brand-size-xs) + 24px); font-size: var(--brand-font-size-sm); }
+    .thread-view-toggle { display: flex; gap: 2px; margin-bottom: var(--brand-size-xs); padding: 2px; background: var(--brand-color-fill-tertiary); border-radius: var(--brand-border-radius-sm); }
+    .thread-view-option { flex: 1 1 0; min-height: var(--brand-control-height-sm); padding: 0 var(--brand-size-xs); background: transparent; color: var(--brand-color-text-secondary); border: 0; border-radius: var(--brand-border-radius-xs); font-size: var(--brand-font-size-sm); font-weight: 500; }
+    .thread-view-option.is-selected { background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); }
+    .thread-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+    .thread-item { position: relative; display: flex; align-items: center; border-radius: var(--brand-border-radius-sm); }
+    .thread-item-link { display: flex; flex: 1 1 auto; align-items: center; gap: var(--brand-size-xs); min-height: var(--brand-control-height); padding: 0 var(--brand-size-sm); color: var(--brand-color-text-secondary); border-radius: var(--brand-border-radius-sm); font-size: var(--brand-font-size-sm); font-weight: 500; text-decoration: none; }
+    .thread-item-link:hover { background: var(--brand-color-fill-tertiary); color: var(--brand-color-text); }
+    .thread-item-link[aria-current="page"] { background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); }
+    .thread-item-title { flex: 1 1 auto; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .thread-item-actions { display: flex; gap: 2px; padding: 2px; background: var(--brand-color-fill-tertiary); border-radius: var(--brand-border-radius-sm); }
+    .thread-action { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; background: transparent; color: var(--brand-color-text-secondary); border: 0; border-radius: var(--brand-border-radius-xs); }
+    .sidebar-footer { display: flex; flex-direction: column; gap: var(--brand-size-xs); padding: var(--brand-size); border-top: var(--brand-line-width) solid var(--brand-color-border-secondary); }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
+    .sidebar-nav-item { display: flex; align-items: center; gap: var(--brand-size-xs); min-height: var(--brand-control-height); padding: 0 var(--brand-size-sm); border-radius: var(--brand-border-radius-sm); color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); font-weight: 500; text-decoration: none; }
+    .sidebar-nav-item[aria-current="page"] { background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); }
+    .user-menu-trigger { display: flex; align-items: center; gap: var(--brand-size-xs); width: 100%; min-height: var(--brand-control-height); padding: var(--brand-size-xs); border: var(--brand-line-width) solid transparent; border-radius: var(--brand-border-radius); background: transparent; text-align: left; }
+    .user-avatar { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); font-size: var(--brand-font-size-sm); font-weight: 600; }
+    .user-meta { display: flex; flex-direction: column; min-width: 0; }
+    .user-name { overflow: hidden; color: var(--brand-color-text); font-size: var(--brand-font-size-sm); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .app-main { display: flex; flex-direction: column; min-width: 0; background: var(--brand-color-bg-container); }
+    .app-header { display: flex; align-items: center; gap: var(--brand-size-sm); min-height: 56px; padding: 0 var(--brand-size-lg); background: rgba(255, 255, 255, 0.03); border-bottom: var(--brand-line-width) solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); }
+    [data-theme="light"] .app-header { background: rgba(255, 255, 255, 0.6); border-bottom-color: rgba(30, 33, 37, 0.1); }
+    .app-header-title { color: var(--brand-color-text-secondary); font-size: var(--brand-font-size-sm); font-weight: 600; }
+    .app-content { flex: 1 1 auto; padding: var(--brand-size-xl); }
+
+    /* =====================================================================
+       Specimen documentation chrome (uses the same tokens)
+       ===================================================================== */
+    .ds-topbar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 24px; background: var(--brand-color-bg-layout); border-bottom: 1px solid var(--brand-color-border-secondary); }
+    .ds-topbrand { display: flex; align-items: center; gap: 14px; }
+    .ds-topbar-title { color: var(--brand-color-text-secondary); font-size: 13px; font-weight: 600; }
+    .ds-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .ds-control-group { display: inline-flex; align-items: center; gap: 2px; padding: 3px; background: var(--brand-color-fill-quaternary); border: 1px solid var(--brand-color-border-secondary); border-radius: 10px; }
+    .ds-control-label { padding: 0 6px; color: var(--brand-color-text-tertiary); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .ds-toggle { min-height: 28px; padding: 0 10px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--brand-color-text-secondary); font-size: 12px; font-weight: 600; }
+    .ds-toggle:hover { color: var(--brand-color-text); }
+    .ds-toggle[aria-pressed="true"] { background: var(--brand-color-primary-bg); color: var(--brand-color-primary-text); border-color: var(--brand-color-primary-border); }
+    .ds-main { width: min(1180px, 100%); margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 40px; }
+    .ds-hero { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: var(--brand-color-bg-container); border: 1px solid var(--brand-color-border-secondary); border-radius: 12px; }
+    .ds-hero h1 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; letter-spacing: -0.02em; }
+    .ds-hero-lede { max-width: 72ch; color: var(--brand-color-text-secondary); }
+    .ds-readout { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--brand-color-text-secondary); font-size: 13px; }
+    .ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; background: var(--brand-color-fill-tertiary); border: 1px solid var(--brand-color-border-secondary); border-radius: 999px; color: var(--brand-color-text-secondary); font: 500 11px/1.6 var(--brand-font-family-code); }
+    .ds-section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 64px; }
+    .ds-section-head { display: flex; flex-direction: column; gap: 4px; }
+    .ds-section-head h2 { font-size: 24px; }
+    .ds-section-head p { max-width: 80ch; color: var(--brand-color-text-secondary); font-size: 14px; }
+    .ds-stage { padding: 24px; background: var(--brand-color-bg-layout); border: 1px solid var(--brand-color-border-secondary); border-radius: 12px; display: flex; flex-direction: column; gap: 16px; }
+    .ds-stage-flat { padding: 0; overflow: hidden; }
+    .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .ds-row-start { align-items: flex-start; }
+    .ds-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .ds-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .ds-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--brand-color-bg-elevated); border: 1px solid var(--brand-color-border-secondary); border-radius: 10px; }
+    .ds-card h3 { font-size: 16px; }
+    .ds-label { color: var(--brand-color-text-secondary); font-size: 13px; font-weight: 600; }
+    .ds-mono { font-family: var(--brand-font-family-code); font-size: 12px; color: var(--brand-color-text-secondary); }
+    .ds-anno { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; color: var(--brand-color-text-secondary); font: 400 11px/1.5 var(--brand-font-family-code); }
+    .ds-anno code { padding: 1px 5px; background: var(--brand-color-fill-quaternary); border: 1px solid var(--brand-color-border-secondary); border-radius: 4px; color: var(--brand-color-text-secondary); font-size: 11px; }
+    .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .ds-swatch { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--brand-color-bg-elevated); border: 1px solid var(--brand-color-border-secondary); border-radius: 7px; }
+    .ds-swatch-chip { height: 44px; border-radius: 5px; border: 1px solid var(--brand-color-border-secondary); }
+    .ds-swatch-name { color: var(--brand-color-text); font-size: 12px; font-weight: 600; }
+    .ds-swatch-value { color: var(--brand-color-text-secondary); font: 400 11px/1.4 var(--brand-font-family-code); overflow-wrap: anywhere; }
+    .ds-specimen { display: flex; flex-direction: column; gap: 6px; }
+    .ds-specimen > .ds-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ds-type-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--brand-color-border-secondary); }
+    .ds-type-row:last-child { border-bottom: 0; }
+    .ds-type-meta { color: var(--brand-color-text-tertiary); font: 400 11px/1.5 var(--brand-font-family-code); }
+    .ds-scale-bar { height: 14px; background: var(--brand-color-primary-bg); border: 1px solid var(--brand-color-primary-border); border-radius: 3px; }
+    .ds-radius-box { display: grid; place-items: center; width: 100px; height: 64px; background: var(--brand-color-fill-tertiary); border: 1px solid var(--brand-color-border); color: var(--brand-color-text-secondary); font: 400 11px/1.4 var(--brand-font-family-code); }
+    .ds-control-box { display: flex; align-items: center; padding: 0 12px; background: var(--brand-color-fill-tertiary); border: 1px solid var(--brand-color-border-secondary); border-radius: 7px; color: var(--brand-color-text-secondary); font: 400 12px/1 var(--brand-font-family-code); }
+    .ds-stage .chat-welcome { border: 1px solid var(--brand-color-border-secondary); border-radius: 10px; }
+    .ds-sidebar-wrap { max-width: 320px; }
+    .ds-modal-stage { position: relative; min-height: 330px; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--brand-color-bg-layout); border: 1px solid var(--brand-color-border-secondary); border-radius: 10px; overflow: hidden; }
+    .ds-modal-stage .modal { max-width: 420px; }
+    .ds-toast-stage { display: flex; flex-direction: column; gap: 8px; max-width: 440px; }
+    .ds-bubble-stage { padding: 16px; background: var(--brand-color-bg-container); border: 1px solid var(--brand-color-border-secondary); border-radius: 10px; }
+    .ds-answer { max-width: 768px; padding: 12px 0; }
+    .ds-answer p { margin-bottom: 8px; }
+    .ds-answer pre { padding: 10px 12px; overflow-x: auto; background: var(--brand-color-bg-layout); border: 1px solid var(--brand-color-border-secondary); border-radius: 10px; font-size: 14px; }
+    .ds-answer code { font-family: var(--brand-font-family-code); }
+    .ds-answer :not(pre) > code { padding: 1px 5px; background: var(--brand-color-fill-secondary); border-radius: 3px; font-size: 0.9em; }
+    .ds-stack { display: flex; flex-direction: column; gap: 12px; }
+    .ds-two-pane { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .ds-hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .ds-main { padding: 20px 12px 60px; }
+      .ds-topbar { padding: 10px 12px; }
+      .app-shell { grid-template-columns: 1fr; }
+      .app-sidebar { border-right: 0; border-bottom: 1px solid var(--brand-color-border-secondary); }
+      .ds-type-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ds-topbar">
+    <div class="ds-topbrand">
+      <span class="lockup">
+        <svg class="cat-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>
+        <span class="wordmark">NodeKAT</span>
+      </span>
+      <span class="ds-topbar-title">FluidChat Design System</span>
+    </div>
+    <div class="ds-controls">
+      <div class="ds-control-group" role="group" aria-label="Theme">
+        <span class="ds-control-label">Theme</span>
+        <button type="button" class="ds-toggle" id="theme-dark" aria-pressed="true">Dark</button>
+        <button type="button" class="ds-toggle" id="theme-light" aria-pressed="false">Light</button>
+      </div>
+      <div class="ds-control-group" role="group" aria-label="Density">
+        <span class="ds-control-label">Density</span>
+        <button type="button" class="ds-toggle" id="density-default" aria-pressed="true">Default</button>
+        <button type="button" class="ds-toggle" id="density-compact" aria-pressed="false">Compact</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ds-main">
+    <section class="ds-hero">
+      <p class="kicker" style="margin-bottom:0">NodeKAT · Web chat UI</p>
+      <h1>FluidChat Design System</h1>
+      <p class="ds-hero-lede">The grounded evidence console. Dark default from vendored <code>NodeKAT_OD</code> tokens, authored light theme over the same seed, and an orthogonal compact density that tightens spacing and control heights only. Every swatch and component below uses the live token set.</p>
+      <div class="ds-readout">
+        <span class="ds-pill" id="mode-readout">theme=dark · density=default</span>
+        <span class="ds-pill">primary #59b9de dark / #3d7287 light</span>
+        <span class="ds-pill">Montserrat + Audiowide 400 + system mono</span>
+        <span class="ds-pill">snapshot 608a01e</span>
+      </div>
+      <div class="ds-anno">
+        <code>html.dark[data-theme="dark"]</code> default
+        <code>[data-theme="light"]</code> colour only
+        <code>[data-density="compact"]</code> spacing + control heights only
+        <code>fc_theme</code>/<code>fc_density</code> pre-paint cookies
+      </div>
+    </section>
+
+    <!-- PALETTE -->
+    <section class="ds-section" id="palette">
+      <div class="ds-section-head">
+        <h2>Palette &amp; semantic tokens</h2>
+        <p>Dark <code>:root, .dark</code> is the default 52-key set (42 semantic + 10 primary palette stops). Light <code>[data-theme="light"]</code> overrides the 42 colour tokens only. Use the switcher above to resolve both themes live.</p>
+      </div>
+
+      <div class="ds-card">
+        <span class="ds-label">Primary palette stops 1–10 · theme-invariant</span>
+        <div class="ds-swatches">
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#1f333f"></div><span class="ds-swatch-name">palette-1</span><span class="ds-swatch-value">#1f333f</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#25485a"></div><span class="ds-swatch-name">palette-2</span><span class="ds-swatch-value">#25485a</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#335766"></div><span class="ds-swatch-name">palette-3</span><span class="ds-swatch-value">#335766</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#3d7287"></div><span class="ds-swatch-name">palette-4</span><span class="ds-swatch-value">#3d7287</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#4b95b3"></div><span class="ds-swatch-name">palette-5</span><span class="ds-swatch-value">#4b95b3</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#59b9de"></div><span class="ds-swatch-name">palette-6</span><span class="ds-swatch-value">#59b9de</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#81d0e9"></div><span class="ds-swatch-name">palette-7</span><span class="ds-swatch-value">#81d0e9</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#ade6f4"></div><span class="ds-swatch-name">palette-8</span><span class="ds-swatch-value">#ade6f4</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#d8f3f8"></div><span class="ds-swatch-name">palette-9</span><span class="ds-swatch-value">#d8f3f8</span></div>
+          <div class="ds-swatch"><div class="ds-swatch-chip" style="background:#ecf9fb"></div><span class="ds-swatch-name">palette-10</span><span class="ds-swatch-value">#ecf9fb</span></div>
+        </div>
+      </div>
+
+      <div class="ds-grid-2">
+        <div class="ds-card">
+          <span class="ds-label">Semantic tokens · live resolution</span>
+          <div class="ds-swatches">
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-primary)"></div><span class="ds-swatch-name">primary</span><span class="ds-swatch-value">dark #59b9de · light #3d7287</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-primary-bg)"></div><span class="ds-swatch-name">primary-bg</span><span class="ds-swatch-value">dark #1f333f · light #ecf9fb</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-primary-border)"></div><span class="ds-swatch-name">primary-border</span><span class="ds-swatch-value">dark #335766 · light #81d0e9</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-primary-text)"></div><span class="ds-swatch-name">primary-text</span><span class="ds-swatch-value">dark #d8f3f8 · light #1f333f</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-success)"></div><span class="ds-swatch-name">success</span><span class="ds-swatch-value">dark #53c398 · light #267a5e</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-warning)"></div><span class="ds-swatch-name">warning</span><span class="ds-swatch-value">dark #dda331 · light #8a6410</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-error)"></div><span class="ds-swatch-name">error</span><span class="ds-swatch-value">dark #db6864 · light #b93a36</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-info)"></div><span class="ds-swatch-name">info / link</span><span class="ds-swatch-value">dark #59b9de · light #3d7287</span></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <span class="ds-label">Surfaces, text, fills, borders · live resolution</span>
+          <div class="ds-swatches">
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-bg-layout)"></div><span class="ds-swatch-name">bg-layout</span><span class="ds-swatch-value">#272a2e / #f1f5f9</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-bg-container)"></div><span class="ds-swatch-name">bg-container</span><span class="ds-swatch-value">#1e2125 / #f8fafc</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-bg-elevated)"></div><span class="ds-swatch-name">bg-elevated</span><span class="ds-swatch-value">#2f3236 / #ffffff</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-fill-tertiary)"></div><span class="ds-swatch-name">fill-tertiary</span><span class="ds-swatch-value">#2f3236 / #e3e6e9</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-text)"></div><span class="ds-swatch-name">text</span><span class="ds-swatch-value">#d7d9dc / #33363b</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-text-secondary)"></div><span class="ds-swatch-name">text-secondary</span><span class="ds-swatch-value">#acaeb1 / #55575b</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-text-tertiary)"></div><span class="ds-swatch-name">text-tertiary</span><span class="ds-swatch-value">#808386 · large/non-essential only</span></div>
+            <div class="ds-swatch"><div class="ds-swatch-chip" style="background:var(--brand-color-border)"></div><span class="ds-swatch-name">border</span><span class="ds-swatch-value">#45484c / #c6c9cd</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-stage">
+        <div class="ds-row">
+          <div class="ds-specimen"><span class="ds-label">Wordmark literal</span><span class="wordmark">NodeKAT</span><span class="ds-anno"><code>#38bdf8</code> Audiowide 400 20px · wordmark only (R-BLUE)</span></div>
+          <div class="ds-specimen"><span class="ds-label">Cat glyph</span><svg class="cat-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/></svg><span class="ds-anno"><code>#00a8ff</code> authored glyph fill</span></div>
+          <div class="ds-specimen"><span class="ds-label">Selection pair</span><span style="background:var(--brand-color-primary-bg);color:var(--brand-color-primary-text);padding:2px 8px;border-radius:4px">selected text</span><span class="ds-anno"><code>primary-bg</code> + <code>primary-text</code></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section class="ds-section" id="typography">
+      <div class="ds-section-head">
+        <h2>Typography</h2>
+        <p>Montserrat variable 400–700 is the body and UI face. Audiowide 400 is constrained to the wordmark, login kicker, welcome accent line, and explicit key accents. Monospace is the system stack. Production self-hosts latin woff2 files (no CDN); this specimen falls back to Google Fonts for offline viewing.</p>
+      </div>
+
+      <div class="ds-stage">
+        <div class="ds-type-row">
+          <span class="ds-type-meta">heading-1 · 44 / 600 / 1.222</span>
+          <h1 style="font-size:var(--brand-font-size-heading-1)">Answers from your organization’s knowledge.</h1>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">heading-2 · 36 / 600 / 1.222</span>
+          <h2 style="font-size:var(--brand-font-size-heading-2)">Grounded answers with citations</h2>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">heading-3 · 30 / 600 / 1.222</span>
+          <h3 style="font-size:var(--brand-font-size-heading-3)">Sources &amp; graph evidence</h3>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">heading-4 · 24 / 600 / 1.222</span>
+          <h4 style="font-size:var(--brand-font-size-heading-4)">Display preferences</h4>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">heading-5 · 20 / 600 / 1.222</span>
+          <h5 style="font-size:var(--brand-font-size-heading-5)">Connector row name</h5>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">body · 16 / 400 / 1.5</span>
+          <p style="max-width:72ch">Ask questions in your own words and get answers grounded in your organization’s knowledge, with sources you can open and check.</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">body-sm · 14 / 400 / 1.5</span>
+          <p style="color:var(--brand-color-text-secondary);max-width:72ch">Compact tightens spacing and control heights; colors are unchanged. Use text-secondary for 14px body copy and hints.</p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">label · 14 / 600 / 1.5</span>
+          <p><span class="field-label" style="font-size:14px">Follow-up suggestions</span> <span style="color:var(--brand-color-text-secondary);font-size:14px">Offer suggested questions after each answer.</span></p>
+        </div>
+        <div class="ds-type-row">
+          <span class="ds-type-meta">mono · system stack 14</span>
+          <code class="ds-mono" style="font-size:14px">claude mcp add --transport http nodekat https://app.nodekat.com/mcp --header "Authorization: Bearer fc_live_••••"</code>
+        </div>
+      </div>
+
+      <div class="ds-grid-2">
+        <div class="ds-card">
+          <span class="ds-label">Audiowide · weight 400 only</span>
+          <p class="kicker" style="margin-bottom:8px">Knowledge assistant</p>
+          <p class="chat-welcome-accent" style="text-align:left;white-space:normal">Ask NodeKAT AI Knowledge Engine</p>
+          <span class="ds-anno"><code>font-family: 'Audiowide', 'Montserrat', cursive</code> <code>letter-spacing: 0.14em</code> <code>text-transform: uppercase</code> <code>color: var(--brand-color-primary)</code></span>
+        </div>
+        <div class="ds-card">
+          <span class="ds-label">Audiowide usage rules</span>
+          <ul style="margin:0;padding-left:18px;color:var(--brand-color-text-secondary);font-size:14px;line-height:1.7">
+            <li>Allowed: wordmark, eyebrow/kicker labels, phase-rail step names, welcome accent line, key numeric highlights.</li>
+            <li>Never: body copy, long strings, dense data, buttons, or synthetic bold (only 400 exists).</li>
+            <li>Never below 11px. State <code>font-weight: 400</code> explicitly on every accent rule.</li>
+            <li>Wordmark colour literal is <code>#38bdf8</code>; all other accents use <code>var(--brand-color-primary)</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPACING / RADII / CONTROL HEIGHTS -->
+    <section class="ds-section" id="spacing">
+      <div class="ds-section-head">
+        <h2>Spacing, radii &amp; control heights</h2>
+        <p>Everything scales from <code>--brand-size-*</code>, <code>--brand-border-radius*</code>, and <code>--brand-control-height*</code>. Compact overrides spacing and control heights only; switch density above to watch the bars and boxes resize live.</p>
+      </div>
+
+      <div class="ds-two-pane">
+        <div class="ds-card">
+          <span class="ds-label">Spacing scale · default / compact</span>
+          <div class="ds-stack" style="gap:8px">
+            <div class="ds-row"><code class="ds-mono" style="width:86px">xxs</code><div class="ds-scale-bar" style="width:var(--brand-size-xxs)"></div><span class="ds-anno">4px / 4px</span></div>
+            <div class="ds-row"><code class="ds-mono" style="width:86px">xs</code><div class="ds-scale-bar" style="width:var(--brand-size-xs)"></div><span class="ds-anno">8px / 8px</span></div>
+            <div class="ds-row"><code class="ds-mono" style="width:86px">sm</code><div class="ds-scale-bar" style="width:var(--brand-size-sm)"></div><span class="ds-anno">12px / 8px</span></div>
+            <div class="ds-row"><code class="ds-mono" style="width:86px">base (--brand-size)</code><div class="ds-scale-bar" style="width:var(--brand-size)"></div><span class="ds-anno">16px / 12px</span></div>
+            <div class="ds-row"><code class="ds-mono" style="width:86px">md</code><div class="ds-scale-bar" style="width:var(--brand-size-md)"></div><span class="ds-anno">20px / 16px</span></div>
+            <div class="ds-row"><code class="ds-mono" style="width:86px">lg</code><div class="ds-scale-bar" style="width:var(--brand-size-lg)"></div><span class="ds-anno">24px / 16px</span></div>
+            <div class="ds-row"><code class="ds-mono" style="width:86px">xl</code><div class="ds-scale-bar" style="width:var(--brand-size-xl)"></div><span class="ds-anno">32px / 24px</span></div>
+            <div class="ds-row"><code class="ds-mono" style="width:86px">xxl</code><div class="ds-scale-bar" style="width:var(--brand-size-xxl)"></div><span class="ds-anno">48px / 32px</span></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <span class="ds-label">Radii · theme + density invariant</span>
+          <div class="ds-row">
+            <div class="ds-radius-box" style="border-radius:3px">xs<br>3px</div>
+            <div class="ds-radius-box" style="border-radius:7px">sm<br>7px</div>
+            <div class="ds-radius-box" style="border-radius:10px">base<br>10px</div>
+            <div class="ds-radius-box" style="border-radius:12px">lg<br>12px</div>
+            <div class="ds-radius-box" style="border-radius:999px">pill<br>999px</div>
+          </div>
+          <span class="ds-anno"><code>--brand-border-radius-xs 3px</code> <code>sm 7px</code> <code>base 10px</code> <code>lg 12px</code> <code>--brand-line-width 1px</code></span>
+        </div>
+      </div>
+
+      <div class="ds-stage">
+        <span class="ds-label">Control heights · default / compact</span>
+        <div class="ds-row ds-row-start" style="gap:16px">
+          <div class="ds-specimen"><div class="ds-control-box" style="height:var(--brand-control-height-xs)">xs</div><span class="ds-anno">20px / 14px</span></div>
+          <div class="ds-specimen"><div class="ds-control-box" style="height:var(--brand-control-height-sm)">sm</div><span class="ds-anno">30px / 21px</span></div>
+          <div class="ds-specimen"><div class="ds-control-box" style="height:var(--brand-control-height)">base</div><span class="ds-anno">40px / 28px</span></div>
+          <div class="ds-specimen"><div class="ds-control-box" style="height:var(--brand-control-height-lg)">lg</div><span class="ds-anno">50px / 35px</span></div>
+        </div>
+        <span class="ds-anno">Buttons, tabs, inputs, segment labels, thread rows, and switches consume these tokens. Fixed metrics stay fixed: icon button 32px, avatar 28px, status dot 8px, graph node 140px, composer column 768px.</span>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section class="ds-section" id="buttons">
+      <div class="ds-section-head">
+        <h2>Buttons &amp; icon buttons</h2>
+        <p>Base <code>.btn</code> is 40px tall (28px compact), radius 10px, 14px/600 label, horizontal padding 20px. Primary hover uses <code>primary-active</code> in light to keep 14px labels AA.</p>
+      </div>
+      <div class="ds-stage">
+        <div class="ds-row">
+          <div class="ds-specimen"><button class="btn btn-primary">New chat</button><span class="ds-anno"><code>primary</code> bg · <code>primary-bg</code> text</span></div>
+          <div class="ds-specimen"><button class="btn btn-secondary">Configure</button><span class="ds-anno"><code>fill-tertiary</code> · <code>border-secondary</code></span></div>
+          <div class="ds-specimen"><button class="btn btn-ghost">Dismiss</button><span class="ds-anno">transparent · <code>text-secondary</code></span></div>
+          <div class="ds-specimen"><button class="btn btn-danger">Delete conversation</button><span class="ds-anno"><code>error</code> bg · <code>bg-container</code> text</span></div>
+          <div class="ds-specimen"><button class="btn btn-primary" disabled>New chat</button><span class="ds-anno">disabled opacity 0.55</span></div>
+          <div class="ds-specimen"><button class="btn btn-secondary btn-block" style="width:200px">Try again</button><span class="ds-anno">block · width 100%</span></div>
+        </div>
+        <div class="ds-row">
+          <div class="ds-specimen"><button class="icon-btn" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><span class="ds-anno">icon-btn 32×32 · radius 7</span></div>
+          <div class="ds-specimen"><button class="btn btn-secondary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>Copy</button><span class="ds-anno">secondary + 14px icon · gap 8px</span></div>
+          <div class="ds-specimen"><button class="btn btn-secondary" style="gap:6px"><span style="width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block"></span>New chat</button><span class="ds-anno">loading spinner 0.8s linear</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIELDS -->
+    <section class="ds-section" id="fields">
+      <div class="ds-section-head">
+        <h2>Fields &amp; inputs</h2>
+        <p><code>.field-input</code> is 50px min-height (35px compact), radius 10px, <code>bg-container</code> with 1px <code>border</code>. Placeholder is an exact <code>var(--brand-color-text-secondary)</code> reference gated ≥4.5:1 on container, elevated, and disabled surfaces.</p>
+      </div>
+      <div class="ds-stage">
+        <div class="ds-grid-3">
+          <div class="field" style="margin:0">
+            <label class="field-label" for="demo-email">Email<span class="field-label-hint">Required</span></label>
+            <input class="field-input" id="demo-email" type="email" placeholder="you@company.com" />
+            <p class="field-hint">We use this to match your workspace.</p>
+          </div>
+          <div class="field" style="margin:0">
+            <label class="field-label" for="demo-invalid">Display name</label>
+            <input class="field-input" id="demo-invalid" type="text" value="Ops" aria-invalid="true" />
+            <p class="field-error"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>Enter your display name.</p>
+          </div>
+          <div class="field" style="margin:0">
+            <label class="field-label" for="demo-disabled">Workspace</label>
+            <input class="field-input" id="demo-disabled" type="text" value="Acme Knowledge" placeholder="Workspace" disabled />
+            <p class="field-hint">Disabled uses <code>fill-quaternary</code> + <code>text-secondary</code>, never opacity.</p>
+          </div>
+        </div>
+        <div style="max-width:360px">
+          <div class="thread-search" style="margin-bottom:0">
+            <svg class="thread-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="field-input thread-search-input" type="search" placeholder="Search conversations" aria-label="Search conversations" />
+          </div>
+          <span class="ds-anno"><code>30px</code> search field · leading icon · 300ms debounce · Escape clears</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNERS -->
+    <section class="ds-section" id="banners">
+      <div class="ds-section-head">
+        <h2>Banners</h2>
+        <p>Semantic status is never colour-only: an 18px icon + title + body. Error uses <code>role="alert"</code>; warning, info, and success use <code>role="status"</code>. Actions are right-aligned.</p>
+      </div>
+      <div class="ds-stage ds-stack">
+        <div class="banner banner-error" role="alert">
+          <svg class="banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <div class="banner-body"><p class="banner-title">Could not save display preferences</p><div class="banner-text">Something went wrong — your previous settings were restored.<p class="banner-reference">Reference: <code>req_01J9X3K8</code></p></div></div>
+          <div class="banner-action"><button class="icon-btn" aria-label="Dismiss error"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        </div>
+        <div class="banner banner-warning" role="status">
+          <svg class="banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <div class="banner-body"><p class="banner-title">Payment failed — 3 days left to update your card.</p></div>
+          <div class="banner-action"><button class="btn btn-secondary">Manage billing</button><button class="btn btn-ghost">Dismiss</button></div>
+        </div>
+        <div class="banner banner-info" role="status">
+          <svg class="banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div class="banner-body"><p class="banner-title">Dark is the default</p><div class="banner-text">Your choice applies immediately and on your next visit.</div></div>
+        </div>
+        <div class="banner banner-success" role="status">
+          <svg class="banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="banner-body"><p class="banner-title">Password updated</p><div class="banner-text">Use your new password next time you sign in.</div></div>
+        </div>
+        <span class="ds-anno">padding 12px 16px · radius 10 · gap 12 · 14px text · icon 18px top-aligned 2px · border 1px semantic -border</span>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <section class="ds-section" id="modal">
+      <div class="ds-section-head">
+        <h2>Modal</h2>
+        <p>Max-width 560px default (880px wide plan picker, 980px two-pane checkout), radius 12px, <code>bg-elevated</code>, 1px <code>border-secondary</code>, shadow <code>0 24px 60px var(--brand-color-fill-quaternary)</code>. Overlay scrim dims <code>bg-layout</code> at 0.8.</p>
+      </div>
+      <div class="ds-stage" style="padding:0;background:transparent;border:0">
+        <div class="ds-modal-stage">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title" tabindex="-1">
+            <div class="modal-header">
+              <h2 class="modal-title" id="demo-modal-title">Share conversation</h2>
+              <button class="icon-btn" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+            <div class="modal-body">
+              <p class="share-dialog-copy" style="margin:0;color:var(--brand-color-text-secondary);font-size:14px">Anyone with the link can view a read-only copy of this conversation.</p>
+              <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--brand-color-fill-tertiary);border:1px solid var(--brand-color-border-secondary);border-radius:10px">
+                <span style="color:var(--brand-color-primary);display:inline-flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+                <code style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px">https://app.nodekat.com/share/tkn_7f3a9c2d</code>
+              </div>
+              <div class="modal-actions">
+                <button class="btn btn-secondary">Close</button>
+                <button class="btn btn-primary">Copy link</button>
+              </div>
+              <span class="ds-anno">header padding 16px 24px · body padding 24px gap 16 · title 20px/600 · close icon 32px</span>
+            </div>
+          </div>
+        </div>
+        <div class="ds-row" style="padding:16px 20px">
+          <button class="btn btn-secondary" id="open-modal">Open live overlay</button>
+          <span class="ds-anno">Esc / overlay click closes · focus is trapped and restored</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOASTS -->
+    <section class="ds-section" id="toasts">
+      <div class="ds-section-head">
+        <h2>Toasts</h2>
+        <p>Fixed bottom-right stack, width <code>min(400px, calc(100vw - 32px))</code>, max 4 visible. Auto-dismiss: error 8s, warning 6s, info/success 5s. Error is <code>role="alert"</code>; others <code>role="status"</code>.</p>
+      </div>
+      <div class="ds-stage">
+        <div class="ds-toast-stage">
+          <div class="toast toast-success" role="status">
+            <svg class="toast-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <div class="toast-body"><p class="toast-title">Password updated</p><p class="toast-text">Use your new password next time you sign in.</p></div>
+            <button class="icon-btn" style="width:28px;height:28px" aria-label="Dismiss notification"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="toast toast-error" role="alert">
+            <svg class="toast-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <div class="toast-body"><p class="toast-title">Could not upload attachment</p><p class="toast-text">File is larger than the 20 MB limit.</p></div>
+            <button class="icon-btn" style="width:28px;height:28px" aria-label="Dismiss notification"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="toast toast-warning" role="status">
+            <svg class="toast-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <div class="toast-body"><p class="toast-title">Subscription past due</p><p class="toast-text">Update your payment method to keep access.</p></div>
+            <button class="icon-btn" style="width:28px;height:28px" aria-label="Dismiss notification"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="toast toast-info" role="status">
+            <svg class="toast-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <div class="toast-body"><p class="toast-title">Conversation archived</p><p class="toast-text">Find it under Archived in the sidebar.</p></div>
+            <button class="icon-btn" style="width:28px;height:28px" aria-label="Dismiss notification"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+        </div>
+        <span class="ds-anno">toast padding 12px 16px · radius 10 · shadow 0 12px 30px fill-quaternary · icon 18px semantic · title 14/600 · text 14/secondary</span>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section class="ds-section" id="status">
+      <div class="ds-section-head">
+        <h2>Status dots, badges &amp; pills</h2>
+        <p>Colour is never the sole carrier. Dots get a semantic background halo; badges pair an optional 13px icon with a 14px/600 text label on a 999px pill.</p>
+      </div>
+      <div class="ds-stage">
+        <div class="ds-row">
+          <div class="ds-specimen"><span class="status-dot status-dot-success"></span><span class="ds-anno">8px dot · halo <code>0 0 0 4px success-bg</code></span></div>
+          <div class="ds-specimen"><span class="admin-badge admin-badge-success"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>Active</span><span class="ds-anno">success</span></div>
+          <div class="ds-specimen"><span class="admin-badge admin-badge-warning"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/></svg>Degraded</span><span class="ds-anno">warning</span></div>
+          <div class="ds-specimen"><span class="admin-badge admin-badge-error"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 9-6 6M9 9l6 6"/><circle cx="12" cy="12" r="10"/></svg>Unavailable</span><span class="ds-anno">error</span></div>
+          <div class="ds-specimen"><span class="admin-badge admin-badge-info"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Admin</span><span class="ds-anno">info</span></div>
+          <div class="ds-specimen"><span class="admin-badge admin-badge-neutral">Not enabled</span><span class="ds-anno">neutral</span></div>
+          <div class="ds-specimen"><span class="admin-badge admin-badge-neutral connector-status-pill connector-status-pill-progress">Enabling</span><span class="ds-anno">progress · dashed border · neutral tone</span></div>
+        </div>
+        <div class="ds-row">
+          <span class="ds-anno">Connector status vocabulary: Enabling · Disabling · Updating · Not connected · Needs setup · Setting up · Needs attention · Not enabled · Degraded · Unavailable · Enabled</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="ds-section" id="chat">
+      <div class="ds-section-head">
+        <h2>Chat surfaces</h2>
+        <p>User bubble uses <code>primary-bg</code> with a <code>primary-border</code> hairline; assistant answers are plain markdown in a 768px column; composer is a 768px pill capped at 720px on welcome.</p>
+      </div>
+
+      <div class="ds-two-pane">
+        <div class="ds-card">
+          <span class="ds-label">User bubble + attachments</span>
+          <div class="ds-bubble-stage">
+            <div class="chat-user-bubble">Summarize the recent onboarding changes and cite the handbook.
+              <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
+                <span class="chat-attachment-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brand-color-primary)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg><span>onboarding.pdf</span><span style="color:var(--brand-color-text-secondary)">248 KB</span></span>
+              </div>
+            </div>
+          </div>
+          <span class="ds-anno">max-width 80% · margin-left auto · padding 8px 12px · radius 12 · <code>primary-bg</code> + <code>primary-border</code> · white-space pre-wrap</span>
+        </div>
+
+        <div class="ds-card">
+          <span class="ds-label">Composer pill + send</span>
+          <div class="chat-input-slot">
+            <div class="chat-editing-banner" role="status">
+              <div class="chat-editing-banner-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brand-color-primary)" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <p class="chat-editing-banner-copy">Editing message — sending replaces this message and everything after.</p>
+                <button class="chat-editing-cancel">Cancel</button>
+              </div>
+            </div>
+            <p class="chat-conversion-hint"><span style="width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block"></span>Processing 1 attachment…</p>
+            <div class="demo-composer">
+              <button class="demo-add" aria-label="Add to chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></button>
+              <textarea id="demo-composer-text" placeholder="Ask your knowledge engine…" rows="1"></textarea>
+              <button class="demo-send" id="demo-send" aria-label="Send message" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
+            </div>
+            <span class="ds-anno" style="margin-top:6px"><code>max-width: 768px</code> · border <code>primary-border</code> · radius 12 · focus <code>0 0 0 3px primary-bg</code> · send disabled <code>fill-tertiary</code>/<code>text-secondary</code></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-stage ds-flat" style="background:var(--brand-color-bg-container)">
+        <div class="chat-welcome" style="border:0;border-radius:0">
+          <div class="chat-welcome-copy">
+            <p class="chat-welcome-accent">Ask NodeKAT AI Knowledge Engine</p>
+            <p class="chat-welcome-lede">Grounded answers with citations</p>
+          </div>
+          <div class="chat-welcome-input">
+            <div class="demo-composer">
+              <button class="demo-add" aria-label="Add to chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></button>
+              <textarea placeholder="Ask your knowledge engine…" rows="1"></textarea>
+              <button class="demo-send" aria-label="Send message"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
+            </div>
+          </div>
+          <div class="chat-welcome-suggestions">
+            <div class="chat-suggestions" aria-label="Suggested questions">
+              <button class="chat-suggestion-chip">What can you answer?</button>
+              <button class="chat-suggestion-chip">Summarize a topic</button>
+              <button class="chat-suggestion-chip">Find recent documents</button>
+            </div>
+          </div>
+          <span class="ds-anno">accent Audiowide 400 14px 0.14em uppercase primary · lede secondary max 48ch · input + chips max 720px · gap 24 · padding 32</span>
+        </div>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-row" style="justify-content:space-between">
+          <span class="ds-label">Assistant answer · 768px column · answer-scoped sources</span>
+          <button class="chat-sources-action">Sources <span class="chat-sources-count">2</span></button>
+        </div>
+        <div class="ds-answer">
+          <p>The onboarding handbook was updated in March. The changes are <strong>grounded in two documents</strong>: the handbook itself and the release note. <a href="#" onclick="return false">View the handbook</a>.</p>
+          <pre><code>curl https://app.nodekat.com/api/threads \
+  -H "Authorization: Bearer fc_live_••••"</code></pre>
+          <p style="color:var(--brand-color-text-secondary);font-size:14px">New chats start from your knowledge engine and keep citations attached to each answer.</p>
+        </div>
+        <div class="sources-disclosure" style="max-width:768px">
+          <div class="sources-region-header">
+            <h2 class="sources-region-heading" tabindex="-1">Sources <span class="sources-region-count">2</span></h2>
+            <button class="sources-region-close" aria-label="Close sources"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="sources-disclosure-body">
+            <ul class="sources-list sources-list-row">
+              <li class="sources-item">
+                <a class="source-item source-item-row" href="#" onclick="return false">
+                  <svg class="source-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+                  <span class="source-item-body"><span class="source-item-text">Onboarding handbook<span class="source-item-count">· 3</span></span><span class="source-item-url">https://kb.example.com/onboarding</span></span>
+                </a>
+              </li>
+              <li class="sources-item">
+                <a class="source-item source-item-row" href="#" onclick="return false">
+                  <svg class="source-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+                  <span class="source-item-body"><span class="source-item-text">Release notes — March</span><span class="source-item-url">https://kb.example.com/release-notes</span></span>
+                </a>
+              </li>
+              <li class="sources-item">
+                <span class="source-item source-item-row source-item-gone" title="Source no longer available">
+                  <svg class="source-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/></svg>
+                  <span class="source-item-body"><span class="source-item-text">Retired policy page</span><span class="source-item-url">410 Gone · tombstone</span></span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-row" style="margin-top:8px">
+          <div class="chat-answer-followups">
+            <p class="chat-answer-followups-label">Suggested follow-ups</p>
+            <div class="chat-answer-followups-list">
+              <button class="chat-followup-chip">What changed in March?</button>
+              <button class="chat-followup-chip">Show the release note</button>
+            </div>
+          </div>
+        </div>
+        <span class="ds-anno">answer-scoped disclosure: border <code>border-secondary</code> · radius 10 · header padding 8px 12 · rows 44px min-height, 14px, secondary text, primary icon · group count in tertiary</span>
+      </div>
+
+      <div class="ds-grid-2">
+        <div class="ds-card">
+          <span class="ds-label">Sources · chip / card variants</span>
+          <div class="sources-panel">
+            <h3 class="sources-panel-title">Sources<span class="sources-panel-count">3</span></h3>
+            <ul class="sources-list">
+              <li class="sources-item"><a class="source-item" href="#" onclick="return false"><svg class="source-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg><span class="source-item-body"><span class="source-item-text">Onboarding handbook</span></span></a></li>
+              <li class="sources-item"><a class="source-item" href="#" onclick="return false"><svg class="source-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg><span class="source-item-body"><span class="source-item-text">Release notes — March</span></span></a></li>
+              <li class="sources-item"><span class="source-item source-item-gone"><svg class="source-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/></svg><span class="source-item-body"><span class="source-item-text">Retired policy page</span></span></span></li>
+            </ul>
+            <ul class="sources-list sources-list-cards">
+              <li class="sources-item"><a class="source-item source-item-card" href="#" onclick="return false"><svg class="source-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg><span class="source-item-body"><span class="source-item-text">Onboarding handbook</span><span class="source-item-url">kb.example.com/onboarding</span></span></a></li>
+              <li class="sources-item"><a class="source-item source-item-card" href="#" onclick="return false"><svg class="source-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg><span class="source-item-body"><span class="source-item-text">Release notes — March</span><span class="source-item-url">kb.example.com/release-notes</span></span></a></li>
+            </ul>
+          </div>
+          <span class="ds-anno">chip: 32px pill, <code>fill-secondary</code> (light translucent white 0.55) · card: 12px radius, grid <code>minmax(220px, 1fr)</code> · hover: primary border + glow</span>
+        </div>
+
+        <div class="ds-card">
+          <span class="ds-label">Graph evidence viewer · admin-only rail</span>
+          <div class="graph-viewer">
+            <div class="graph-viewer-header">
+              <span class="graph-viewer-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg>Graph evidence</span>
+              <span class="graph-viewer-counts">2 entities · 1 fact · 1 chunk</span>
+            </div>
+            <details class="graph-viewer-diagnostics">
+              <summary class="graph-viewer-diagnostics-summary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brand-color-warning)"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/></svg>Diagnostics (1)</summary>
+              <ul style="margin:0;padding:0 12px 8px;list-style:none;font-size:14px"><li class="graph-viewer-diag-parse">graph_evidence rejected: invalid_type at chunk_links</li></ul>
+            </details>
+            <div class="demo-graph-canvas">
+              <svg class="graph-edge-svg" viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">
+                <line class="graph-edge-fact" x1="96" y1="104" x2="282" y2="150"/>
+                <line class="graph-edge-chunk" x1="166" y1="196" x2="282" y2="150"/>
+              </svg>
+              <div class="graph-node graph-node-selected" style="left:24px;top:74px">
+                <span class="graph-node-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></span>
+                <span class="graph-node-body"><span class="graph-node-label">Onboarding</span><span class="graph-node-meta">Concept · seed</span></span>
+              </div>
+              <div class="graph-node" style="left:286px;top:124px">
+                <span class="graph-node-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></span>
+                <span class="graph-node-body"><span class="graph-node-label">March update</span><span class="graph-node-meta">Event · expansion</span></span>
+              </div>
+              <div class="graph-node" style="left:166px;top:174px;border-style:dashed">
+                <span class="graph-node-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg></span>
+                <span class="graph-node-body"><span class="graph-node-label">chunk-0d5b9201…</span><span class="graph-node-meta">1 citation link</span></span>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--brand-color-border-secondary);color:var(--brand-color-text-secondary);font-size:14px">
+              <span style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px">Provenance · onboarding</span>
+              <span>Drawer 360px · <code>bg-elevated</code> · slide-in 0.2s</span>
+            </div>
+          </div>
+          <span class="ds-anno">rail <code>clamp(360px, 44%, 720px)</code>, collapsed 44px · node 140px radius 7 · fact edge primary, chunk edge dashed secondary · auto-collapse ≤1100px · unmounted when collapsed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <section class="ds-section" id="sidebar">
+      <div class="ds-section-head">
+        <h2>App shell &amp; thread sidebar</h2>
+        <p>280px sidebar (240px compact desktop only), 56px glass header, 32px content padding. Mobile below 860px turns the sidebar into an off-canvas drawer with a 0.7 scrim.</p>
+      </div>
+      <div class="ds-stage ds-flat">
+        <div class="app-shell">
+          <aside class="app-sidebar">
+            <header class="sidebar-brand">
+              <a href="#" onclick="return false" style="text-decoration:none" class="lockup">
+                <svg class="cat-glyph" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/></svg>
+                <span class="wordmark">NodeKAT</span>
+              </a>
+            </header>
+            <div class="sidebar-org-block">
+              <span class="sidebar-org-avatar" aria-hidden="true">AK</span>
+              <p class="sidebar-org" title="Acme Knowledge">Acme Knowledge</p>
+            </div>
+            <div class="sidebar-actions"><button class="btn btn-primary btn-block"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg>New chat</button></div>
+            <nav class="sidebar-threads" aria-label="Conversations">
+              <p class="sidebar-section-label">Recent</p>
+              <div class="thread-sidebar">
+                <div class="thread-search">
+                  <svg class="thread-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input class="field-input thread-search-input" type="search" placeholder="Search conversations" aria-label="Search conversations" />
+                </div>
+                <div class="thread-view-toggle" role="radiogroup" aria-label="Conversation view">
+                  <button type="button" class="thread-view-option is-selected" role="radio" aria-checked="true">Active</button>
+                  <button type="button" class="thread-view-option" role="radio" aria-checked="false">Archived</button>
+                </div>
+                <ul class="thread-list">
+                  <li class="thread-item">
+                    <a class="thread-item-link" href="#" onclick="return false" aria-current="page"><span class="thread-item-title">Onboarding handbook changes</span></a>
+                    <div class="thread-item-actions"><button class="thread-action" aria-label="Rename"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>
+                  </li>
+                  <li class="thread-item"><a class="thread-item-link" href="#" onclick="return false"><span class="thread-item-title">Q3 support escalation themes</span></a></li>
+                  <li class="thread-item"><a class="thread-item-link" href="#" onclick="return false"><span class="thread-item-title">Release notes — March</span></a></li>
+                </ul>
+              </div>
+            </nav>
+            <footer class="sidebar-footer">
+              <nav class="sidebar-nav" aria-label="Account">
+                <a class="sidebar-nav-item" href="#" onclick="return false" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Settings</a>
+                <a class="sidebar-nav-item" href="#" onclick="return false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Admin Settings</a>
+              </nav>
+              <button class="user-menu-trigger">
+                <span class="user-avatar" aria-hidden="true">A</span>
+                <span class="user-meta"><span class="user-name" title="ada@acme.test">ada@acme.test</span></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+              </button>
+            </footer>
+          </aside>
+          <div class="app-main">
+            <header class="app-header">
+              <span class="app-header-title">Onboarding handbook changes</span>
+              <button class="btn btn-secondary" style="margin-left:auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>Share</button>
+            </header>
+            <div class="app-content">
+              <div class="field" style="max-width:360px">
+                <label class="field-label" for="sidebar-demo">Glass header + content gutter</label>
+                <input class="field-input" id="sidebar-demo" placeholder="32px content padding on bg-container" />
+              </div>
+              <span class="ds-anno">shell <code>280px minmax(0, 1fr)</code> · compact desktop rail 240px · header 56px glass <code>rgba(255,255,255,0.03)</code> + blur 10px · mobile ≤860px off-canvas drawer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTOR -->
+    <section class="ds-section" id="connector">
+      <div class="ds-section-head">
+        <h2>Connector row &amp; toggle</h2>
+        <p>Row: radius 12px, <code>bg-elevated</code>, 24px padding, 20px gap. The single switch is 36×20px; status pill + switch sit top-right; facts are separated by a 1px hairline.</p>
+      </div>
+      <div class="ds-two-pane">
+        <div class="connector-row">
+          <div class="connector-row-top">
+            <div class="connector-row-main">
+              <span class="connector-row-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 6h12v12"/></svg></span>
+              <div class="connector-row-heading">
+                <h2 class="connector-row-name">GitHub</h2>
+                <p class="connector-row-description">Search issues, pull requests, and repository docs in your knowledge engine.</p>
+              </div>
+            </div>
+            <div class="connector-row-status">
+              <span class="admin-badge admin-badge-success" id="connector-status-pill">Enabled</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="Enable GitHub" class="connector-switch connector-switch-on" id="connector-switch"><span class="connector-switch-thumb" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="connector-row-actions">
+            <button class="btn btn-secondary">Configure</button>
+          </div>
+          <dl class="connector-facts">
+            <div class="connector-facts-row"><dt>Last sync</dt><dd>Dec 25, 2026, 09:42</dd></div>
+            <div class="connector-facts-row"><dt>Repositories</dt><dd>12 selected</dd></div>
+          </dl>
+        </div>
+        <div class="connector-row">
+          <div class="connector-row-top">
+            <div class="connector-row-main">
+              <span class="connector-row-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8Z"/></svg></span>
+              <div class="connector-row-heading">
+                <h2 class="connector-row-name">Jira</h2>
+                <p class="connector-row-description">Bring project issues and sprint context into answers.</p>
+              </div>
+            </div>
+            <div class="connector-row-status">
+              <span class="admin-badge admin-badge-warning">Needs setup</span>
+              <button type="button" role="switch" aria-checked="false" aria-label="Enable Jira" class="connector-switch" disabled><span class="connector-switch-thumb" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="connector-row-actions"><button class="btn btn-secondary">Configure</button></div>
+          <p class="connector-lock-note" id="connector-lock">Available on the pro plan.</p>
+        </div>
+      </div>
+      <div class="ds-stage">
+        <span class="ds-anno">switch 36×20px pill · <code>fill-tertiary</code> + <code>border</code> · thumb 12px <code>bg-elevated</code> · checked <code>primary</code> + <code>translateX(16px)</code> · disabled cursor not-allowed · lock note 14px secondary · toggle currently interactive</span>
+      </div>
+    </section>
+
+    <!-- DISPLAY PANEL -->
+    <section class="ds-section" id="display">
+      <div class="ds-section-head">
+        <h2>Settings · Display panel</h2>
+        <p>The real theme/density control surface. Segmented radios use hidden inputs with a visible focus ring on the label. Changes apply immediately (optimistic) and persist through the server.</p>
+      </div>
+      <div class="ds-stage" style="max-width:720px">
+        <div class="settings-section-stack">
+          <section class="settings-section">
+            <h2 class="settings-section-title">Theme</h2>
+            <p class="settings-help">Dark is the default. Your choice applies immediately and on your next visit.</p>
+            <fieldset class="settings-fieldset">
+              <legend class="sr-only">Theme</legend>
+              <div class="segmented">
+                <label class="segment">
+                  <input type="radio" name="fc-theme-demo" value="dark" checked onchange="setTheme('dark')" />
+                  <span class="segment-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Dark</span>
+                </label>
+                <label class="segment">
+                  <input type="radio" name="fc-theme-demo" value="light" onchange="setTheme('light')" />
+                  <span class="segment-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Light</span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="settings-section">
+            <h2 class="settings-section-title">Density</h2>
+            <p class="settings-help">Compact tightens spacing and control heights; colors are unchanged.</p>
+            <fieldset class="settings-fieldset">
+              <legend class="sr-only">Density</legend>
+              <div class="segmented">
+                <label class="segment">
+                  <input type="radio" name="fc-density-demo" value="default" checked onchange="setDensity('default')" />
+                  <span class="segment-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Default</span>
+                </label>
+                <label class="segment">
+                  <input type="radio" name="fc-density-demo" value="compact" onchange="setDensity('compact')" />
+                  <span class="segment-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Compact</span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="settings-section">
+            <h2 class="settings-section-title">Suggestions</h2>
+            <label class="switch">
+              <input type="checkbox" role="switch" checked />
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-text">
+                <span class="switch-title">Follow-up suggestions</span>
+                <span class="switch-help">Offer suggested questions after each answer.</span>
+              </span>
+            </label>
+          </section>
+          <p class="save-status" role="status">Changes save automatically.</p>
+        </div>
+        <span class="ds-anno">segmented: <code>fill-quaternary</code> track radius 10 padding 4 · selected label <code>primary-bg</code>/<code>primary-text</code> radius 7 · switch 40×24 checked <code>primary</code></span>
+      </div>
+    </section>
+
+    <!-- BILLING -->
+    <section class="ds-section" id="billing">
+      <div class="ds-section-head">
+        <h2>Billing &amp; plan cards</h2>
+        <p>Plan cards use a 1px gradient hairline border, a 0.28 resting / 0.55 hover primary radial glow, and a −2px hover lift. The period switch track is <code>fill-quaternary</code> in both themes; the thumb is <code>primary-bg</code> with a <code>primary-text</code> label in dark mode, and solid <code>primary</code> with a <code>bg-container</code> label in light mode.</p>
+      </div>
+      <div class="ds-stage">
+        <div style="display:flex;flex-direction:column;gap:16px;max-width:840px">
+          <div class="segmented" style="align-self:center;border-radius:999px;background:var(--brand-color-fill-quaternary);border:1px solid var(--brand-color-border-secondary);padding:3px">
+            <span class="segment-label period-thumb">Annual</span>
+            <span class="segment-label" style="border-radius:999px;min-height:30px;font-size:14px">Monthly</span>
+          </div>
+          <div class="ds-grid-3">
+            <article class="ds-card" style="border-radius:12px;padding:16px;gap:12px">
+              <h3 style="font-size:20px">Starter</h3>
+              <p style="font-size:24px;font-weight:600;margin:0">$100<span style="font-size:14px;font-weight:400;color:var(--brand-color-text-tertiary)"> /mo</span></p>
+              <p style="font-size:14px;color:var(--brand-color-text-secondary);margin:0">billed annually · $1,200/yr</p>
+              <p style="font-size:14px;color:var(--brand-color-text-secondary);margin:0">For a small team putting its first knowledge base to work.</p>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:14px">
+                <li>Up to 3 seats</li><li>5,000 knowledge nodes</li><li>Standard AI Models</li><li>Source-cited answers</li><li>Knowledge graph search</li>
+              </ul>
+              <button class="btn btn-primary btn-block">Choose Starter</button>
+            </article>
+            <article class="ds-card" style="border-radius:12px;padding:16px;gap:12px;border-color:var(--brand-color-primary-border);box-shadow:0 0 0 1px var(--brand-color-primary-border),0 18px 40px -24px var(--brand-color-primary)">
+              <h3 style="font-size:20px">Pro</h3>
+              <p style="font-size:24px;font-weight:600;margin:0">$500<span style="font-size:14px;font-weight:400;color:var(--brand-color-text-tertiary)"> /mo</span></p>
+              <p style="font-size:14px;color:var(--brand-color-text-secondary);margin:0">billed annually · $6,000/yr</p>
+              <p style="font-size:14px;color:var(--brand-color-text-secondary);margin:0">For growing teams that need frontier AI models and MCP &amp; API access.</p>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:14px">
+                <li>15 seats</li><li>100,000 knowledge nodes</li><li>3rd party integrations</li><li>Frontier AI Models</li><li>MCP &amp; API Access</li>
+              </ul>
+              <button class="btn btn-primary btn-block">Choose Pro</button>
+            </article>
+            <article class="ds-card" style="border-radius:12px;padding:16px;gap:12px">
+              <h3 style="font-size:20px">Enterprise</h3>
+              <p style="font-size:24px;font-weight:600;margin:0">Custom</p>
+              <p style="font-size:14px;color:var(--brand-color-text-secondary);margin:0">For large or regulated deployments with custom limits.</p>
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:14px">
+                <li>Unlimited seats</li><li>Unlimited knowledge nodes</li><li>Unlimited connectors</li><li>Frontier &amp; Custom Models</li><li>Custom branding</li><li>MCP &amp; API Access</li><li>SSO</li>
+              </ul>
+              <button class="btn btn-secondary btn-block">Contact us</button>
+            </article>
+          </div>
+          <p class="ds-anno">Prices are in USD. Full plan details and the pricing table are available <a href="#" onclick="return false">here</a>. · radix 12 · price 24/600 · suffix 14/400 tertiary · CTA <code>btn-primary</code> with 2px arrow nudge on hover</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live modal overlay demo -->
+  <div class="modal-overlay" id="live-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="live-modal-title" tabindex="-1">
+      <div class="modal-header">
+        <h2 class="modal-title" id="live-modal-title">Select a plan</h2>
+        <button class="icon-btn" id="close-live-modal" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;color:var(--brand-color-text-secondary)">Pick a plan to finish setting up this workspace. You can change it later.</p>
+        <div class="modal-actions"><button class="btn btn-secondary" id="cancel-live-modal">Close</button><button class="btn btn-primary">Continue</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var readout = document.getElementById('mode-readout');
+      var state = { theme: 'dark', density: 'default' };
+
+      function sync() {
+        if (state.theme === 'light') {
+          root.classList.remove('dark');
+          root.setAttribute('data-theme', 'light');
+        } else {
+          root.classList.add('dark');
+          root.setAttribute('data-theme', 'dark');
+        }
+        if (state.density === 'compact') root.setAttribute('data-density', 'compact');
+        else root.removeAttribute('data-density');
+        document.getElementById('theme-dark').setAttribute('aria-pressed', String(state.theme === 'dark'));
+        document.getElementById('theme-light').setAttribute('aria-pressed', String(state.theme === 'light'));
+        document.getElementById('density-default').setAttribute('aria-pressed', String(state.density === 'default'));
+        document.getElementById('density-compact').setAttribute('aria-pressed', String(state.density === 'compact'));
+        readout.textContent = 'theme=' + state.theme + ' · density=' + state.density;
+        var radio = document.querySelector('input[name="fc-theme-demo"][value="' + state.theme + '"]');
+        if (radio) radio.checked = true;
+        var dRadio = document.querySelector('input[name="fc-density-demo"][value="' + state.density + '"]');
+        if (dRadio) dRadio.checked = true;
+      }
+      window.setTheme = function (theme) { state.theme = theme; sync(); };
+      window.setDensity = function (density) { state.density = density; sync(); };
+      document.getElementById('theme-dark').addEventListener('click', function () { window.setTheme('dark'); });
+      document.getElementById('theme-light').addEventListener('click', function () { window.setTheme('light'); });
+      document.getElementById('density-default').addEventListener('click', function () { window.setDensity('default'); });
+      document.getElementById('density-compact').addEventListener('click', function () { window.setDensity('compact'); });
+
+      /* Connector switch demo */
+      var connector = document.getElementById('connector-switch');
+      var pill = document.getElementById('connector-status-pill');
+      connector.addEventListener('click', function () {
+        var on = connector.getAttribute('aria-checked') !== 'true';
+        connector.setAttribute('aria-checked', String(on));
+        connector.classList.toggle('connector-switch-on', on);
+        pill.textContent = on ? 'Enabled' : 'Not enabled';
+        pill.className = on ? 'admin-badge admin-badge-success' : 'admin-badge admin-badge-neutral';
+      });
+
+      /* Composer send enabled state */
+      var text = document.getElementById('demo-composer-text');
+      var send = document.getElementById('demo-send');
+      text.addEventListener('input', function () { send.disabled = text.value.trim().length === 0; });
+
+      /* Live modal overlay */
+      var overlay = document.getElementById('live-modal');
+      function openModal() {
+        overlay.hidden = false;
+        var dialog = overlay.querySelector('.modal');
+        if (dialog) dialog.focus();
+      }
+      function closeModal() { overlay.hidden = true; }
+      document.getElementById('open-modal').addEventListener('click', openModal);
+      document.getElementById('close-live-modal').addEventListener('click', closeModal);
+      document.getElementById('cancel-live-modal').addEventListener('click', closeModal);
+      overlay.addEventListener('mousedown', function (event) { if (event.target === overlay) closeModal(); });
+      document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !overlay.hidden) closeModal(); });
+
+      sync();
+    })();
+  </script>
+</body>
+</html>

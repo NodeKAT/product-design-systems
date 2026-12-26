@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T22:58:06Z",
+  "title": "Design System: NodeKAT",
+  "extensions": {
+    "colorMeta": {
+      "blueprint-cyan": {
+        "role": "primary",
+        "displayName": "Blueprint Cyan",
+        "canonical": "#38bdf8",
+        "tonalRamp": [
+          "#082f49",
+          "#0c4a6e",
+          "#075985",
+          "#0284c7",
+          "#38bdf8",
+          "#7dd3fc",
+          "#bae6fd",
+          "#f0f9ff"
+        ]
+      },
+      "blueprint-cyan-tint": {
+        "role": "primary",
+        "displayName": "Blueprint Cyan Tint",
+        "canonical": "rgba(56, 189, 248, 0.1)",
+        "tonalRamp": [
+          "#082f49",
+          "#0c4a6e",
+          "#075985",
+          "#0284c7",
+          "#38bdf8",
+          "#7dd3fc",
+          "#bae6fd",
+          "#f0f9ff"
+        ]
+      },
+      "blueprint-cyan-border": {
+        "role": "primary",
+        "displayName": "Blueprint Cyan Border",
+        "canonical": "rgba(56, 189, 248, 0.25)",
+        "tonalRamp": [
+          "#082f49",
+          "#0c4a6e",
+          "#075985",
+          "#0284c7",
+          "#38bdf8",
+          "#7dd3fc",
+          "#bae6fd",
+          "#f0f9ff"
+        ]
+      },
+      "infrastructure-slate": {
+        "role": "neutral",
+        "displayName": "Infrastructure Slate",
+        "canonical": "#1e2125",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#141619",
+          "#1e2125",
+          "#2a2e33",
+          "#374151",
+          "#64748b",
+          "#94a3b8",
+          "#f8fafc"
+        ]
+      },
+      "obsidian-void": {
+        "role": "neutral",
+        "displayName": "Obsidian Void",
+        "canonical": "#0a0a0b",
+        "tonalRamp": [
+          "#050506",
+          "#0a0a0b",
+          "#141619",
+          "#1e2125",
+          "#2a2e33",
+          "#475569",
+          "#94a3b8",
+          "#f8fafc"
+        ]
+      },
+      "footer-obsidian": {
+        "role": "neutral",
+        "displayName": "Footer Obsidian",
+        "canonical": "#070809",
+        "tonalRamp": [
+          "#020203",
+          "#070809",
+          "#101113",
+          "#191b1f",
+          "#26282d",
+          "#3a3d44",
+          "#5b5f67",
+          "#9aa0a8"
+        ]
+      },
+      "shader-midnight-steel": {
+        "role": "neutral",
+        "displayName": "Shader Midnight Steel",
+        "canonical": "#102d52",
+        "tonalRamp": [
+          "#071426",
+          "#0a1d36",
+          "#102d52",
+          "#1a4475",
+          "#28609e",
+          "#4b86c4",
+          "#8bb9e6",
+          "#d5e8f8"
+        ]
+      },
+      "shader-deep-teal": {
+        "role": "neutral",
+        "displayName": "Shader Deep Teal",
+        "canonical": "#0e4d64",
+        "tonalRamp": [
+          "#051d26",
+          "#082f3c",
+          "#0e4d64",
+          "#146d8c",
+          "#1f92b8",
+          "#4ab8d8",
+          "#8fd8ea",
+          "#d6f2f9"
+        ]
+      },
+      "sovereign-white": {
+        "role": "neutral",
+        "displayName": "Sovereign White",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "#1e2125",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "graphite-surface": {
+        "role": "neutral",
+        "displayName": "Graphite Surface",
+        "canonical": "#374151",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "input-surface": {
+        "role": "neutral",
+        "displayName": "Input Surface",
+        "canonical": "rgba(55, 65, 81, 0.5)",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#f3f4f6"
+        ]
+      },
+      "glass-surface": {
+        "role": "neutral",
+        "displayName": "Glass Surface",
+        "canonical": "rgba(255, 255, 255, 0.03)",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#1e2125",
+          "#2a2e33",
+          "#374151",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f8fafc"
+        ]
+      },
+      "glass-dropdown": {
+        "role": "neutral",
+        "displayName": "Glass Dropdown",
+        "canonical": "rgba(30, 33, 37, 0.96)",
+        "tonalRamp": [
+          "#0a0a0b",
+          "#141619",
+          "#1e2125",
+          "#2a2e33",
+          "#374151",
+          "#64748b",
+          "#94a3b8",
+          "#f8fafc"
+        ]
+      },
+      "muted-slate": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#94a3b8",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "subtle-slate": {
+        "role": "neutral",
+        "displayName": "Subtle Slate",
+        "canonical": "#64748b",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "hairline-border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "rgba(248, 250, 252, 0.1)",
+        "tonalRamp": [
+          "#1e2125",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "elevated-border": {
+        "role": "neutral",
+        "displayName": "Elevated Border",
+        "canonical": "rgba(248, 250, 252, 0.2)",
+        "tonalRamp": [
+          "#1e2125",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0",
+          "#f8fafc"
+        ]
+      },
+      "destructive-crimson": {
+        "role": "semantic",
+        "displayName": "Destructive Crimson",
+        "canonical": "oklch(0.58 0.22 27)",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fca5a5",
+          "#fef2f2"
+        ]
+      },
+      "destructive-text": {
+        "role": "semantic",
+        "displayName": "Destructive Text",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fca5a5",
+          "#fef2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Brand Wordmark",
+        "purpose": "Strictly reserved for the NodeKAT wordmark."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero titles and primary landing statements."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings and subpage hero titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings, feature titles, and form headers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Narrative copy and descriptions, constrained to max-w-xl to max-w-2xl."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Data and table headers, footer groups, form field labels, and status labels; never above a heading."
+      },
+      "mono": {
+        "displayName": "Monospace",
+        "purpose": "Data labels, table headers, footer group headers, technical measurements, and tokens."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tactile-action-edge",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4)",
+        "purpose": "Machined inner top highlight on primary Blueprint Cyan CTAs; shifts to 0 6px 16px rgba(0, 0, 0, 0.55) on hover."
+      },
+      {
+        "name": "surface-hover-depth",
+        "value": "0 8px 28px rgba(0, 0, 0, 0.45)",
+        "purpose": "Neutral directional elevation revealed on interactive card hover alongside a Blueprint Cyan border shift."
+      },
+      {
+        "name": "dropdown-depth",
+        "value": "0 20px 40px -10px rgba(0, 0, 0, 0.7)",
+        "purpose": "Deep shadow on floating navigation dropdowns, mobile drawers, and the consent banner."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "140ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Crisp mechanical easing for chamfered button lifts, arrow shifts, and color transitions."
+      },
+      {
+        "name": "spine-reveal",
+        "value": "500ms cubic-bezier(0.16, 1, 0.3, 1) scaleY from the top",
+        "purpose": "The escalation path in a solution hero draws itself once on load."
+      },
+      {
+        "name": "stop-fade",
+        "value": "400ms ease-out opacity, 90-110ms stagger",
+        "purpose": "Dots along a signature path appear in reading order so the sequence reads before the eye reaches the text."
+      },
+      {
+        "name": "citation-pulse",
+        "value": "900ms ease-out background tint to 12% Blueprint Cyan and back",
+        "purpose": "Fires once on the citation chip to show the record behind the answer."
+      },
+      {
+        "name": "price-toggle-slide",
+        "value": "200ms cubic-bezier(0.22, 1, 0.36, 1) translateX",
+        "purpose": "The chamfered Annual / Monthly slab slides between equal segments."
+      },
+      {
+        "name": "consent-rise",
+        "value": "240ms cubic-bezier(0.22, 1, 0.36, 1) translateY(8px) and fade",
+        "purpose": "One-shot first appearance for the consent banner; suppressed under reduced motion."
+      },
+      {
+        "name": "shader-wave-drift",
+        "value": "u_time * 0.08 (prefers-reduced-motion: 0)",
+        "purpose": "Ambient geometric diagonal wave shader motion in the Hero background."
+      },
+      {
+        "name": "context-graph-pulse",
+        "value": "requestAnimationFrame (prefers-reduced-motion: paused)",
+        "purpose": "Gentle node drift and active edge signal pulses in the Hero Institutional Context Graph."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Chamfered Blueprint Cyan primary conversion button with 10px 45-degree diagonal corner cuts, a monospace directional arrow, and a machined tactile top edge.",
+      "html": "<button class=\"ds-btn-primary\">Request a Demo</button>",
+      "css": ".ds-btn-primary { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: #38bdf8; color: #1e2125; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.9375rem; font-weight: 700; padding: 13px 28px; border: none; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4); cursor: pointer; transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease; } .ds-btn-primary::after { content: \"→\"; font-family: 'IBM Plex Mono', monospace; transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { transform: translateY(-1px); background: #7dd3fc; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(0, 0, 0, 0.55); } .ds-btn-primary:hover::after { transform: translateX(3px); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Header Outline CTA",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Compact 8px chamfered 1px-outline CTA used in the top navigation bar, tier cards, and consent actions. 13px bold uppercase sans with 0.04em tracking; fills solid Blueprint Cyan with high-contrast text on hover.",
+      "html": "<a href=\"#\" class=\"ds-btn-outline\">Get Started</a>",
+      "css": ".ds-btn-outline { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; background: transparent; color: #38bdf8; font-family: 'IBM Plex Sans', sans-serif; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: color 140ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-outline::before { content: \"\"; position: absolute; inset: 0; z-index: -2; background: rgba(56, 189, 248, 0.5); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: background-color 140ms ease; } .ds-btn-outline::after { content: \"\"; position: absolute; inset: 1px; z-index: -1; background: #1e2125; clip-path: polygon(7.5px 0, 100% 0, 100% calc(100% - 7.5px), calc(100% - 7.5px) 100%, 0 100%, 0 7.5px); transition: background-color 140ms ease; } .ds-btn-outline:hover { color: #1e2125; transform: translateY(-1px); } .ds-btn-outline:hover::before, .ds-btn-outline:hover::after { background: #38bdf8; } .ds-btn-outline:active { transform: translateY(0); } .ds-btn-outline:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Feature Plate (PlateCard)",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "Dark glass architectural frame with a 1px hairline border on all four sides, four inset 40% cyan corner ticks, a 52px hairline icon square holding a 36px mark beside the title, and a hairline footer action row. The featured variant reserves the raised 5% white fill and 40% cyan hairline for the one recommended option in a set. No 2px top accent rule.",
+      "html": "<a href=\"#\" class=\"ds-card-glass\"><div class=\"ds-card-header\"><div class=\"ds-card-icon\"><svg width=\"36\" height=\"36\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M7 19H18A4 4 0 0 0 18.6 11A6 6 0 0 0 7.2 9.6A4.8 4.8 0 0 0 7 19Z\" /><circle cx=\"13\" cy=\"14\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\" /></svg></div><h3 class=\"ds-card-title\">Security &amp; Data Sovereignty</h3></div><p class=\"ds-card-desc\">Deployed entirely within your private cloud or on-premise environment. Your data never leaves your infrastructure.</p><div class=\"ds-card-footer\"><span>Learn About Security</span><span class=\"ds-card-arrow\">→</span></div></a>",
+      "css": ".ds-card-glass { position: relative; display: flex; flex-direction: column; box-sizing: border-box; text-decoration: none; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(248, 250, 252, 0.1); border-radius: 0.375rem; padding: 24px; transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; } @media (min-width: 768px) { .ds-card-glass { padding: 28px; } } .ds-card-glass::after { content: \"\"; position: absolute; inset: 6px; pointer-events: none; background: linear-gradient(rgba(56,189,248,0.4), rgba(56,189,248,0.4)) left top / 10px 1px no-repeat, linear-gradient(rgba(56,189,248,0.4), rgba(56,189,248,0.4)) left top / 1px 10px no-repeat, linear-gradient(rgba(56,189,248,0.4), rgba(56,189,248,0.4)) right top / 10px 1px no-repeat, linear-gradient(rgba(56,189,248,0.4), rgba(56,189,248,0.4)) right top / 1px 10px no-repeat, linear-gradient(rgba(56,189,248,0.4), rgba(56,189,248,0.4)) left bottom / 10px 1px no-repeat, linear-gradient(rgba(56,189,248,0.4), rgba(56,189,248,0.4)) left bottom / 1px 10px no-repeat, linear-gradient(rgba(56,189,248,0.4), rgba(56,189,248,0.4)) right bottom / 10px 1px no-repeat, linear-gradient(rgba(56,189,248,0.4), rgba(56,189,248,0.4)) right bottom / 1px 10px no-repeat; } .ds-card-glass:hover { background: rgba(255, 255, 255, 0.045); border-color: rgba(56, 189, 248, 0.35); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); } .ds-card-glass--featured { background: rgba(255, 255, 255, 0.05); border-color: rgba(56, 189, 248, 0.4); } .ds-card-glass--featured:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(56, 189, 248, 0.5); } .ds-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; } .ds-card-icon { width: 52px; height: 52px; border: 1px solid rgba(56, 189, 248, 0.25); display: flex; align-items: center; justify-content: center; color: #38bdf8; flex-shrink: 0; } .ds-card-title { margin: 0; font-size: 1.25rem; font-weight: 600; color: #f8fafc; } .ds-card-desc { margin: 0 0 20px 0; font-size: 1rem; line-height: 1.625; color: #94a3b8; } .ds-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid rgba(248, 250, 252, 0.1); color: #f8fafc; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em; }"
+    },
+    {
+      "name": "Assembly Icon",
+      "kind": "icon",
+      "refersTo": "icon-assembly",
+      "description": "Authored 24px-grid glyph at 1.5px stroke with square caps and miter joins. Every glyph carries one filled node dot and one 45 degree chamfer. Rendered at 44px in SpecIndex and 36px inside a 52px PlateHeader square; Lucide is reserved for utility affordances only.",
+      "html": "<span class=\"ds-icon\"><svg width=\"36\" height=\"36\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M7 19H18A4 4 0 0 0 18.6 11A6 6 0 0 0 7.2 9.6A4.8 4.8 0 0 0 7 19Z\" /><circle cx=\"13\" cy=\"14\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\" /></svg></span>",
+      "css": ".ds-icon { display: inline-flex; align-items: center; justify-content: center; color: #38bdf8; } .ds-icon svg { display: block; } .ds-icon-plate { width: 52px; height: 52px; border: 1px solid rgba(56, 189, 248, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #38bdf8; }"
+    },
+    {
+      "name": "Price Toggle",
+      "kind": "toggle",
+      "refersTo": "price-toggle",
+      "description": "Two-segment Annual / Monthly control centred above the tier grid. A 56px hairline-framed track holds two equal segments; the active segment is marked by a chamfered slab (8px 45-degree cuts, 45% Blueprint Cyan edge over a 12% cyan tint) that slides between halves over 200ms with an exponential ease-out. Labels are 13px IBM Plex Mono uppercase at 0.1em tracking, cyan when active and Muted Slate otherwise; state is carried by aria-pressed on the buttons inside a role=\"group\" labelled \"Billing period\", defaulting to annual. It slides; it is never a circular knob or a full-pill track.",
+      "html": "<div class=\"ds-toggle\" role=\"group\" aria-label=\"Billing period\"><span class=\"ds-toggle-thumb\" data-position=\"annual\" aria-hidden=\"true\"></span><button type=\"button\" class=\"ds-toggle-btn\" aria-pressed=\"true\">Annual</button><button type=\"button\" class=\"ds-toggle-btn\" aria-pressed=\"false\">Monthly</button></div>",
+      "css": ".ds-toggle { --ds-toggle-inset: 4px; position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; width: 100%; max-width: 24rem; height: 3.5rem; padding: var(--ds-toggle-inset); border: 1px solid rgba(248, 250, 252, 0.15); background: rgba(255, 255, 255, 0.03); box-sizing: border-box; } .ds-toggle-thumb { position: absolute; top: var(--ds-toggle-inset); bottom: var(--ds-toggle-inset); left: var(--ds-toggle-inset); width: calc(50% - var(--ds-toggle-inset)); background: rgba(56, 189, 248, 0.45); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-toggle-thumb::before { content: \"\"; position: absolute; inset: 1px; background: color-mix(in oklab, #38bdf8 12%, #0a0a0b); clip-path: polygon(7.5px 0, 100% 0, 100% calc(100% - 7.5px), calc(100% - 7.5px) 100%, 0 100%, 0 7.5px); } .ds-toggle-thumb[data-position=\"monthly\"] { transform: translateX(100%); } .ds-toggle-btn { position: relative; z-index: 1; appearance: none; background: transparent; border: 0; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #94a3b8; transition: color 150ms ease; } .ds-toggle-btn:hover { color: #e2e8f0; } .ds-toggle-btn[aria-pressed=\"true\"] { color: #38bdf8; } .ds-toggle-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Pricing Table",
+      "kind": "table",
+      "refersTo": "pricing-table",
+      "description": "Grouped five-column tier comparison. Mono uppercase row-group headers sit above 16px row labels and 14px cells; a cyan check marks inclusion and a slate dash marks absence. The recommended column is raised at 3% white and cyan-titled, and the label column sticks on horizontal scroll with snap points and a mono scroll hint below lg.",
+      "html": "<table class=\"ds-table\"><thead><tr><th class=\"ds-table-label\" scope=\"col\">Feature</th><th scope=\"col\">Starter</th><th class=\"ds-col-raised ds-col-accent\" scope=\"col\">Pro</th><th scope=\"col\">Enterprise</th><th scope=\"col\">Sovereign</th></tr></thead><tbody><tr class=\"ds-table-group\"><th colspan=\"5\" scope=\"rowgroup\">Capacity</th></tr><tr><th class=\"ds-table-label\" scope=\"row\">Knowledge nodes</th><td>5,000</td><td class=\"ds-col-raised ds-col-accent\">100,000</td><td>Custom scale</td><td>Custom scale</td></tr></tbody></table>",
+      "css": ".ds-table { width: 100%; min-width: 760px; border-collapse: collapse; border-top: 1px solid rgba(248, 250, 252, 0.15); text-align: left; } .ds-table th, .ds-table td { padding: 16px; border-bottom: 1px solid rgba(248, 250, 252, 0.1); vertical-align: middle; } .ds-table thead th { padding: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #94a3b8; align-content: end; } .ds-table thead th:not(.ds-table-label) { font-family: 'IBM Plex Sans', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #cbd5e1; } .ds-table thead .ds-col-accent { color: #38bdf8; } .ds-table tbody th { padding: 16px; font-size: 1rem; font-weight: 500; color: #e2e8f0; } .ds-table td { font-size: 0.875rem; line-height: 1.625; color: #cbd5e1; padding: 16px; } .ds-table .ds-table-group th { padding: 40px 0 8px 0; border-bottom: 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #94a3b8; } .ds-table-label { position: sticky; left: 0; z-index: 1; background: #0a0a0b; } .ds-col-raised { background: rgba(255, 255, 255, 0.03); } .ds-col-accent { color: #38bdf8; }"
+    },
+    {
+      "name": "Floating-Label Input",
+      "kind": "input",
+      "refersTo": "input-floating",
+      "description": "Dark translucent form field with a 12px IBM Plex Mono uppercase label positioned above the field (never a floating label). Border and 2px focus ring snap to Blueprint Cyan on focus; invalid fields shift border to Destructive Crimson.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email Address *</span><input class=\"ds-input\" type=\"email\" /></label>",
+      "css": ".ds-field { display: grid; gap: 6px; width: 100%; } .ds-field-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #cbd5e1; } .ds-input { width: 100%; box-sizing: border-box; background: rgba(30, 33, 37, 0.8); color: #f8fafc; font-family: 'IBM Plex Sans', sans-serif; font-size: 1rem; padding: 10px 14px; border: 1px solid rgba(248, 250, 252, 0.15); border-radius: 0.25rem; outline: none; transition: border-color 200ms ease, box-shadow 200ms ease; } .ds-input:focus-visible { border-color: #38bdf8; box-shadow: 0 0 0 2px #38bdf8; outline: none; } .ds-input[aria-invalid=\"true\"] { border-color: oklch(0.58 0.22 27); } .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Top Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Fixed top navigation bar (z-50, py-5), transparent at scroll 0 and transitioning to Glass Surface blur(10px) after 50px scroll. Pairs a 44px emblem and Audiowide cyan wordmark with 15-18px semibold links (12-32px gaps) and a chamfered outline CTA. Active route shows Blueprint Cyan text with a 2px cyan bottom border; floating dropdown panels use Glass Dropdown (rgba(30,33,37,0.96), blur(32px)), 6px radius, and Dropdown Depth. Collapses below 768px into a hamburger and full-width glass drawer.",
+      "html": "<header class=\"ds-header\"><nav class=\"ds-nav\"><div class=\"ds-nav-brand\"><span class=\"ds-nav-wordmark\">NodeKAT</span></div><div class=\"ds-nav-links\"><a href=\"#\" class=\"ds-nav-link ds-nav-link-active\">Features</a><a href=\"#\" class=\"ds-nav-link\">Pricing</a><a href=\"#\" class=\"ds-nav-link\">Docs</a></div><a href=\"#\" class=\"ds-nav-cta\">Get Started</a></nav></header>",
+      "css": ".ds-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); } .ds-nav { max-width: 72rem; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; } .ds-nav-brand { display: flex; align-items: center; gap: 14px; } .ds-nav-wordmark { font-family: 'Audiowide', cursive; font-size: 1.9rem; letter-spacing: 0.05em; color: #38bdf8; } .ds-nav-links { display: flex; align-items: center; gap: 32px; } .ds-nav-link { font-family: 'IBM Plex Sans', sans-serif; font-size: 1.125rem; font-weight: 600; letter-spacing: 0.025em; color: #f8fafc; text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; } .ds-nav-link:hover { color: #38bdf8; } .ds-nav-link-active { color: #38bdf8; border-bottom-color: #38bdf8; } .ds-nav-cta { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; color: #38bdf8; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: color 140ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-cta::before { content: \"\"; position: absolute; inset: 0; z-index: -2; background: rgba(56, 189, 248, 0.5); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); } .ds-nav-cta::after { content: \"\"; position: absolute; inset: 1px; z-index: -1; background: #1e2125; clip-path: polygon(7.5px 0, 100% 0, 100% calc(100% - 7.5px), calc(100% - 7.5px) 100%, 0 100%, 0 7.5px); } .ds-nav-cta:hover { color: #1e2125; transform: translateY(-1px); } .ds-nav-cta:hover::before, .ds-nav-cta:hover::after { background: #38bdf8; } @media (max-width: 767px) { .ds-nav-links { display: none; } }"
+    },
+    {
+      "name": "Signature Frame",
+      "kind": "container",
+      "refersTo": "signature-frame",
+      "description": "Hairline-framed diagram surface for the solution pages. 1px hairline, 3% white fill, four 40% cyan corner ticks, no radius, no shadow, and a 11px mono uppercase caption beneath. Everything inside is HTML and CSS; text is never set in SVG. compact drops the caption and tightens padding for the /solutions index thumbnails.",
+      "html": "<figure><div class=\"ds-signature\"><span class=\"ds-tick ds-tick-tl\"></span><span class=\"ds-tick ds-tick-tr\"></span><span class=\"ds-tick ds-tick-bl\"></span><span class=\"ds-tick ds-tick-br\"></span><div class=\"ds-signature-body\"><!-- module --></div></div><figcaption class=\"ds-caption\">first-week questions · each answer comes from a record</figcaption></figure>",
+      "css": ".ds-signature { position: relative; border: 1px solid rgba(248, 250, 252, 0.1); background: rgba(255, 255, 255, 0.03); padding: 24px 20px; border-radius: 0; box-sizing: border-box; } @media (min-width: 768px) { .ds-signature { padding: 32px; } } .ds-signature--compact { padding: 16px; } .ds-signature .ds-tick { position: absolute; width: 10px; height: 10px; border: 0 solid rgba(56, 189, 248, 0.4); } .ds-signature .ds-tick-tl { top: 6px; left: 6px; border-left-width: 1px; border-top-width: 1px; } .ds-signature .ds-tick-tr { top: 6px; right: 6px; border-right-width: 1px; border-top-width: 1px; } .ds-signature .ds-tick-bl { bottom: 6px; left: 6px; border-left-width: 1px; border-bottom-width: 1px; } .ds-signature .ds-tick-br { bottom: 6px; right: 6px; border-right-width: 1px; border-bottom-width: 1px; } .ds-caption { margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }"
+    },
+    {
+      "name": "Signature Ledger",
+      "kind": "diagram",
+      "refersTo": "signature-ledger",
+      "description": "Developer Onboarding hero module. Four first-week questions, each paired with the source type that answers it (repository, team wiki, design doc, issue tracker) and separated by a leader rule. Hover brightens the leader and the chip; every label is visible at rest.",
+      "html": "<ul class=\"ds-ledger\"><li><span>How does authentication work in this service?</span><span class=\"ds-chip\">Repository</span></li><li><span>Who owns it now?</span><span class=\"ds-chip\">Team wiki</span></li><li><span>Why is it built this way?</span><span class=\"ds-chip\">Design doc</span></li><li><span>What is still in flight?</span><span class=\"ds-chip\">Issue tracker</span></li></ul>",
+      "css": ".ds-ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; } .ds-ledger li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; font-size: 1.25rem; color: #f8fafc; } .ds-chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(248, 250, 252, 0.1); padding: 6px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; white-space: nowrap; } .ds-ledger li:hover .ds-chip { border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; }"
+    },
+    {
+      "name": "Signature Ladder",
+      "kind": "diagram",
+      "refersTo": "signature-ladder",
+      "description": "Support Escalation hero module (Ladder). Three tier stops descend a hairline spine, each with the cost it carries today, and close on one full-width cited resolution in Blueprint Cyan. The spine draws once at 500ms and the stops fade in at 110ms intervals.",
+      "html": "<ol class=\"ds-path\"><li><span class=\"ds-stop\"></span><div class=\"ds-path-row\"><span>Tier 1</span><span class=\"ds-rung\"></span><span class=\"ds-cost\">Reassigns to whoever is on shift.</span></div></li><li><span class=\"ds-stop ds-stop-cyan\"></span><div class=\"ds-path-row\"><span>Named engineer</span><span class=\"ds-rung\"></span><span class=\"ds-cost\">Answers it for the fourth time this month.</span></div></li></ol><div class=\"ds-resolved\"><span>One cited resolution, open to everyone on shift.</span></div>",
+      "css": ".ds-path { list-style: none; margin: 0; padding: 0 0 0 24px; position: relative; display: grid; gap: 16px; } .ds-path::before { content: \"\"; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: rgba(248, 250, 252, 0.2); } .ds-path li { position: relative; } .ds-path .ds-stop { position: absolute; left: -27px; top: 6px; width: 6px; height: 6px; background: rgba(248, 250, 252, 0.5); } .ds-path .ds-stop-cyan { background: #38bdf8; } .ds-path-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #f8fafc; } .ds-path-row .ds-rung { flex: 1; min-width: 48px; height: 1px; background: rgba(248, 250, 252, 0.1); } .ds-path-row .ds-cost { color: #94a3b8; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.9375rem; letter-spacing: 0; text-transform: none; } .ds-resolved { display: flex; gap: 12px; margin-top: 24px; padding-top: 16px; padding-left: 24px; border-top: 1px solid rgba(56, 189, 248, 0.3); color: #f8fafc; }"
+    },
+    {
+      "name": "Signature Clock",
+      "kind": "diagram",
+      "refersTo": "signature-clock",
+      "description": "Sales Engineering hero module (Clock). Four deal moments sit on one hairline rule, each with the artifact that step needs in cyan mono. The final tick is cyan and the rule becomes a vertical rail below md.",
+      "html": "<ol class=\"ds-timeline\"><li><span class=\"ds-tick-dot\"></span><div class=\"ds-moment\">Discovery call</div><div class=\"ds-artifact\">architecture answer</div></li><li><span class=\"ds-tick-dot ds-tick-dot-cyan\"></span><div class=\"ds-moment\">Final review</div><div class=\"ds-artifact\">approved positioning</div></li></ol>",
+      "css": ".ds-timeline { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(248, 250, 252, 0.15); margin: 0; padding: 0; list-style: none; } .ds-timeline li { position: relative; padding: 22px 20px 0 0; } .ds-timeline .ds-tick-dot { position: absolute; top: -3px; left: 0; width: 5px; height: 5px; background: rgba(248, 250, 252, 0.4); } .ds-timeline .ds-tick-dot-cyan { background: #38bdf8; } .ds-timeline .ds-moment { font-size: 1.25rem; color: #f8fafc; } .ds-timeline .ds-artifact { margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 0.8125rem; color: rgba(56, 189, 248, 0.9); }"
+    },
+    {
+      "name": "Signature Conflict",
+      "kind": "diagram",
+      "refersTo": "signature-conflict",
+      "description": "Knowledge Management hero module. Three records answer one question beside the cited answer, and the chip names the record that answer used. It never claims the engine decides which record is authoritative; the reader compares the rest. The chip pulses once at 900ms.",
+      "html": "<div class=\"ds-conflict\"><ul class=\"ds-conflict-list\"><li><span class=\"ds-conflict-kind\">Document</span><span>The original spec, still the first result.</span></li><li><span class=\"ds-conflict-kind\">Wiki page</span><span>An edit that never linked back to it.</span></li><li><span class=\"ds-conflict-kind\">Ticket</span><span>A fix that never made it back into either.</span></li></ul><div class=\"ds-conflict-answer\"><p class=\"ds-caption\">Cited answer</p><p>One answer, and the record it used.</p><span class=\"ds-chip ds-chip-cyan\">cites · wiki page</span></div></div>",
+      "css": ".ds-conflict { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; } .ds-conflict-list { list-style: none; margin: 0; padding: 0; } .ds-conflict-list li { display: flex; gap: 16px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(248, 250, 252, 0.1); font-size: 1rem; color: #94a3b8; } .ds-conflict-list li:first-child { border-top: 0; } .ds-conflict-kind { width: 80px; flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; } .ds-conflict-answer { border-left: 1px solid rgba(248, 250, 252, 0.1); padding-left: 32px; display: flex; flex-direction: column; justify-content: center; } .ds-conflict-answer p { margin: 0; color: #f8fafc; } .ds-chip-cyan { border-color: rgba(56, 189, 248, 0.3); color: #38bdf8; align-self: flex-start; margin-top: 12px; }"
+    },
+    {
+      "name": "Question Heading",
+      "kind": "heading",
+      "refersTo": "question-heading",
+      "description": "Solution band heading. The customer's repeated question is the h2, set at text-3xl scaling to text-5xl with -0.025em tracking and no label above it. The comparison matrix directly beneath is the answer.",
+      "html": "<h2 class=\"ds-question\">Who has seen this error before?</h2>",
+      "css": ".ds-question { max-width: 48rem; margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 1.875rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; color: #f8fafc; } @media (min-width: 768px) { .ds-question { font-size: 3rem; } }"
+    },
+    {
+      "name": "Refusal Plate",
+      "kind": "card",
+      "refersTo": "refusal-plate",
+      "description": "The one device carried identically by every solution page. PlateCard plus the NkDecline glyph and a single sentence: the engine states the sources do not cover the question rather than filling the gap. Written once, never varied per page.",
+      "html": "<div class=\"ds-card-glass ds-refusal\"><div class=\"ds-refusal-head\"><span class=\"ds-refusal-icon\"></span><h3>When the Record Is Missing</h3></div><p>NodeKAT does not fill the gap. It says the sources do not cover the question, so a missing document stays visible instead of turning into a confident wrong answer.</p></div>",
+      "css": ".ds-refusal { padding: 28px 32px; } .ds-refusal-head { display: flex; align-items: center; gap: 16px; } .ds-refusal-icon { display: inline-flex; width: 52px; height: 52px; border: 1px solid rgba(56, 189, 248, 0.25); color: #38bdf8; flex: none; } .ds-refusal h3 { margin: 0; font-size: 1.25rem; font-weight: 600; color: #f8fafc; } .ds-refusal p { margin: 16px 0 0 0; max-width: 42rem; color: #94a3b8; }"
+    },
+    {
+      "name": "FaqIndex",
+      "kind": "nav",
+      "description": "Contents for the FAQ: four columns, one per question group, each headed by a mono uppercase group label, with every question numbered and linked to its anchor. Fills the content width and doubles as page navigation; below md it collapses into a native <details> summary reading \"All N questions\" with no script in either state.",
+      "html": "<nav class=\"ds-faq-index\" aria-label=\"Questions on this page\"><div class=\"ds-faq-col\"><p class=\"ds-faq-group\">Start Here</p><ul class=\"ds-faq-list\"><li><a href=\"#what-is-nodekat\"><span class=\"ds-faq-num\">01</span><span>What is NodeKAT?</span></a></li><li><a href=\"#pricing-model\"><span class=\"ds-faq-num\">02</span><span>Do you charge per seat or per query?</span></a></li></ul></div><div class=\"ds-faq-col\"><p class=\"ds-faq-group\">How It Answers</p><ul class=\"ds-faq-list\"><li><a href=\"#answer-verification\"><span class=\"ds-faq-num\">03</span><span>How do I know an answer is correct?</span></a></li></ul></div></nav>",
+      "css": ".ds-faq-index { display: grid; grid-template-columns: 1fr; gap: 32px 40px; } @media (min-width: 640px) { .ds-faq-index { grid-template-columns: repeat(2, 1fr); } } @media (min-width: 1280px) { .ds-faq-index { grid-template-columns: repeat(4, 1fr); } } .ds-faq-group { margin: 0; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; } .ds-faq-list { list-style: none; margin: 0; padding: 0; } .ds-faq-list a { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(248, 250, 252, 0.1); font-family: 'IBM Plex Sans', sans-serif; font-size: 1rem; line-height: 1.35; color: #cbd5e1; text-decoration: none; transition: color 150ms ease; } .ds-faq-list a:hover { color: #38bdf8; } .ds-faq-num { padding-top: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: #94a3b8; } .ds-faq-list a:hover .ds-faq-num { color: #38bdf8; }"
+    },
+    {
+      "name": "FaqGrid",
+      "kind": "custom",
+      "description": "The FAQ answers themselves, in one band rather than one band per group. Group titles are h2 and each answer is a numbered block in a two-column grid from lg with a hairline top rule; numbers run continuously across groups from FaqIndex. Every block carries a stable slug id with scroll-mt, and a targeted block marks itself with a 2px inset Blueprint Cyan edge and 4% white wash. Answers are never collapsed and blocks carry no hover state or outbound link.",
+      "html": "<section class=\"ds-faq-section\" id=\"start\"><h2 class=\"ds-faq-heading\">Start Here</h2><div class=\"ds-faq-grid\"><article class=\"ds-faq-item\" id=\"what-is-nodekat\"><h3 class=\"ds-faq-question\">What is NodeKAT?</h3><p class=\"ds-faq-answer\">NodeKAT is an enterprise knowledge engine. It assembles a standing layer from the sources a company already has, then answers from that layer.</p></article></div></section>",
+      "css": ".ds-faq-grid { display: grid; grid-template-columns: 1fr; gap: 40px 48px; margin-top: 28px; } @media (min-width: 1024px) { .ds-faq-grid { grid-template-columns: repeat(2, 1fr); } } .ds-faq-heading { margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; color: #f8fafc; } @media (min-width: 768px) { .ds-faq-heading { font-size: 1.875rem; } } .ds-faq-item { scroll-margin-top: 7rem; border-top: 1px solid rgba(248, 250, 252, 0.1); padding-top: 24px; } .ds-faq-item:target { background: rgba(255, 255, 255, 0.04); padding-left: 16px; box-shadow: inset 2px 0 0 #38bdf8; } .ds-faq-question { margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: #f8fafc; } @media (min-width: 768px) { .ds-faq-question { font-size: 1.25rem; } } .ds-faq-answer { margin: 12px 0 0 0; max-width: 36rem; font-family: 'IBM Plex Sans', sans-serif; font-size: 1rem; line-height: 1.625; color: #cbd5e1; }"
+    },
+    {
+      "name": "LegalPage",
+      "kind": "custom",
+      "description": "Read-mode shell with a PageHero, an Obsidian Void body, a sticky mono table of contents on lg, and a quiet contact footer carrying the entity line, effective date, and a link to the contact form instead of a sales CTA. The analytics preference control appears inline in the cookies section. Body links use Blueprint Cyan with an underline on hover.",
+      "html": "<section class=\"ds-legal\"><div class=\"ds-legal-layout\"><aside class=\"ds-legal-toc\"><p class=\"ds-legal-toc-label\">On This Page</p><nav class=\"ds-legal-toc-nav\"><a href=\"#who-we-are\">Who We Are</a><a href=\"#what-we-collect\">What We Collect</a></nav></aside><div class=\"ds-legal-content\"><section id=\"who-we-are\" class=\"ds-legal-section\"><h2 class=\"ds-legal-heading\">Who We Are</h2><p class=\"ds-legal-copy\">NodeKAT LLC operates nodekat.ai.</p></section><div class=\"ds-legal-footer\"><p class=\"ds-legal-entity\">NodeKAT LLC · Denver, Colorado 80203 · United States</p><p class=\"ds-legal-updated\">Last updated: November 25, 2026. Send questions about this document through the <a href=\"/contact\">contact form</a>.</p></div></div></div></section>",
+      "css": ".ds-legal { background: #0a0a0b; padding: 96px 24px; } .ds-legal-layout { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 48px; } @media (min-width: 1024px) { .ds-legal-layout { grid-template-columns: 3fr 9fr; } } .ds-legal-toc { display: none; } @media (min-width: 1024px) { .ds-legal-toc { display: block; } } .ds-legal-toc > * { position: sticky; top: 7rem; } .ds-legal-toc-label { margin: 0 0 16px 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; } .ds-legal-toc-nav { display: grid; gap: 10px; } .ds-legal-toc-nav a { font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; color: #94a3b8; text-decoration: none; transition: color 150ms ease; } .ds-legal-toc-nav a:hover { color: #38bdf8; } .ds-legal-content { max-width: 38rem; } .ds-legal-section { scroll-margin-top: 7rem; margin-bottom: 48px; } .ds-legal-heading { margin: 0 0 12px 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 1.5rem; font-weight: 600; color: #f8fafc; } .ds-legal-copy { margin: 0 0 16px 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 1rem; line-height: 1.625; color: #cbd5e1; } .ds-legal-footer { margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(248, 250, 252, 0.1); font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; line-height: 1.625; color: #94a3b8; } .ds-legal-entity { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; } .ds-legal-updated { margin: 12px 0 0 0; } .ds-legal-updated a { color: #38bdf8; text-decoration: none; } .ds-legal-updated a:hover { text-decoration: underline; }"
+    },
+    {
+      "name": "ConsentBanner",
+      "kind": "custom",
+      "description": "Non-modal consent surface pinned bottom-right at 26rem, full width less 16px margins below md. Glass Dropdown-adjacent fill (#1e2125/95), 1px elevated hairline, 32px blur, Dropdown Depth shadow, and 6px corners. Body copy at 16px in Muted Slate, two equal-weight chamfered outline actions in a two-column grid, and a quiet Privacy policy link. One 240ms rise on first appearance, suppressed under reduced motion; Escape declines, focus is never trapped, and the back-to-top control hides while it is open.",
+      "html": "<section class=\"ds-consent\" aria-label=\"Analytics consent\"><div class=\"ds-consent-panel\"><p class=\"ds-consent-copy\">With your permission, we record page views and clicks to see which pages and buttons work. If you decline, none of it is recorded. Our host counts visits in aggregate either way, without cookies.</p><div class=\"ds-consent-actions\"><button type=\"button\" class=\"ds-consent-btn\">Allow</button><button type=\"button\" class=\"ds-consent-btn\">Decline</button></div><a href=\"/privacy\" class=\"ds-consent-link\">Privacy policy</a></div></section>",
+      "css": ".ds-consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 70; } @media (min-width: 768px) { .ds-consent { left: auto; right: 24px; bottom: 24px; width: 26rem; } } .ds-consent-panel { padding: 20px; border: 1px solid rgba(248, 250, 252, 0.2); border-radius: 0.375rem; background: rgba(30, 33, 37, 0.95); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7); animation: ds-consent-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; } @media (min-width: 768px) { .ds-consent-panel { padding: 24px; } } @keyframes ds-consent-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } @media (prefers-reduced-motion: reduce) { .ds-consent-panel { animation: none; } } .ds-consent-copy { margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 1rem; line-height: 1.625; color: #cbd5e1; } .ds-consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; } .ds-consent-btn { position: relative; isolation: isolate; padding: 10px 20px; border: 0; background: transparent; color: #38bdf8; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; } .ds-consent-btn::before { content: \"\"; position: absolute; inset: 0; z-index: -2; background: rgba(56, 189, 248, 0.5); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); } .ds-consent-btn::after { content: \"\"; position: absolute; inset: 1px; z-index: -1; background: #1e2125; clip-path: polygon(7.5px 0, 100% 0, 100% calc(100% - 7.5px), calc(100% - 7.5px) 100%, 0 100%, 0 7.5px); } .ds-consent-btn:hover { color: #1e2125; } .ds-consent-btn:hover::before, .ds-consent-btn:hover::after { background: #38bdf8; } .ds-consent-link { display: inline-block; margin-top: 16px; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; color: #94a3b8; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.2); text-underline-offset: 4px; transition: color 150ms ease; } .ds-consent-link:hover { color: #38bdf8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sovereign Assembly Blueprint",
+    "overview": "**Creative North Star: \"The Sovereign Assembly Blueprint\"**\n\nNodeKAT's visual system embodies precision-engineered dark infrastructure where scattered institutional knowledge locks into structured, cited nodes without visual noise. Designed with senior enterprise infrastructure, cloud, and cybersecurity gravitas, the interface pairs deep slate containment with luminous cyan telemetry to communicate deterministic accuracy and complete data sovereignty.\n\nThe aesthetic is engineered, restrained, and deterministic. Every surface is intentionally quiet at rest—dark slate canvases, hairline borders, and frosted glass panels—so that verified signals, numbers, and clear copy carry the weight. It explicitly rejects generic neon-purple AI hype, rainbow gradients, and noisy dashboard clutter.",
+    "keyCharacteristics": [
+      "Sovereign Dark Canvas: Deep slate and obsidian backgrounds anchor every page in calm, high-contrast authority.",
+      "Architectural Precision: Crisp 1px hairlines, -2deg skewed section dividers, and luminous cyan signals evoke structured infrastructure without decorative background grids.",
+      "Tonal Containment: Depth is achieved through dark-to-deeper surface shifts and frosted glass layering rather than heavy drop shadows.",
+      "Zero-Fluff Restraint: Visual hierarchy relies on crisp typography, generous breathing room, and disciplined use of a single primary accent."
+    ],
+    "rules": [
+      {
+        "name": "The Signal-Only Cyan Rule",
+        "body": "Blueprint Cyan (#38bdf8) is reserved for primary actions, active states, focus rings, and key brand anchors—never use it for large background fills or decorative multi-color gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Accent Discipline Rule",
+        "body": "Do not introduce competing purple, magenta, or rainbow AI gradients anywhere on the site; multi-tone depth in the hero geometric wave shader stays strictly within Obsidian Void (#0a0a0b), Infrastructure Slate (#1e2125), Midnight Steel (#102d52), Deep Teal (#0e4d64), and Blueprint Cyan (#38bdf8).",
+        "section": "colors"
+      },
+      {
+        "name": "The Wordmark Containment Rule",
+        "body": "Audiowide is reserved exclusively for the NodeKAT wordmark; never use it for section headings, body copy, or UI labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scannable Measure Rule",
+        "body": "Narrative paragraphs and subheadings are constrained to max-w-xl–max-w-2xl so lines remain effortless to read across wide desktop viewports.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "body": "A mono label never sits above a heading, at page, section, or card level. Labels live inside data: matrix columns and headers, table cells, footer groups, form fields, and status. The heading carries its own weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Canvas Rule",
+        "body": "Content sections rely on clean Infrastructure Slate / Obsidian Void tonal alternation, -2deg skewed dividers, and 1px hairlines—never tiled CSS gradient grids or heavy decorative textures behind text.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Content cards and form containers carry zero drop shadow at rest; rely on hairline borders and glass translucency, revealing directional depth only on hover or focus.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One-Move Rule",
+        "body": "A section gets at most one authored motion. Never parallax, never scroll-jacking, never a loop in a content band, never the same entrance on every section. prefers-reduced-motion: reduce freezes every device at its final state, so nothing is lost when motion is off. Hover may add emphasis (a rule brightening to Blueprint Cyan, a label stepping up one slate) but it never reveals information that is hidden at rest.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve the Infrastructure Slate (#1e2125) and Obsidian Void (#0a0a0b) alternating canvas rhythm with -2deg skewed section dividers (keeping the Hero-to-Band-2 transition flat below the Hero footer strip).",
+      "Do reserve Blueprint Cyan (#38bdf8) for primary CTAs, active states, focus rings, the icon set, and verified signal indicators.",
+      "Do use 1-color-per-line editorial contrast headings (#f8fafc on line 1, #38bdf8 on line 2) and keep card body/list copy at 16px (text-base) or larger.",
+      "Do respect prefers-reduced-motion: reduce by freezing the hero shader and graph drift when reduced motion is requested.",
+      "Do focus copy on business outcomes (\"verified answers\", \"cites its source\", \"declines what it cannot verify\") rather than internal technical mechanics."
+    ],
+    "donts": [
+      "Don't mention connector counts, rollout week estimates, or internal search mechanics (e.g., \"hybrid semantic + graph\", \"dynamic ontology\") on the marketing homepage.",
+      "Don't display unverifiable outcome-metric percentages (e.g., \"50% fewer escalations\" or \"98.4% confidence\") in stat cards, badges, or hero callouts.",
+      "Don't combine border-t-2 top accent borders with rounded media frames (border-accent-on-rounded), and never nest bordered cards inside other bordered cards.",
+      "Don't use Audiowide for body text, section headings, or buttons—keep it strictly on the NodeKAT wordmark.",
+      "Don't add heavy drop shadows to resting cards, generic purple/rainbow AI gradients to standard UI surfaces, or a mono label above any heading.",
+      "Don't publish connector counts in copy or in a diagram, and don't put brand marks on a solution page.",
+      "Don't claim the engine decides which source is authoritative. A cited answer shows the record it used; the reader compares the rest."
+    ]
+  }
+}

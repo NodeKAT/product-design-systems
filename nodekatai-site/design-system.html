@@ -1,0 +1,2901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NodeKAT: Design System Specimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blueprint-cyan: #38bdf8;
+      --blueprint-cyan-tint: rgba(56, 189, 248, 0.1);
+      --blueprint-cyan-border: rgba(56, 189, 248, 0.25);
+      --infrastructure-slate: #1e2125;
+      --obsidian-void: #0a0a0b;
+      --sovereign-white: #f8fafc;
+      --graphite-surface: #374151;
+      --input-surface: rgba(55, 65, 81, 0.5);
+      --glass-surface: rgba(255, 255, 255, 0.03);
+      --glass-dropdown: rgba(30, 33, 37, 0.96);
+      --muted-slate: #94a3b8;
+      --subtle-slate: #64748b;
+      --hairline-border: rgba(248, 250, 252, 0.1);
+      --elevated-border: rgba(248, 250, 252, 0.2);
+      --destructive-crimson: oklch(0.58 0.22 27);
+      --destructive-text: #f87171;
+
+      --font-sans: 'IBM Plex Sans', sans-serif;
+      --font-brand: 'Audiowide', cursive;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.625rem;
+      --radius-xl: 0.75rem;
+      --radius-2xl: 1rem;
+      --radius-3xl: 1.5rem;
+      --radius-full: 9999px;
+
+      --topbar-bg: rgba(30, 33, 37, 0.92);
+      --nav-link-color: rgba(248, 250, 252, 0.8);
+      --btn-primary-text: #1e2125;
+      --btn-outline-border: rgba(56, 189, 248, 0.55);
+      --rule-border: rgba(56, 189, 248, 0.25);
+      --card-hover-bg: rgba(255, 255, 255, 0.045);
+      --subtle-border: rgba(255, 255, 255, 0.08);
+      --raised-surface: rgba(255, 255, 255, 0.03);
+      --divider-border: rgba(56, 189, 248, 0.12);
+      --focus-ring-cyan: rgba(56, 189, 248, 0.35);
+      --focus-ring-error: rgba(248, 113, 113, 0.25);
+    }
+
+    [data-theme="light"] {
+      --blueprint-cyan: #075985;
+      --blueprint-cyan-tint: #f0f9ff;
+      --blueprint-cyan-border: #7dd3fc;
+      --infrastructure-slate: #f8fafc;
+      --obsidian-void: #f1f5f9;
+      --sovereign-white: #0a0a0b;
+      --graphite-surface: #e2e8f0;
+      --input-surface: #f1f5f9;
+      --glass-surface: #f8fafc;
+      --glass-dropdown: #f8fafc;
+      --muted-slate: #475569;
+      --subtle-slate: #64748b;
+      --hairline-border: #cbd5e1;
+      --elevated-border: #94a3b8;
+      --destructive-crimson: #dc2626;
+      --destructive-text: #dc2626;
+
+      --topbar-bg: #f8fafc;
+      --nav-link-color: #334155;
+      --btn-primary-text: #f8fafc;
+      --btn-outline-border: #075985;
+      --rule-border: #7dd3fc;
+      --card-hover-bg: #f1f5f9;
+      --subtle-border: #cbd5e1;
+      --raised-surface: rgba(7, 89, 133, 0.05);
+      --divider-border: #cbd5e1;
+      --focus-ring-cyan: rgba(7, 89, 133, 0.25);
+      --focus-ring-error: rgba(220, 38, 38, 0.2);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: rgba(56, 189, 248, 0.28);
+      color: var(--sovereign-white);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background: var(--infrastructure-slate);
+      color: var(--sovereign-white);
+      scrollbar-color: rgba(56, 189, 248, 0.35) var(--obsidian-void);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-size: 1rem;
+      line-height: 1.625;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blueprint-cyan);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      padding: 8px 16px;
+      background: var(--blueprint-cyan);
+      color: var(--btn-primary-text);
+      font-size: 0.875rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      transition: top 150ms ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-brand);
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      color: var(--blueprint-cyan);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-slate);
+      border-left: 1px solid var(--hairline-border);
+      padding-left: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .topbar-inner {
+        gap: 12px;
+      }
+      .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-links a {
+        white-space: nowrap;
+      }
+    }
+
+    .nav-links a {
+      color: var(--nav-link-color);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 200ms ease, border-color 200ms ease;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--sovereign-white);
+      border: 1px solid var(--hairline-border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--blueprint-cyan);
+      color: var(--blueprint-cyan);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--blueprint-cyan);
+      border-bottom-color: var(--blueprint-cyan);
+    }
+
+    /* Layout & Sections */
+    .section {
+      position: relative;
+      padding: 80px 24px;
+      background: var(--infrastructure-slate);
+      scroll-margin-top: 96px;
+    }
+
+    .section-dark {
+      background: var(--obsidian-void);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-divider {
+      position: relative;
+      height: 72px;
+      margin-top: -36px;
+      margin-bottom: -36px;
+      z-index: 10;
+      transform: skewY(-2deg);
+      background: var(--infrastructure-slate);
+      border-top: 1px solid var(--divider-border);
+    }
+
+    .section-divider-dark {
+      background: var(--obsidian-void);
+    }
+
+    h1 {
+      font-size: 3.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin: 0 0 16px 0;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.25rem;
+      }
+    }
+
+    h2 {
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0 0 12px 0;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      margin: 0 0 8px 0;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: var(--muted-slate);
+      max-width: 68ch;
+      text-wrap: pretty;
+      margin: 0 0 32px 0;
+    }
+
+    .group-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blueprint-cyan);
+      margin: 32px 0 14px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .glass-panel {
+      background: var(--glass-surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--hairline-border);
+      border-radius: var(--radius-sm);
+      padding: 32px;
+    }
+
+    .arch-col {
+      border-top: 1px solid var(--hairline-border);
+      padding-top: 24px;
+    }
+
+    /* Color Swatches */
+    .swatch-card {
+      background: var(--glass-surface);
+      border: 1px solid var(--hairline-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .swatch-card:hover {
+      border-color: var(--blueprint-cyan-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .swatch-preview {
+      height: 76px;
+      position: relative;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    .swatch-preview-border {
+      background: #1e2125;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .swatch-border-sample {
+      width: 100%;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .swatch-body {
+      padding: 16px;
+    }
+
+    .swatch-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .swatch-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.875rem;
+      color: var(--muted-slate);
+      margin-bottom: 8px;
+    }
+
+    .swatch-note {
+      font-size: 0.75rem;
+      color: var(--muted-slate);
+      margin-bottom: 10px;
+    }
+
+    .copy-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--blueprint-cyan);
+      background: var(--blueprint-cyan-tint);
+      border: 1px solid var(--blueprint-cyan-border);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--blueprint-cyan);
+      color: var(--btn-primary-text);
+    }
+
+    .ramp {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      margin-top: 12px;
+    }
+
+    .ramp-step {
+      height: 24px;
+      border: 1px solid var(--subtle-border);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Typography Specimen */
+    .type-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    @media (max-width: 768px) {
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--muted-slate);
+      line-height: 1.5;
+    }
+
+    .type-meta strong {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--blueprint-cyan);
+      margin-bottom: 4px;
+    }
+
+    .type-display-specimen {
+      font-size: 3.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 768px) {
+      .type-display-specimen {
+        font-size: 2.25rem;
+      }
+    }
+
+    /* Shapes & Spacing */
+    .shape-box {
+      background: var(--blueprint-cyan-tint);
+      border: 1px solid var(--blueprint-cyan-border);
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--sovereign-white);
+    }
+
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    .spacing-label {
+      width: 100px;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--muted-slate);
+    }
+
+    .spacing-track {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spacing-bar {
+      height: 14px;
+      max-width: 100%;
+      background: var(--blueprint-cyan);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Component Showcase */
+    .component-stage {
+      border-top: 1px solid var(--hairline-border);
+      padding: 24px 0 8px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+
+    .component-stage-full {
+      border-top: 1px solid var(--hairline-border);
+      padding: 24px 0 8px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stage-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted-slate);
+    }
+
+    .stage-preview {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      min-height: 72px;
+    }
+
+    /* Actual DS Component Styles */
+    .ds-btn-primary {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: transparent;
+      color: var(--btn-primary-text);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 180ms ease;
+    }
+
+    .ds-btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--blueprint-cyan);
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+
+    .ds-btn-primary::after {
+      content: "→";
+      font-family: var(--font-mono);
+      font-weight: 600;
+      transition: transform 180ms ease;
+    }
+
+    .ds-btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .ds-btn-primary:hover:not(:disabled)::after {
+      transform: translateX(3px);
+    }
+
+    .ds-btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .ds-btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ds-btn-primary:disabled::after {
+      content: "";
+      display: none;
+    }
+
+    .ds-btn-outline {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--sovereign-white);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 0;
+      cursor: pointer;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .ds-btn-outline::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: var(--btn-outline-border);
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      transition: background-color 180ms ease;
+    }
+
+    .ds-btn-outline::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      z-index: -1;
+      background: var(--infrastructure-slate);
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      transition: background-color 180ms ease;
+    }
+
+    .ds-btn-outline:hover {
+      color: var(--btn-primary-text);
+      transform: translateY(-1px);
+    }
+
+    .ds-btn-outline:hover::before,
+    .ds-btn-outline:hover::after {
+      background: var(--blueprint-cyan);
+    }
+
+    .ds-card-glass {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      text-decoration: none;
+      background: var(--glass-surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--hairline-border);
+      border-radius: var(--radius-sm);
+      padding: 24px 28px 20px 28px;
+      transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease, transform 200ms ease;
+    }
+
+    .ds-card-glass:hover {
+      background: var(--card-hover-bg);
+      border-color: var(--blueprint-cyan-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .ds-card-glass::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--blueprint-cyan-border), var(--blueprint-cyan-border)) left top / 10px 1px no-repeat,
+        linear-gradient(var(--blueprint-cyan-border), var(--blueprint-cyan-border)) left top / 1px 10px no-repeat,
+        linear-gradient(var(--blueprint-cyan-border), var(--blueprint-cyan-border)) right top / 10px 1px no-repeat,
+        linear-gradient(var(--blueprint-cyan-border), var(--blueprint-cyan-border)) right top / 1px 10px no-repeat,
+        linear-gradient(var(--blueprint-cyan-border), var(--blueprint-cyan-border)) left bottom / 10px 1px no-repeat,
+        linear-gradient(var(--blueprint-cyan-border), var(--blueprint-cyan-border)) left bottom / 1px 10px no-repeat,
+        linear-gradient(var(--blueprint-cyan-border), var(--blueprint-cyan-border)) right bottom / 10px 1px no-repeat,
+        linear-gradient(var(--blueprint-cyan-border), var(--blueprint-cyan-border)) right bottom / 1px 10px no-repeat;
+    }
+
+    .ds-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ds-card-icon {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--blueprint-cyan-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blueprint-cyan);
+      flex-shrink: 0;
+    }
+
+    .ds-card-title {
+      margin: 0 0 10px 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--sovereign-white);
+    }
+
+    .ds-card-desc {
+      margin: 0 0 20px 0;
+      font-size: 0.875rem;
+      line-height: 1.625;
+      color: var(--muted-slate);
+    }
+
+    .ds-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline-border);
+      color: var(--sovereign-white);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .ds-card-arrow {
+      font-family: var(--font-mono);
+      color: var(--blueprint-cyan);
+      transition: transform 180ms ease;
+    }
+
+    .ds-card-glass:hover .ds-card-arrow {
+      transform: translateX(4px);
+    }
+
+    .ds-field {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+
+    .ds-input {
+      width: 100%;
+      background: var(--input-surface);
+      color: var(--sovereign-white);
+      caret-color: var(--blueprint-cyan);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      padding: 20px 12px 8px 12px;
+      border: 1px solid var(--hairline-border);
+      border-radius: var(--radius-md);
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .ds-input:focus {
+      border-color: var(--blueprint-cyan);
+      outline: 2px solid var(--blueprint-cyan);
+      outline-offset: 1px;
+      box-shadow: 0 0 0 2px var(--focus-ring-cyan);
+    }
+
+    .ds-input-error,
+    .ds-input-error:focus {
+      border-color: var(--destructive-crimson);
+      outline-color: var(--destructive-crimson);
+      box-shadow: 0 0 0 2px var(--focus-ring-error);
+    }
+
+    .ds-field-label {
+      position: absolute;
+      left: 12px;
+      top: 14px;
+      font-size: 0.875rem;
+      color: var(--muted-slate);
+      pointer-events: none;
+      transition: all 250ms ease;
+    }
+
+    .ds-input:focus + .ds-field-label,
+    .ds-input:not(:placeholder-shown) + .ds-field-label {
+      top: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--blueprint-cyan);
+    }
+
+    .ds-field-label-error,
+    .ds-input-error:focus + .ds-field-label-error,
+    .ds-input-error:not(:placeholder-shown) + .ds-field-label-error {
+      top: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--destructive-text);
+    }
+
+    .ds-error-msg {
+      color: var(--destructive-text);
+      font-size: 0.75rem;
+      margin: 6px 0 0 4px;
+    }
+
+    .ds-nav-demo {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--hairline-border);
+      border-radius: var(--radius-xl);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ds-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ds-nav-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--nav-link-color);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .ds-nav-link-active {
+      color: var(--blueprint-cyan);
+      border-bottom-color: var(--blueprint-cyan);
+    }
+
+    /* Named Rules & Guardrails (Architectural Index & Hairline Ledger) */
+    .rules-index {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 768px) {
+      .rules-index {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rule-entry {
+      border-top: 1px solid var(--rule-border);
+      padding-top: 16px;
+    }
+
+    .rule-entry h3 {
+      margin: 0 0 6px 0;
+      color: var(--blueprint-cyan);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .rule-entry p {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--muted-slate);
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline-border);
+      border-bottom: 1px solid var(--hairline-border);
+    }
+
+    @media (max-width: 768px) {
+      .ledger-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ledger-col {
+      padding: 24px 0;
+    }
+
+    .ledger-col:first-child {
+      padding-right: 32px;
+      border-right: 1px solid var(--hairline-border);
+    }
+
+    .ledger-col:last-child {
+      padding-left: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .ledger-col:first-child {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline-border);
+      }
+      .ledger-col:last-child {
+        padding-left: 0;
+      }
+    }
+
+    .ledger-heading {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 16px 0;
+    }
+
+    .ledger-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .ledger-list li {
+      padding: 14px 0;
+      border-top: 1px solid var(--hairline-border);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--muted-slate);
+    }
+
+    .ledger-list-do li strong {
+      color: var(--blueprint-cyan);
+      font-weight: 600;
+    }
+
+    .ledger-list-dont li strong {
+      color: var(--destructive-text);
+      font-weight: 600;
+    }
+
+    /* Back to Top Pill */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 40;
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-full);
+      background: var(--blueprint-cyan-tint);
+      border: 1px solid var(--blueprint-cyan-border);
+      color: var(--blueprint-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 250ms ease, background-color 250ms ease, color 250ms ease, transform 250ms ease;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--blueprint-cyan);
+      color: var(--btn-primary-text);
+      transform: translateY(-2px);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      max-width: min(360px, calc(100vw - 112px));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--glass-dropdown);
+      border: 1px solid var(--blueprint-cyan-border);
+      color: var(--sovereign-white);
+      padding: 10px 16px;
+      border-radius: var(--radius-lg);
+      font-size: 0.875rem;
+      font-family: var(--font-mono);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* Icons */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      border-top: 1px solid var(--hairline-border);
+      border-left: 1px solid var(--hairline-border);
+    }
+
+    .icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 20px 16px;
+      border-right: 1px solid var(--hairline-border);
+      border-bottom: 1px solid var(--hairline-border);
+      color: var(--blueprint-cyan);
+    }
+
+    .icon-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--sovereign-white);
+    }
+
+    .icon-key {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      color: var(--muted-slate);
+    }
+
+    .icon-ladder {
+      display: flex;
+      align-items: flex-end;
+      gap: 32px;
+      padding: 28px 24px;
+      border: 1px solid var(--hairline-border);
+      background: var(--glass-surface);
+      color: var(--blueprint-cyan);
+      margin-bottom: 40px;
+    }
+
+    .icon-ladder-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-ladder-item span {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--muted-slate);
+    }
+
+    .icon-spec {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--blueprint-cyan);
+      margin-bottom: 8px;
+    }
+
+    .icon-spec-desc {
+      margin: 0;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: var(--muted-slate);
+    }
+
+    .icon-rules {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--muted-slate);
+    }
+
+    .ds-index-row {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      width: 100%;
+      color: var(--blueprint-cyan);
+    }
+
+    .ds-index-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--sovereign-white);
+      margin-bottom: 6px;
+    }
+
+    .ds-index-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.625;
+      color: var(--muted-slate);
+      max-width: 28rem;
+    }
+
+    /* Pricing */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ds-toggle {
+      --ds-toggle-inset: 4px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      width: 100%;
+      max-width: 24rem;
+      height: 3.5rem;
+      padding: var(--ds-toggle-inset);
+      border: 1px solid var(--hairline-border);
+      background: var(--glass-surface);
+    }
+
+    .ds-toggle-thumb {
+      position: absolute;
+      top: var(--ds-toggle-inset);
+      bottom: var(--ds-toggle-inset);
+      left: var(--ds-toggle-inset);
+      width: calc(50% - var(--ds-toggle-inset));
+      background: color-mix(in oklab, var(--blueprint-cyan) 45%, transparent);
+      clip-path: polygon(
+        8px 0, 100% 0, 100% calc(100% - 8px),
+        calc(100% - 8px) 100%, 0 100%, 0 8px
+      );
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ds-toggle-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      background: color-mix(in oklab, var(--blueprint-cyan) 12%, var(--obsidian-void));
+      clip-path: polygon(
+        7.5px 0, 100% 0, 100% calc(100% - 7.5px),
+        calc(100% - 7.5px) 100%, 0 100%, 0 7.5px
+      );
+    }
+
+    .ds-toggle[data-position="monthly"] .ds-toggle-thumb {
+      transform: translateX(100%);
+    }
+
+    .ds-toggle-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-slate);
+      transition: color 150ms ease;
+    }
+
+    .ds-toggle-btn:hover {
+      color: var(--sovereign-white);
+    }
+
+    .ds-toggle-btn.is-active {
+      color: var(--blueprint-cyan);
+    }
+
+    .ds-price-card {
+      padding: 28px;
+    }
+
+    .ds-price-name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--sovereign-white);
+    }
+
+    .ds-price-overview {
+      margin: 8px 0 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--muted-slate);
+    }
+
+    .ds-price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 24px;
+    }
+
+    .ds-price-amount strong {
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--sovereign-white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ds-price-amount span {
+      font-size: 0.875rem;
+      color: var(--muted-slate);
+    }
+
+    .ds-price-note {
+      margin: 8px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-slate);
+    }
+
+    .ds-price-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 24px 0 0;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--hairline-border);
+    }
+
+    .ds-price-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--muted-slate);
+    }
+
+    .ds-price-list .ds-check {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .ds-check {
+      color: var(--blueprint-cyan);
+    }
+
+    .ds-dash {
+      color: var(--subtle-slate);
+    }
+
+    .ds-table-wrap {
+      overflow-x: auto;
+    }
+
+    .ds-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      border-top: 1px solid var(--elevated-border);
+      text-align: left;
+    }
+
+    .ds-table th,
+    .ds-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--hairline-border);
+      vertical-align: middle;
+    }
+
+    .ds-table thead th {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--muted-slate);
+    }
+
+    .ds-table thead th:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ds-table tbody th {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--sovereign-white);
+    }
+
+    .ds-table td {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--muted-slate);
+    }
+
+    .ds-table .ds-table-group th {
+      padding-top: 32px;
+      padding-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-slate);
+    }
+
+    .ds-col-raised {
+      background: var(--raised-surface);
+    }
+
+    .ds-col-accent {
+      color: var(--blueprint-cyan);
+    }
+
+
+    /* Solution signature modules */
+    .ds-modules {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 40px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .ds-modules { grid-template-columns: 1fr; }
+    }
+
+    .ds-signature {
+      position: relative;
+      border: 1px solid var(--hairline-border);
+      background: var(--raised-surface);
+      padding: 24px 28px;
+    }
+
+    .ds-tick {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 0 solid var(--blueprint-cyan-border);
+    }
+
+    .ds-tick-tl { top: 6px; left: 6px; border-left-width: 1px; border-top-width: 1px; }
+    .ds-tick-tr { top: 6px; right: 6px; border-right-width: 1px; border-top-width: 1px; }
+    .ds-tick-bl { bottom: 6px; left: 6px; border-left-width: 1px; border-bottom-width: 1px; }
+    .ds-tick-br { bottom: 6px; right: 6px; border-right-width: 1px; border-bottom-width: 1px; }
+
+    .ds-caption {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted-slate);
+    }
+
+    .ds-ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+
+    .ds-ledger li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      font-size: 1rem;
+      color: var(--foreground);
+    }
+
+    .ds-ledger .ds-leader {
+      display: none;
+      height: 1px;
+      flex: 1;
+      background: var(--hairline-border);
+    }
+
+    .ds-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--hairline-border);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted-slate);
+      white-space: nowrap;
+    }
+
+    .ds-chip-cyan {
+      border-color: var(--blueprint-cyan-border);
+      color: var(--blueprint-cyan);
+    }
+
+    .ds-path { list-style: none; margin: 0; padding: 0 0 0 24px; position: relative; display: grid; gap: 16px; }
+
+    .ds-path::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--hairline-border);
+    }
+
+    .ds-path li { position: relative; }
+
+    .ds-path .ds-stop {
+      position: absolute;
+      left: -27px;
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      background: var(--muted-slate);
+    }
+
+    .ds-path .ds-stop-cyan { background: var(--blueprint-cyan); }
+
+    .ds-path-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--foreground);
+    }
+
+    .ds-path-row .ds-rung { flex: 1; min-width: 48px; height: 1px; background: var(--hairline-border); }
+    .ds-path-row .ds-cost {
+      color: var(--muted-slate);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .ds-resolved {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 24px;
+      padding-left: 24px;
+      border-top: 1px solid var(--blueprint-cyan-border);
+      padding-top: 16px;
+      color: var(--foreground);
+      font-size: 0.9375rem;
+    }
+
+    .ds-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--hairline-border);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-timeline li { position: relative; padding: 22px 20px 0 0; }
+
+    .ds-timeline .ds-tick-dot {
+      position: absolute;
+      top: -3px;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      background: var(--muted-slate);
+    }
+
+    .ds-timeline .ds-tick-dot-cyan { background: var(--blueprint-cyan); }
+
+    .ds-timeline .ds-moment { font-size: 1rem; color: var(--foreground); }
+
+    .ds-timeline .ds-artifact {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--blueprint-cyan);
+    }
+
+    .ds-conflict { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; }
+
+    .ds-conflict-list { list-style: none; margin: 0; padding: 0; }
+
+    .ds-conflict-list li {
+      display: flex;
+      gap: 16px;
+      align-items: baseline;
+      padding: 10px 0;
+      border-top: 1px solid var(--hairline-border);
+      font-size: 0.875rem;
+      color: var(--muted-slate);
+    }
+
+    .ds-conflict-list li:first-child { border-top: 0; }
+
+    .ds-conflict-kind {
+      width: 80px;
+      flex: none;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted-slate);
+    }
+
+    .ds-conflict-answer { border-left: 1px solid var(--hairline-border); padding-left: 32px; display: flex; flex-direction: column; justify-content: center; }
+    .ds-conflict-answer p { margin: 0; color: var(--foreground); font-size: 1rem; }
+    .ds-conflict-answer .ds-caption { margin-top: 0; margin-bottom: 8px; }
+
+    @media (max-width: 720px) {
+      .ds-timeline { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--hairline-border); }
+      .ds-timeline li { padding: 0 0 20px 20px; }
+      .ds-timeline .ds-tick-dot { top: 6px; left: -3px; }
+      .ds-conflict { grid-template-columns: 1fr; gap: 20px; }
+      .ds-conflict-answer { border-left: 0; border-top: 1px solid var(--hairline-border); padding-left: 0; padding-top: 16px; }
+    }
+
+  </style>
+
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand-lockup">
+        <svg width="28" height="27" viewBox="0 0 306 297" aria-hidden="true">
+          <g transform="translate(0,297) scale(0.1,-0.1)" fill="var(--blueprint-cyan)" stroke="none">
+            <path d="M169 2941 c-42 -43 -41 -93 6 -136 l34 -33 11 -248 c6 -137 15 -341 20 -454 l8 -205 -23 -20 c-51 -44 -57 -85 -20 -139 29 -43 33 -10 -40 -381 -24 -121 -48 -249 -55 -285 -16 -92 -18 -97 -45 -104 -56 -14 -77 -107 -35 -151 28 -30 73 -40 110 -25 25 11 33 9 62 -13 18 -13 159 -110 313 -214 477 -324 435 -292 435 -330 0 -73 84 -116 150 -77 27 16 31 16 156 -31 228 -84 259 -95 279 -94 11 0 108 33 215 73 l194 73 31 -18 c36 -23 57 -24 94 -5 30 16 51 53 52 94 0 23 15 37 102 94 56 37 179 120 272 183 424 290 403 277 439 265 63 -21 126 26 126 93 0 29 -34 75 -65 87 -20 8 -25 25 -50 157 -15 81 -47 245 -70 363 l-43 215 24 28 c36 42 33 96 -7 135 l-32 31 12 273 c6 150 14 355 18 456 l6 183 27 14 c26 13 50 52 50 80 0 48 -52 95 -105 95 -39 0 -85 -50 -85 -92 0 -36 23 -18 -458 -365 -139 -101 -145 -104 -176 -93 -41 13 -76 1 -102 -34 l-19 -26 -173 9 -173 9 -33 36 c-26 28 -41 36 -69 36 -37 0 -87 -32 -87 -56 0 -10 -15 -14 -57 -15 -32 0 -114 -4 -183 -7 l-125 -7 -29 33 c-30 34 -69 42 -107 21 -17 -8 -34 1 -112 58 -51 38 -185 136 -299 218 -198 143 -207 152 -208 183 0 48 -46 92 -95 92 -27 0 -44 -8 -66 -29z m2534 -233 c-22 -34 -64 -106 -95 -158 -30 -52 -112 -189 -180 -305 -172 -289 -228 -385 -228 -390 0 -3 12 -5 28 -5 25 1 40 22 187 273 287 489 382 647 386 643 4 -4 -11 -391 -28 -751 -8 -151 -9 -160 -28 -163 -19 -3 -195 128 -278 206 -28 26 -29 27 -43 8 -8 -11 -14 -22 -14 -25 1 -3 66 -58 145 -120 80 -63 142 -118 138 -121 -5 -4 -82 -3 -173 1 -91 4 -234 8 -318 9 -83 1 -160 4 -170 7 -9 2 -27 18 -39 35 -20 29 -21 32 -6 82 9 28 32 107 52 176 35 119 38 125 68 133 29 9 37 5 115 -57 75 -60 84 -65 95 -49 7 9 13 19 12 22 0 3 -36 34 -80 69 -75 59 -79 65 -79 102 0 38 3 41 98 109 53 39 180 131 282 205 102 73 186 132 188 131 2 -2 -14 -32 -35 -67z m-2132 -105 c127 -93 250 -181 274 -198 42 -28 45 -33 44 -75 0 -44 -2 -46 -74 -103 -77 -60 -86 -75 -60 -97 12 -10 28 -1 94 54 66 55 84 66 105 60 34 -8 40 -18 64 -104 11 -41 33 -116 48 -166 l27 -91 -23 -30 c-22 -31 -22 -31 -148 -37 -70 -3 -224 -8 -342 -11 -177 -5 -212 -4 -199 7 8 7 75 60 147 118 73 57 132 107 132 110 0 3 -7 13 -15 24 -17 22 -2 31 -184 -117 -140 -114 -161 -119 -161 -39 0 26 -7 215 -16 420 -8 205 -14 387 -12 405 4 29 5 30 14 11 5 -11 34 -63 65 -115 114 -189 436 -735 448 -756 8 -16 21 -23 41 -23 17 0 30 2 30 5 0 3 -42 76 -93 163 -52 86 -154 258 -227 382 -73 124 -152 258 -176 298 -24 39 -41 72 -39 72 3 0 109 -75 236 -167z m877 -299 c2 -14 -40 -84 -123 -204 -70 -100 -129 -189 -132 -196 -3 -8 -15 -14 -27 -14 -18 0 -25 13 -50 108 -16 59 -37 134 -47 167 -10 32 -17 60 -16 62 3 2 68 -73 153 -173 20 -24 21 -24 38 -6 16 19 14 23 -74 123 -49 57 -90 112 -90 121 0 14 9 18 38 19 20 1 96 5 167 9 163 9 159 9 163 -16z m480 10 c49 -4 62 -9 62 -22 0 -9 -41 -64 -91 -121 -90 -102 -91 -104 -72 -122 19 -19 20 -18 103 80 47 55 86 99 87 97 2 -1 -18 -78 -44 -169 -43 -152 -50 -167 -70 -167 -18 0 -49 39 -155 197 -73 109 -135 201 -136 206 -2 4 2 15 9 23 11 13 31 15 128 10 64 -4 144 -9 179 -12z m-243 -219 c60 -88 119 -173 131 -190 19 -26 22 -38 17 -90 -5 -54 -3 -62 20 -83 13 -12 40 -25 60 -29 32 -5 41 -1 73 31 l36 36 261 -10 c144 -5 295 -10 335 -10 43 0 72 -4 70 -10 -1 -5 -76 -58 -165 -118 l-162 -108 -106 12 c-58 7 -121 15 -140 18 -40 8 -39 13 12 94 49 76 50 82 17 82 -26 0 -34 -9 -69 -72 -22 -40 -73 -108 -114 -153 -40 -44 -92 -104 -115 -132 -34 -45 -46 -53 -74 -53 -41 0 -77 -23 -92 -60 -15 -36 -5 -67 32 -102 28 -26 30 -31 31 -123 1 -52 0 -95 -3 -95 -3 0 -45 64 -93 143 l-87 142 0 206 0 206 25 13 c33 18 52 78 35 110 -7 13 -8 25 -3 29 5 3 37 37 71 74 52 58 60 72 52 88 -6 10 -15 19 -19 19 -5 0 -38 -35 -74 -77 -64 -75 -66 -77 -112 -78 -47 -1 -48 0 -114 77 -36 43 -69 78 -73 78 -4 0 -12 -8 -17 -18 -8 -15 3 -32 54 -93 63 -72 64 -75 59 -120 -6 -43 -4 -48 30 -81 l36 -35 0 -205 0 -205 106 -169 c58 -93 110 -177 115 -187 9 -16 -3 -17 -196 -17 l-205 0 0 147 0 147 32 27 c28 23 33 33 32 70 -2 55 -37 89 -92 89 -33 0 -42 6 -82 58 -25 31 -75 89 -111 127 -36 39 -85 105 -110 147 -38 67 -48 78 -71 78 -16 0 -28 -4 -28 -8 0 -4 20 -41 45 -82 l44 -75 -24 -7 c-21 -5 -221 -30 -250 -31 -5 0 -84 49 -174 109 l-164 109 44 7 c24 4 175 11 334 16 l290 8 32 -33 c39 -40 86 -44 127 -12 38 30 49 64 35 106 -11 34 -9 38 82 171 165 242 176 256 212 263 17 3 35 3 38 0 3 -3 55 -78 114 -166z m-1197 -496 c196 -131 185 -108 97 -201 -71 -75 -92 -117 -66 -132 4 -3 47 35 94 84 60 63 88 85 95 77 5 -7 39 -65 77 -130 37 -64 74 -122 81 -128 10 -8 57 -8 174 2 88 7 163 9 167 5 4 -4 -24 -37 -62 -74 -39 -36 -123 -117 -187 -181 l-117 -114 -124 123 -124 122 4 42 c4 35 1 45 -22 69 -15 15 -38 27 -51 27 -13 0 -24 1 -24 3 0 1 -36 110 -80 241 -80 239 -85 256 -75 256 3 0 67 -41 143 -91z m2242 83 c0 -5 -36 -116 -79 -248 -74 -222 -81 -239 -104 -242 -14 -2 -38 -15 -52 -30 -23 -23 -26 -33 -22 -68 l4 -42 -123 -123 -124 -124 -57 56 c-267 258 -322 313 -318 318 3 6 109 1 276 -13 l67 -6 44 73 c25 39 62 102 84 139 21 37 42 68 45 68 4 0 22 -17 39 -37 93 -108 133 -145 141 -131 17 26 7 44 -66 123 -41 44 -75 82 -75 85 0 7 302 209 313 210 4 0 7 -4 7 -8z m116 -342 c25 -129 51 -263 59 -297 29 -120 25 -120 -110 22 -120 125 -124 129 -130 102 -6 -24 2 -37 63 -104 39 -43 89 -96 111 -118 25 -23 41 -48 41 -62 0 -13 -1 -23 -2 -23 -2 0 -133 -27 -291 -59 -371 -75 -367 -77 -198 93 l121 121 47 -3 c40 -3 52 0 70 20 33 35 37 67 13 112 l-20 40 76 230 c42 127 79 236 82 241 4 6 10 -10 15 -35 4 -25 28 -151 53 -280z m-2416 -188 c-53 -67 16 -165 102 -147 29 7 37 0 148 -110 71 -71 116 -123 113 -131 -8 -21 -49 -17 -196 15 -72 16 -190 41 -262 56 -118 24 -144 35 -145 58 0 4 35 45 79 90 135 142 144 154 136 185 -7 26 -10 24 -131 -103 -139 -145 -130 -146 -99 10 8 39 35 178 60 310 25 132 48 247 51 255 3 8 41 -93 84 -224 l79 -239 -19 -25z m660 285 c119 -133 134 -156 123 -180 -9 -18 -20 -23 -54 -25 -66 -3 -179 -12 -220 -18 l-37 -5 -76 127 c-42 69 -76 127 -74 129 4 3 226 32 258 34 19 1 38 -14 80 -62z m1105 47 c66 -9 122 -18 124 -20 2 -2 -31 -59 -73 -128 l-77 -125 -67 5 c-241 19 -234 18 -248 40 -13 18 -9 26 42 90 86 105 136 154 159 154 11 0 74 -7 140 -16z m-925 -524 l0 -171 121 -122 120 -122 -4 -58 c-3 -32 -6 -59 -8 -61 -2 -1 -88 -37 -191 -80 -178 -74 -188 -77 -210 -62 -12 9 -34 16 -48 16 -23 0 -35 20 -130 205 l-105 204 70 67 c39 37 136 131 218 210 81 79 152 144 157 144 6 0 10 -65 10 -170z m769 -40 c116 -112 211 -209 211 -215 0 -6 -25 -58 -55 -115 -31 -58 -77 -147 -103 -197 -37 -74 -51 -93 -69 -93 -12 0 -34 -7 -50 -16 -28 -17 -31 -16 -218 64 l-190 80 -3 63 -3 63 120 120 120 121 -1 160 c0 88 1 164 1 168 2 22 43 -13 240 -203z m-1719 -139 c25 -5 113 -23 195 -40 83 -18 168 -35 190 -38 22 -3 46 -10 52 -16 13 -9 205 -378 200 -383 -2 -3 -714 480 -727 492 -3 3 6 3 20 0 14 -4 45 -10 70 -15z m2515 11 c-19 -16 -112 -81 -285 -197 -96 -65 -237 -160 -312 -212 -76 -52 -138 -93 -138 -91 0 2 46 93 103 202 l102 199 255 52 c276 57 289 59 275 47z m-1210 -102 l-90 -90 -82 82 c-46 46 -83 86 -83 89 0 4 78 8 173 8 l172 2 -90 -91z m145 -404 c90 -37 155 -70 155 -78 0 -8 -75 -41 -194 -86 l-194 -72 -146 54 c-80 30 -170 62 -198 72 -29 10 -53 24 -53 30 0 6 62 37 138 69 75 31 164 70 197 85 l60 27 40 -18 c22 -10 110 -48 195 -83z"/>
+          </g>
+        </svg>
+        <span class="brand-wordmark">NodeKAT</span>
+        <span class="brand-sub">Design System</span>
+      </a>
+      <nav class="nav-links" aria-label="Design system sections">
+        <a href="#overview" class="is-active">Overview</a>
+        <a href="#colors">Colors</a>
+        <a href="#typography">Typography</a>
+        <a href="#elevation">Elevation &amp; Shapes</a>
+        <a href="#icons">Icons</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#components">Components</a>
+        <a href="#guardrails">Rules &amp; Guardrails</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Toggle Light / Dark Mode">
+        <span id="theme-label">Light Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- OVERVIEW -->
+    <section id="overview" class="section">
+      <div class="container">
+        <h1>NodeKAT Design System</h1>
+        <p class="lead">
+          <strong>The Sovereign Assembly Blueprint.</strong> Precision-engineered dark infrastructure for the NodeKAT marketing website where scattered institutional knowledge locks into structured, cited nodes without visual noise.
+        </p>
+
+        <div class="grid-2" style="gap: 32px 48px;">
+          <div class="arch-col">
+            <h2 style="font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em;">Aesthetic Philosophy</h2>
+            <p style="color: var(--muted-slate); margin: 0;">
+              Engineered, restrained, and deterministic. Every surface is intentionally quiet at rest (dark slate canvases, hairline borders, and frosted glass panels) so verified signals, numbers, and clear copy carry the weight. Explicitly rejects generic neon-purple AI hype and noisy dashboard clutter.
+            </p>
+          </div>
+          <div class="arch-col">
+            <h2 style="font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em;">Key Characteristics</h2>
+            <ul style="margin: 0; padding-left: 18px; color: var(--muted-slate); display: grid; gap: 6px;">
+              <li><strong style="color: var(--sovereign-white);">Sovereign Dark Canvas:</strong> Deep slate and obsidian authority</li>
+              <li><strong style="color: var(--sovereign-white);">Architectural Precision:</strong> Crisp 1px hairlines and -2deg dividers</li>
+              <li><strong style="color: var(--sovereign-white);">Tonal Containment:</strong> Surface shifts and hairline divisions</li>
+              <li><strong style="color: var(--sovereign-white);">Zero-Fluff Restraint:</strong> Single primary cyan accent</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider section-divider-dark"></div>
+
+    <!-- COLORS -->
+    <section id="colors" class="section section-dark">
+      <div class="container">
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div>
+            <h2>Colors &amp; Tonal Ramps</h2>
+            <p class="lead" style="margin-bottom: 16px;">Organized by role: Primary, Surfaces &amp; Borders, Text, and Semantic. Copy either the CSS custom property or raw value.</p>
+          </div>
+          <button id="copy-all-tokens" class="copy-btn" type="button" style="margin-bottom: 16px; padding: 8px 14px;">Copy all color tokens</button>
+        </div>
+        <div id="color-groups"></div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- TYPOGRAPHY -->
+    <section id="typography" class="section">
+      <div class="container">
+        <h2>Typography</h2>
+        <p class="lead">
+          <strong>IBM Plex Sans</strong> carries all UI, display, and body hierarchy, paired with <strong>IBM Plex Mono</strong> for tokens and telemetry. <strong>Audiowide</strong> is strictly contained to the NodeKAT wordmark.
+        </p>
+
+        <div style="border-top: 1px solid var(--hairline-border);">
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Brand Wordmark</strong>
+              Audiowide · 400<br />
+              2.5rem (40px) / 1.2<br />
+              0.05em tracking · Wordmark only
+            </div>
+            <div style="font-family: var(--font-brand); font-size: 2.5rem; line-height: 1.2; color: var(--blueprint-cyan); letter-spacing: 0.05em;">
+              NodeKAT
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Display</strong>
+              IBM Plex Sans · 700<br />
+              3.75rem (60px) / 1.25<br />
+              -0.02em tracking
+            </div>
+            <div class="type-display-specimen">
+              Sovereign AI Knowledge Engine
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Headline</strong>
+              IBM Plex Sans · 600<br />
+              2.25rem (36px) / 1.25<br />
+              -0.025em tracking
+            </div>
+            <div style="font-size: 2.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; color: var(--sovereign-white);">
+              Your Sovereign AI Knowledge Engine
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Title</strong>
+              IBM Plex Sans · 600<br />
+              1.25rem (20px) / 1.4<br />
+              -0.01em tracking
+            </div>
+            <div style="font-size: 1.25rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em;">
+              Security &amp; Data Sovereignty
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Body</strong>
+              IBM Plex Sans · 400<br />
+              1rem (16px) / 1.625<br />
+              65–75ch measure
+            </div>
+            <div style="font-size: 1rem; font-weight: 400; line-height: 1.625; color: var(--muted-slate); max-width: 65ch;">
+              NodeKAT transforms scattered internal documents, wikis, Slack threads, and repositories into a dependable AI expert that cites every source and declines what it cannot verify.
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-meta">
+              <strong>Label</strong>
+              IBM Plex Sans · 700<br />
+              0.75rem (12px) / 1.33<br />
+              0.1em tracking · uppercase
+            </div>
+            <div style="font-size: 0.75rem; font-weight: 700; line-height: 1.33; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blueprint-cyan);">
+              SOVEREIGN AI KNOWLEDGE ENGINE
+            </div>
+          </div>
+
+          <div class="type-row" style="border-bottom: none; padding-bottom: 0;">
+            <div class="type-meta">
+              <strong>Mono</strong>
+              IBM Plex Mono · 400<br />
+              0.875rem (14px) / 1.5<br />
+              Tokens &amp; measurements
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5; color: var(--sovereign-white);">
+              --blueprint-cyan: #38bdf8;
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider section-divider-dark"></div>
+
+    <!-- ELEVATION, SHAPES & SPACING -->
+    <section id="elevation" class="section section-dark">
+      <div class="container">
+        <h2>Elevation, Shapes &amp; Spacing</h2>
+        <p class="lead">Tonal containment and frosted glass at rest; cyan ambient elevation reserved for focus, hover, and primary conversion actions.</p>
+
+        <div class="grid-3" style="margin-bottom: 40px;">
+          <div class="glass-panel" style="border-radius: var(--radius-sm);">
+            <h3>Flat At Rest</h3>
+            <p style="font-size: 0.875rem; color: var(--muted-slate); margin: 0;">
+              1px Hairline Border (<code>rgba(248,250,252,0.1)</code>), zero drop shadow. Separates via surface tone and blur.
+            </p>
+          </div>
+          <div class="glass-panel" style="border-radius: var(--radius-sm); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); border-color: var(--blueprint-cyan-border);">
+            <h3>Interactive Focus</h3>
+            <p style="font-size: 0.875rem; color: var(--muted-slate); margin: 0;">
+              Hover and focus states shift border to Blueprint Cyan Border and lift softly with neutral depth.
+            </p>
+          </div>
+          <div style="background: var(--glass-dropdown); backdrop-filter: blur(32px); border: 1px solid var(--elevated-border); border-radius: var(--radius-xl); padding: 32px; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);">
+            <h3>Dropdown Depth</h3>
+            <p style="font-size: 0.875rem; color: var(--muted-slate); margin: 0;">
+              <code>blur(32px)</code> + deep shadow (<code>0 20px 40px -10px rgba(0,0,0,0.7)</code>) for floating menus.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap: 32px 48px;">
+          <div class="arch-col">
+            <h3 style="margin-bottom: 16px;">Border Radius Scale</h3>
+            <div class="grid-3" style="gap: 12px;">
+              <div class="shape-box" style="border-radius: var(--radius-sm);">sm · 6px</div>
+              <div class="shape-box" style="border-radius: var(--radius-md);">md · 8px</div>
+              <div class="shape-box" style="border-radius: var(--radius-lg);">lg · 10px</div>
+              <div class="shape-box" style="border-radius: var(--radius-xl);">xl · 12px</div>
+              <div class="shape-box" style="border-radius: var(--radius-2xl);">2xl · 16px</div>
+              <div class="shape-box" style="border-radius: var(--radius-3xl);">3xl · 24px</div>
+              <div class="shape-box" style="border-radius: var(--radius-full);">full · pill</div>
+            </div>
+          </div>
+
+          <div class="arch-col">
+            <h3 style="margin-bottom: 16px;">Spacing Scale</h3>
+            <div id="spacing-scale"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ICONS -->
+    <section id="icons" class="section section-dark">
+      <div class="container">
+        <h2>Icons</h2>
+        <p class="lead">Twenty-one authored glyphs and six monochrome connector marks. Each glyph carries one filled node dot as the assembly anchor and at least one 45&deg; chamfer that echoes the CTA silhouette.</p>
+
+        <div class="grid-4" style="margin-bottom: 40px;">
+          <div class="glass-panel" style="border-radius: var(--radius-sm); padding: 24px;">
+            <div class="icon-spec">24px grid</div>
+            <p class="icon-spec-desc">Author on a 24 unit viewBox. Keylines sit at 3 units.</p>
+          </div>
+          <div class="glass-panel" style="border-radius: var(--radius-sm); padding: 24px;">
+            <div class="icon-spec">1.5px stroke</div>
+            <p class="icon-spec-desc">Square caps, miter joins, <code>currentColor</code>.</p>
+          </div>
+          <div class="glass-panel" style="border-radius: var(--radius-sm); padding: 24px;">
+            <div class="icon-spec">&le; 6 strokes</div>
+            <p class="icon-spec-desc">Hard ceiling per glyph so nothing fills in at 16px.</p>
+          </div>
+          <div class="glass-panel" style="border-radius: var(--radius-sm); padding: 24px;">
+            <div class="icon-spec">36 / 44</div>
+            <p class="icon-spec-desc">Rendered in <code>PlateHeader</code> and <code>SpecIndex</code>. 16px is the floor.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 8px;">Size ladder</h3>
+        <p class="lead" style="margin-bottom: 20px;">One glyph at every size it ships at. If it closes up at 16px, redraw it or cut it.</p>
+        <div class="icon-ladder">
+          <div class="icon-ladder-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 6.5L6.5 17.5" />
+        <path d="M12 6.5L17.5 17.5" />
+        <path d="M6.5 17.5H17.5" />
+        <circle cx="12" cy="6.5" r="2" x="12" y="6.5" />
+        <circle cx="6.5" cy="17.5" r="2" x="6.5" y="17.5" />
+        <circle cx="17.5" cy="17.5" r="2" x="17.5" y="17.5" />
+      </svg><span>16</span></div>
+          <div class="icon-ladder-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 6.5L6.5 17.5" />
+        <path d="M12 6.5L17.5 17.5" />
+        <path d="M6.5 17.5H17.5" />
+        <circle cx="12" cy="6.5" r="2" x="12" y="6.5" />
+        <circle cx="6.5" cy="17.5" r="2" x="6.5" y="17.5" />
+        <circle cx="17.5" cy="17.5" r="2" x="17.5" y="17.5" />
+      </svg><span>24</span></div>
+          <div class="icon-ladder-item"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 6.5L6.5 17.5" />
+        <path d="M12 6.5L17.5 17.5" />
+        <path d="M6.5 17.5H17.5" />
+        <circle cx="12" cy="6.5" r="2" x="12" y="6.5" />
+        <circle cx="6.5" cy="17.5" r="2" x="6.5" y="17.5" />
+        <circle cx="17.5" cy="17.5" r="2" x="17.5" y="17.5" />
+      </svg><span>36</span></div>
+          <div class="icon-ladder-item"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 6.5L6.5 17.5" />
+        <path d="M12 6.5L17.5 17.5" />
+        <path d="M6.5 17.5H17.5" />
+        <circle cx="12" cy="6.5" r="2" x="12" y="6.5" />
+        <circle cx="6.5" cy="17.5" r="2" x="6.5" y="17.5" />
+        <circle cx="17.5" cy="17.5" r="2" x="17.5" y="17.5" />
+      </svg><span>44</span></div>
+          <div class="icon-ladder-item"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 6.5L6.5 17.5" />
+        <path d="M12 6.5L17.5 17.5" />
+        <path d="M6.5 17.5H17.5" />
+        <circle cx="12" cy="6.5" r="2" x="12" y="6.5" />
+        <circle cx="6.5" cy="17.5" r="2" x="6.5" y="17.5" />
+        <circle cx="17.5" cy="17.5" r="2" x="17.5" y="17.5" />
+      </svg><span>64</span></div>
+        </div>
+
+        <h3 style="margin-bottom: 8px;">Assembly set</h3>
+        <p class="lead" style="margin-bottom: 20px;">Authored in <code>site/src/components/icons/assembly.tsx</code>. Import through <code>icons/index.ts</code> only.</p>
+        <div class="icon-grid">
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M7 19H18A4 4 0 0 0 18.6 11A6 6 0 0 0 7.2 9.6A4.8 4.8 0 0 0 7 19Z" />
+        <circle cx="13" cy="14" r="1.4" x="13" y="14" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Hosted</span>
+            <span class="icon-key">NkHosted</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M3 8V3H8" />
+        <path d="M21 8V3H16" />
+        <path d="M3 16V21H8" />
+        <path d="M21 16V21H16" />
+        <circle cx="12" cy="12" r="1.4" x="12" y="12" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Private cloud</span>
+            <span class="icon-key">NkVpc</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M4 4H16L20 8V20H4Z" />
+        <path d="M4 11H20" />
+        <path d="M4 15.5H20" />
+        <circle cx="17" cy="17.5" r="1.3" x="17" y="17.5" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">On-premises</span>
+            <span class="icon-key">NkOnPrem</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M5 5H15.5L19 8.5V19H5Z" />
+        <path d="M5 9H2" />
+        <path d="M5 15H2" />
+        <path d="M19 9H22" />
+        <path d="M19 15H22" />
+        <circle cx="12" cy="12" r="1.4" x="12" y="12" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Local model</span>
+            <span class="icon-key">NkLocalModel</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M4 9H10L11.5 10.5V13.5L10 15H4Z" />
+        <circle cx="7" cy="12" r="1.3" x="7" y="12" fill="currentColor" stroke="none" />
+        <path d="M11.5 12H20" />
+        <path d="M20 12V15L19 16H16.5V12.5" />
+      </svg>
+            <span class="icon-name">Model key</span>
+            <span class="icon-key">NkModelKey</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <circle cx="12" cy="12" r="7" x="12" y="12" />
+        <path d="M6.5 17.5L17.5 6.5" />
+        <circle cx="9" cy="9" r="1.3" x="9" y="9" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">No training</span>
+            <span class="icon-key">NkNoTraining</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M4 7H13" />
+        <path d="M4 13H10" />
+        <path d="M14.5 16.5L16.5 18.5L21 13.5" />
+      </svg>
+            <span class="icon-name">Audit trail</span>
+            <span class="icon-key">NkAudit</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M4 8H14" />
+        <path d="M4 13H11" />
+        <circle cx="16.5" cy="8" r="1.6" x="16.5" y="8" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Cited answer</span>
+            <span class="icon-key">NkCited</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <circle cx="4.5" cy="12" r="1.4" x="4.5" y="12" fill="currentColor" stroke="none" />
+        <path d="M6.5 12H13.5" />
+        <path d="M16 6.5V17.5" />
+      </svg>
+            <span class="icon-name">Decline</span>
+            <span class="icon-key">NkDecline</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 6.5L6.5 17.5" />
+        <path d="M12 6.5L17.5 17.5" />
+        <path d="M6.5 17.5H17.5" />
+        <circle cx="12" cy="6.5" r="2" x="12" y="6.5" />
+        <circle cx="6.5" cy="17.5" r="2" x="6.5" y="17.5" />
+        <circle cx="17.5" cy="17.5" r="2" x="17.5" y="17.5" />
+      </svg>
+            <span class="icon-name">Knowledge graph</span>
+            <span class="icon-key">NkGraph</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" x="10.5" y="10.5" />
+        <path d="M15.5 15.5L20.5 20.5" />
+        <circle cx="10.5" cy="10.5" r="1.4" x="10.5" y="10.5" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Search</span>
+            <span class="icon-key">NkSearch</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M3 6L10 12" />
+        <path d="M3 18L10 12" />
+        <path d="M14 12H21" />
+        <circle cx="12" cy="12" r="1.6" x="12" y="12" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Assembly</span>
+            <span class="icon-key">NkAssembly</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M17 8H7" />
+        <path d="M9.5 5.5L7 8L9.5 10.5" />
+        <path d="M7 16H17" />
+        <path d="M14.5 13.5L17 16L14.5 18.5" />
+      </svg>
+            <span class="icon-name">Sync</span>
+            <span class="icon-key">NkSync</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M3 18H7.5V13H12.5V8H17" />
+        <circle cx="19" cy="6.5" r="1.4" x="19" y="6.5" fill="currentColor" stroke="none" />
+        <path d="M17 8L18.2 7.1" />
+      </svg>
+            <span class="icon-name">Telemetry</span>
+            <span class="icon-key">NkTelemetry</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M9 6L3.5 12L9 18" />
+        <path d="M15 6L20.5 12L15 18" />
+        <circle cx="12" cy="12" r="1.3" x="12" y="12" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Code / API</span>
+            <span class="icon-key">NkCode</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M3.5 3.5H9.5V9.5H3.5Z" />
+        <path d="M14.5 14.5H20.5V20.5H14.5Z" />
+        <path d="M9.5 9.5L14.5 14.5" />
+      </svg>
+            <span class="icon-name">Extension</span>
+            <span class="icon-key">NkExtension</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M3.5 4H10V20H3.5Z" />
+        <path d="M14 4H20.5V20H14Z" />
+        <path d="M12 2V22" />
+      </svg>
+            <span class="icon-name">Compare</span>
+            <span class="icon-key">NkCompare</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <circle cx="8" cy="8" r="3" x="8" y="8" />
+        <circle cx="17" cy="10" r="2.2" x="17" y="10" />
+        <path d="M2.5 20C2.5 16.5 4.8 14.5 8 14.5C11.2 14.5 13.5 16.5 13.5 20" />
+        <path d="M15 15.5C18.5 15.5 20.5 17 20.5 20" />
+      </svg>
+            <span class="icon-name">Team</span>
+            <span class="icon-key">NkTeam</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <circle cx="12" cy="4.5" r="1.4" x="12" y="4.5" fill="currentColor" stroke="none" />
+        <path d="M12 6V18" />
+        <path d="M6 18H18" />
+        <path d="M9 15H15" />
+      </svg>
+            <span class="icon-name">Principle</span>
+            <span class="icon-key">NkPrinciple</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M12 17V6.5" />
+        <path d="M8.5 10L12 6.5L15.5 10" />
+        <path d="M4 20.5H20" />
+        <circle cx="12" cy="14" r="1.3" x="12" y="14" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Upload</span>
+            <span class="icon-key">NkUpload</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M5 8H15L19 12V19H5Z" />
+        <path d="M8.5 8V3.5" />
+        <path d="M12 8V3.5" />
+        <circle cx="12" cy="14" r="1.4" x="12" y="14" fill="currentColor" stroke="none" />
+      </svg>
+            <span class="icon-name">Connector</span>
+            <span class="icon-key">NkConnector</span>
+          </div>
+        </div>
+
+        <h3 style="margin: 40px 0 8px;">Connector marks</h3>
+        <p class="lead" style="margin-bottom: 20px;">Monochrome brand marks, never brand colors. Notion, Slack, Google Drive, GitHub, and Jira from simple-icons (CC0 1.0); Freshdesk reduced to a single even-odd path.</p>
+        <div class="icon-grid">
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z" />
+      </svg>
+            <span class="icon-name">Notion</span>
+            <span class="icon-key">brand</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" />
+      </svg>
+            <span class="icon-name">Slack</span>
+            <span class="icon-key">brand</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z" />
+      </svg>
+            <span class="icon-name">Google Drive</span>
+            <span class="icon-key">brand</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+      </svg>
+            <span class="icon-name">GitHub</span>
+            <span class="icon-key">brand</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z" />
+      </svg>
+            <span class="icon-name">Jira</span>
+            <span class="icon-key">brand</span>
+          </div>
+          <div class="icon-cell">
+            <svg width="32" height="32" viewBox="0 0 64 64" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+        <path d="M31.9 0h24.036A8 8 0 0 1 64 8.073V32.1C64 49.722 49.722 64 32.1 64h-.182A31.89 31.89 0 0 1 0 32.109C0 14.437 14.254.182 31.9 0zM31.9 14.255c-8.093 0-14.654 6.56-14.654 14.654v9.964c.058 2.667 2.206 4.815 4.873 4.873h4.145V32.3h-5.6v-3.2c.34-6.026 5.327-10.74 11.364-10.74S43.04 23.065 43.38 29.1v3.2H37.7v11.454h3.745v.182c-.04 2.474-2.035 4.47-4.5 4.5h-4.473c-.364 0-.764.182-.764.545a.8.8 0 0 0 .764.764h4.5c3.205-.02 5.798-2.613 5.818-5.818v-.364a4.8 4.8 0 0 0 3.745-4.727V29.1c.182-8.254-6.364-14.836-14.654-14.836z" />
+      </svg>
+            <span class="icon-name">Freshdesk</span>
+            <span class="icon-key">brand</span>
+          </div>
+        </div>
+
+        <h3 style="margin: 40px 0 8px;">Placement</h3>
+        <p class="lead" style="margin-bottom: 20px;">Two sizes, two contexts. No third size.</p>
+        <div class="grid-2" style="gap: 32px 40px;">
+          <div class="component-stage">
+            <span class="stage-label">SpecIndex row &middot; 44px glyph</span>
+            <div class="stage-preview" style="padding: 0;">
+              <div class="ds-index-row">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M4 9H10L11.5 10.5V13.5L10 15H4Z" />
+        <circle cx="7" cy="12" r="1.3" x="7" y="12" fill="currentColor" stroke="none" />
+        <path d="M11.5 12H20" />
+        <path d="M20 12V15L19 16H16.5V12.5" />
+      </svg>
+                <div>
+                  <div class="ds-index-title">Bring Your Own Model</div>
+                  <p class="ds-index-desc">Use your commercial provider, your cloud's model endpoints, or a locally hosted model. The knowledge stays when the model changes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-stage">
+            <span class="stage-label">PlateHeader &middot; 36px glyph in a 52px square</span>
+            <div class="stage-preview">
+              <div class="ds-card-header">
+                <span class="ds-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M7 19H18A4 4 0 0 0 18.6 11A6 6 0 0 0 7.2 9.6A4.8 4.8 0 0 0 7 19Z" />
+        <circle cx="13" cy="14" r="1.4" x="13" y="14" fill="currentColor" stroke="none" />
+      </svg></span>
+                <span class="ds-index-title">Hosted Cloud</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 32px; gap: 32px 40px;">
+          <div class="arch-col">
+            <h3 style="margin-bottom: 12px; color: var(--blueprint-cyan);">Do</h3>
+            <ul class="icon-rules">
+              <li>Carry the node dot on every new glyph.</li>
+              <li>Cut one contour at 45&deg; to echo the CTA chamfer.</li>
+              <li>Draw in one stroke weight and one set of terminals.</li>
+              <li>Render connector marks in monochrome at 36px inside the plate square.</li>
+            </ul>
+          </div>
+          <div class="arch-col">
+            <h3 style="margin-bottom: 12px; color: var(--destructive-text);">Don't</h3>
+            <ul class="icon-rules">
+              <li>Do not use Lucide for a concept or a connector. It is for arrows, checks, chevrons, close, and menu only.</li>
+              <li>Do not tint brand marks with brand colors.</li>
+              <li>Do not exceed six strokes, or the glyph dies at 16px.</li>
+              <li>Do not add a third render size for a new surface.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section section-dark">
+      <div class="container">
+        <h2>Pricing</h2>
+        <p class="lead">Two tiers priced, two quoted. The billing toggle changes the number, never the layout: one card anatomy and one comparison matrix.</p>
+
+        <h3 style="margin-bottom: 8px;">Billing toggle</h3>
+        <p class="lead" style="margin-bottom: 20px;">Annual is the default. Each segment is a real button carrying <code>aria-pressed</code>; the selection slides a chamfered cyan slab between the halves.</p>
+
+        <div class="grid-2" style="gap: 32px 40px; margin-bottom: 40px;">
+          <div class="component-stage">
+            <span class="stage-label">Annual selected</span>
+            <div class="stage-preview">
+              <div class="ds-toggle" data-position="annual" role="group" aria-label="Billing period">
+                <span class="ds-toggle-thumb" aria-hidden="true"></span>
+                <button class="ds-toggle-btn is-active" type="button" aria-pressed="true">Annual</button>
+                <button class="ds-toggle-btn" type="button" aria-pressed="false">Monthly</button>
+              </div>
+            </div>
+          </div>
+          <div class="component-stage">
+            <span class="stage-label">Monthly selected</span>
+            <div class="stage-preview">
+              <div class="ds-toggle" data-position="monthly" role="group" aria-label="Billing period">
+                <span class="ds-toggle-thumb" aria-hidden="true"></span>
+                <button class="ds-toggle-btn" type="button" aria-pressed="false">Annual</button>
+                <button class="ds-toggle-btn is-active" type="button" aria-pressed="true">Monthly</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 8px;">Tier card</h3>
+        <p class="lead" style="margin-bottom: 20px;">PlateCard carries the edge. The overview states who the tier is for, four highlights name what changes, and the price block stays aligned across cards.</p>
+
+        <div class="grid-2" style="gap: 32px 40px; margin-bottom: 40px;">
+          <div class="ds-card-glass ds-price-card">
+            <h4 class="ds-price-name">Starter</h4>
+            <p class="ds-price-overview">For one team starting with its own knowledge.</p>
+            <div class="ds-price-amount"><strong>$100</strong><span>/mo</span></div>
+            <p class="ds-price-note">Billed annually</p>
+            <ul class="ds-price-list">
+              <li><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>5,000 knowledge nodes</li>
+              <li><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Up to 3 users</li>
+              <li><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Chat WebUI</li>
+              <li><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Document uploads</li>
+            </ul>
+            <a class="ds-btn-outline" href="#pricing" style="display: flex; width: 100%; margin-top: 28px; justify-content: center;" onclick="event.preventDefault(); showToast('Triggered: Get Started')">GET STARTED</a>
+          </div>
+          <div class="ds-card-glass ds-price-card" style="border-color: var(--blueprint-cyan-border); background: var(--card-hover-bg);">
+            <h4 class="ds-price-name">Pro</h4>
+            <p class="ds-price-overview">Everything in Starter, plus every interface and far more capacity.</p>
+            <div class="ds-price-amount"><strong>$500</strong><span>/mo</span></div>
+            <p class="ds-price-note">Billed annually</p>
+            <ul class="ds-price-list">
+              <li><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>100,000 knowledge nodes</li>
+              <li><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Up to 15 users</li>
+              <li><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>API and MCP access</li>
+              <li><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Priority support, under 24 hours</li>
+            </ul>
+            <a class="ds-btn-primary" href="#pricing" style="display: flex; width: 100%; margin-top: 28px; justify-content: center; text-decoration: none;" onclick="event.preventDefault(); showToast('Triggered: Get Started')">Get Started</a>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 8px;">Comparison table</h3>
+        <p class="lead" style="margin-bottom: 20px;">Row groups carry the taxonomy. The recommended column is raised and cyan-titled; absence is a slate dash, never a blank cell.</p>
+
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <caption class="sr-only">NodeKAT tier comparison excerpt</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Starter</th>
+                <th scope="col" class="ds-col-raised ds-col-accent">Pro</th>
+                <th scope="col">Enterprise</th>
+                <th scope="col">Sovereign</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ds-table-group"><th colspan="5" scope="rowgroup">Capacity</th></tr>
+              <tr>
+                <th scope="row">Knowledge nodes</th>
+                <td>5,000</td>
+                <td class="ds-col-raised ds-col-accent">100,000</td>
+                <td>Custom scale</td>
+                <td>Custom scale</td>
+              </tr>
+              <tr>
+                <th scope="row">Users</th>
+                <td>1&ndash;5</td>
+                <td class="ds-col-raised ds-col-accent">Up to 15</td>
+                <td>Unlimited</td>
+                <td>Unlimited</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="ds-table-group"><th colspan="5" scope="rowgroup">Knowledge and sources</th></tr>
+              <tr>
+                <th scope="row">Document uploads</th>
+                <td><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td>
+                <td class="ds-col-raised"><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td>
+                <td><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td>
+                <td><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td>
+              </tr>
+              <tr>
+                <th scope="row">Third-party integrations</th>
+                <td><span class="ds-dash" aria-hidden="true">&mdash;</span><span class="sr-only">Not included</span></td>
+                <td class="ds-col-raised">Included</td>
+                <td>Included, plus custom sources</td>
+                <td>Included, plus custom sources</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="ds-table-group"><th colspan="5" scope="rowgroup">Interfaces</th></tr>
+              <tr>
+                <th scope="row">API and MCP access</th>
+                <td><span class="ds-dash" aria-hidden="true">&mdash;</span><span class="sr-only">Not included</span></td>
+                <td class="ds-col-raised"><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td>
+                <td><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td>
+                <td><svg class="ds-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top: 32px; gap: 32px 40px;">
+          <div class="arch-col">
+            <h3 style="margin-bottom: 12px; color: var(--blueprint-cyan);">Do</h3>
+            <ul class="icon-rules">
+              <li>Lead each card with who the tier is for.</li>
+              <li>Keep four highlights per card and let the table hold the rest.</li>
+              <li>Keep the recommended column raised and cyan-titled.</li>
+              <li>Mark absence with a slate dash so the comparison stays scannable.</li>
+            </ul>
+          </div>
+          <div class="arch-col">
+            <h3 style="margin-bottom: 12px; color: var(--destructive-text);">Don't</h3>
+            <ul class="icon-rules">
+              <li>Do not put a FAQ under the pricing table. Pricing is pricing.</li>
+              <li>Do not publish connector counts or a per-seat meter.</li>
+              <li>Do not let the billing toggle reflow the cards.</li>
+              <li>Do not hide a tier's price behind a &ldquo;contact us&rdquo; when it is published.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section id="solutions" class="section section-dark">
+      <div class="container">
+        <h2>Solutions</h2>
+        <p class="lead">Each solution page leads with one signature module instead of a list of paragraphs: a framed diagram of the workflow that solution owns, captioned in mono. The four modules share a frame and nothing else.</p>
+
+        <h3 style="margin-bottom: 8px;">Question heading</h3>
+        <p class="lead" style="margin-bottom: 20px;">The repeated customer question is the section heading, set in display type with no label above it. The comparison matrix sits directly beneath, so the question and the answer read as one band.</p>
+
+        <div class="component-stage">
+          <span class="stage-label">Question band</span>
+          <div class="stage-preview" style="display: block; padding: 8px 0 24px 0;">
+            <h2 style="max-width: 42rem; font-size: 3.25rem; line-height: 1.1; letter-spacing: -0.025em;">Who has seen this error before?</h2>
+            <div class="ds-table-wrap" style="margin-top: 32px;">
+              <table class="ds-table">
+                <caption class="sr-only">Before and after comparison excerpt</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Dimension</th>
+                    <th scope="col">Today</th>
+                    <th scope="col" class="ds-col-accent">With NodeKAT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">First touch</th>
+                    <td>Bounces through tiers until it lands on the engineer who remembers.</td>
+                    <td class="ds-col-accent">Answered from the cited resolution by whoever is on shift.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Coverage</th>
+                    <td>Knowledge leaves with the shift.</td>
+                    <td class="ds-col-accent">The whole team works from one history.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 8px;">Signature modules</h3>
+        <p class="lead" style="margin-bottom: 20px;">Built in HTML and CSS, never text in SVG, so they reflow at every breakpoint. Hairlines and mono labels carry the structure; hover only ever adds emphasis, never information. The frame is a 1px hairline with four 40% cyan corner ticks and no radius.</p>
+
+        <div class="ds-modules">
+          <div class="component-stage">
+            <span class="stage-label">Ledger · Developer Onboarding</span>
+            <div class="stage-preview" style="display: block;">
+              <div class="ds-signature">
+                <span class="ds-tick ds-tick-tl"></span><span class="ds-tick ds-tick-tr"></span><span class="ds-tick ds-tick-bl"></span><span class="ds-tick ds-tick-br"></span>
+                <ul class="ds-ledger">
+                  <li><span>How does authentication work in this service?</span><span class="ds-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 4h8l4 4v12H8z"/><path d="M16 4v4h4"/></svg>Repository</span></li>
+                  <li><span>Who owns it now?</span><span class="ds-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/></svg>Team wiki</span></li>
+                  <li><span>Why is it built this way?</span><span class="ds-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h14"/></svg>Design doc</span></li>
+                </ul>
+              </div>
+              <p class="ds-caption">first-week questions · each answer comes from a record</p>
+            </div>
+          </div>
+
+          <div class="component-stage">
+            <span class="stage-label">Ladder · Support Escalation</span>
+            <div class="stage-preview" style="display: block;">
+              <div class="ds-signature">
+                <span class="ds-tick ds-tick-tl"></span><span class="ds-tick ds-tick-tr"></span><span class="ds-tick ds-tick-bl"></span><span class="ds-tick ds-tick-br"></span>
+                <ol class="ds-path">
+                  <li><span class="ds-stop"></span><div class="ds-path-row"><span>Tier 1</span><span class="ds-rung"></span><span class="ds-cost">Reassigns to whoever is on shift.</span></div></li>
+                  <li><span class="ds-stop"></span><div class="ds-path-row"><span>Tier 2</span><span class="ds-rung"></span><span class="ds-cost">Escalates to the engineer named in the thread.</span></div></li>
+                  <li><span class="ds-stop ds-stop-cyan"></span><div class="ds-path-row"><span>Named engineer</span><span class="ds-rung"></span><span class="ds-cost">Answers it for the fourth time this month.</span></div></li>
+                </ol>
+                <div class="ds-resolved"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--blueprint-cyan); flex: none;" aria-hidden="true"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg><span>One cited resolution, open to everyone on shift.</span></div>
+              </div>
+              <p class="ds-caption">escalation path · tier 1 → tier 2 → named engineer</p>
+            </div>
+          </div>
+
+          <div class="component-stage">
+            <span class="stage-label">Clock · Sales Engineering</span>
+            <div class="stage-preview" style="display: block;">
+              <div class="ds-signature">
+                <span class="ds-tick ds-tick-tl"></span><span class="ds-tick ds-tick-tr"></span><span class="ds-tick ds-tick-bl"></span><span class="ds-tick ds-tick-br"></span>
+                <ol class="ds-timeline">
+                  <li><span class="ds-tick-dot"></span><div class="ds-moment">Discovery call</div><div class="ds-artifact">architecture answer</div></li>
+                  <li><span class="ds-tick-dot"></span><div class="ds-moment">Security review</div><div class="ds-artifact">questionnaire response</div></li>
+                  <li><span class="ds-tick-dot"></span><div class="ds-moment">RFP</div><div class="ds-artifact">deployment precedent</div></li>
+                  <li><span class="ds-tick-dot ds-tick-dot-cyan"></span><div class="ds-moment">Final review</div><div class="ds-artifact">approved positioning</div></li>
+                </ol>
+              </div>
+              <p class="ds-caption">deal timeline · the answer has to exist at every step</p>
+            </div>
+          </div>
+
+          <div class="component-stage">
+            <span class="stage-label">Conflict · Knowledge Management</span>
+            <div class="stage-preview" style="display: block;">
+              <div class="ds-signature">
+                <span class="ds-tick ds-tick-tl"></span><span class="ds-tick ds-tick-tr"></span><span class="ds-tick ds-tick-bl"></span><span class="ds-tick ds-tick-br"></span>
+                <div class="ds-conflict">
+                  <ul class="ds-conflict-list">
+                    <li><span class="ds-conflict-kind">Document</span><span>The original spec, still the first result.</span></li>
+                    <li><span class="ds-conflict-kind">Wiki page</span><span>An edit that never linked back to it.</span></li>
+                    <li><span class="ds-conflict-kind">Ticket</span><span>A fix that never made it back into either.</span></li>
+                  </ul>
+                  <div class="ds-conflict-answer">
+                    <p class="ds-caption">Cited answer</p>
+                    <p>One answer, and the record it used.</p>
+                    <span class="ds-chip ds-chip-cyan" style="margin-top: 12px; align-self: flex-start;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/></svg>
+                      cites · wiki page
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <p class="ds-caption">one question · three records · the answer names the one it used</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 8px;">Refusal plate</h3>
+        <p class="lead" style="margin-bottom: 20px;">The one device written once and carried identically by all four solution pages. It closes the capability band, right before the call to action.</p>
+
+        <div class="component-stage" style="margin-bottom: 40px;">
+          <div class="ds-card-glass" style="padding: 28px 32px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <span style="display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 1px solid var(--blueprint-cyan-border); color: var(--blueprint-cyan); flex: none;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 12h12"/><path d="M12 6v12"/><path d="M5 5l14 14"/></svg>
+              </span>
+              <h4 style="margin: 0; font-size: 1.25rem; font-weight: 600;">When the Record Is Missing</h4>
+            </div>
+            <p style="margin: 16px 0 0 0; max-width: 42rem; color: var(--muted-slate);">NodeKAT does not fill the gap. It says the sources do not cover the question, so a missing document stays visible instead of turning into a confident wrong answer.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap: 32px 40px;">
+          <div class="arch-col">
+            <h3 style="margin-bottom: 12px; color: var(--blueprint-cyan);">Do</h3>
+            <ul class="icon-rules">
+              <li>Give each solution one signature module and one narrative spine.</li>
+              <li>Name source types (repository, runbook, ticket), never connector counts or brand marks.</li>
+              <li>Keep the repeated question as the heading and let the matrix answer it.</li>
+              <li>Let hover add emphasis only. Every label stays visible at rest.</li>
+            </ul>
+          </div>
+          <div class="arch-col">
+            <h3 style="margin-bottom: 12px; color: var(--destructive-text);">Don't</h3>
+            <ul class="icon-rules">
+              <li>Do not repeat a capability title or a full sentence across two solution pages.</li>
+              <li>Do not claim the engine decides which source is authoritative.</li>
+              <li>Do not nest a bordered panel inside the signature frame.</li>
+              <li>Do not animate more than one thing per module, and never on scroll.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- COMPONENTS -->
+    <section id="components" class="section">
+      <div class="container">
+        <h2>Interactive Components</h2>
+        <p class="lead">Live specimens aligned to DESIGN.md tokens and WCAG accessibility requirements. Hover, focus, and type to test states.</p>
+
+        <div class="grid-2" style="margin-bottom: 32px; gap: 32px 40px;">
+          <div class="component-stage">
+            <span class="stage-label">Primary CTA Button (Default, Hover &amp; Disabled)</span>
+            <div class="stage-preview">
+              <button class="ds-btn-primary" type="button" onclick="showToast('Triggered: Request a Demo')">Request a Demo</button>
+              <button class="ds-btn-primary" type="button" disabled>Sending...</button>
+            </div>
+          </div>
+
+          <div class="component-stage">
+            <span class="stage-label">Header Outline CTA</span>
+            <div class="stage-preview">
+              <a href="#components" class="ds-btn-outline" onclick="event.preventDefault(); showToast('Triggered: Header CTA')">REQUEST A DEMO</a>
+            </div>
+          </div>
+
+          <div class="component-stage">
+            <span class="stage-label">Feature Plate &middot; PlateCard</span>
+            <div class="stage-preview">
+              <a href="#components" class="ds-card-glass" onclick="event.preventDefault(); showToast('Triggered: Security & Data Sovereignty')">
+                <div class="ds-card-header">
+                  <div class="ds-card-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 19H18A4 4 0 0 0 18.6 11A6 6 0 0 0 7.2 9.6A4.8 4.8 0 0 0 7 19Z" /><circle cx="13" cy="14" r="1.4" fill="currentColor" stroke="none" /></svg>
+                  </div>
+                  <h3 class="ds-card-title" style="margin: 0;">Security &amp; Data Sovereignty</h3>
+                </div>
+                <p class="ds-card-desc">Deployed entirely within your private cloud or on-premise environment. Your data never leaves your infrastructure.</p>
+                <div class="ds-card-footer">
+                  <span>Learn About Security</span>
+                  <span class="ds-card-arrow">→</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="component-stage">
+            <span class="stage-label">Floating-Label Input (Interactive &amp; Error State)</span>
+            <div class="stage-preview" style="flex-direction: column; align-items: stretch;">
+              <label class="ds-field" for="demo-email-ok">
+                <input id="demo-email-ok" class="ds-input" type="email" placeholder=" " />
+                <span class="ds-field-label">Email Address *</span>
+              </label>
+              <div>
+                <label class="ds-field" for="demo-email-err">
+                  <input id="demo-email-err" class="ds-input ds-input-error" type="email" value="invalid-email" placeholder=" " aria-invalid="true" aria-describedby="demo-email-error" />
+                  <span class="ds-field-label ds-field-label-error">Email Address *</span>
+                </label>
+                <p id="demo-email-error" role="alert" class="ds-error-msg">Please enter a valid email address</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-stage-full">
+          <span class="stage-label">FAQ Index &amp; Grid &middot; FaqIndex + FaqGrid (numbered contents, then every answer open)</span>
+          <div class="stage-preview" style="display: block; padding: 0;">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 2.5rem;">
+              <div>
+                <p style="margin: 0 0 10px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline-border); font-family: var(--font-mono, monospace); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-slate);">Start Here</p>
+                <a href="#components" onclick="event.preventDefault(); showToast('Jump: What is NodeKAT?')" style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline-border); color: var(--sovereign-white); text-decoration: none; font-size: 0.95rem;"><span style="font-family: var(--font-mono, monospace); font-size: 0.75rem; color: var(--muted-slate); padding-top: 2px;">01</span><span>What is NodeKAT?</span></a>
+                <a href="#components" onclick="event.preventDefault(); showToast('Jump: What happens when it does not know?')" style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline-border); color: var(--sovereign-white); text-decoration: none; font-size: 0.95rem;"><span style="font-family: var(--font-mono, monospace); font-size: 0.75rem; color: var(--muted-slate); padding-top: 2px;">02</span><span>What happens when it does not know the answer?</span></a>
+              </div>
+              <div>
+                <p style="margin: 0 0 10px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline-border); font-family: var(--font-mono, monospace); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-slate);">Where It Runs</p>
+                <a href="#components" onclick="event.preventDefault(); showToast('Jump: Can we run NodeKAT air-gapped?')" style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline-border); color: var(--sovereign-white); text-decoration: none; font-size: 0.95rem;"><span style="font-family: var(--font-mono, monospace); font-size: 0.75rem; color: var(--muted-slate); padding-top: 2px;">12</span><span>Can we run NodeKAT air-gapped?</span></a>
+                <a href="#components" onclick="event.preventDefault(); showToast('Jump: Which models can we use?')" style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hairline-border); color: var(--sovereign-white); text-decoration: none; font-size: 0.95rem;"><span style="font-family: var(--font-mono, monospace); font-size: 0.75rem; color: var(--muted-slate); padding-top: 2px;">15</span><span>Which models can we use?</span></a>
+              </div>
+            </div>
+
+            <div style="margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--hairline-border); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem;">
+              <article style="border-top: 1px solid var(--hairline-border); padding-top: 18px;">
+                <div style="display: flex; gap: 14px;">
+                  <span style="font-family: var(--font-mono, monospace); font-size: 0.75rem; color: var(--muted-slate); padding-top: 5px;">01</span>
+                  <div>
+                    <h3 style="margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: var(--sovereign-white);">What is NodeKAT?</h3>
+                    <p style="margin: 10px 0 0; color: var(--muted-slate); line-height: 1.65;">NodeKAT is an enterprise knowledge engine. It assembles a standing knowledge layer from the sources a company already has, answers from that layer, and cites the record behind each answer.</p>
+                  </div>
+                </div>
+              </article>
+              <article style="border-top: 1px solid var(--hairline-border); padding-top: 18px;">
+                <div style="display: flex; gap: 14px;">
+                  <span style="font-family: var(--font-mono, monospace); font-size: 0.75rem; color: var(--muted-slate); padding-top: 5px;">02</span>
+                  <div>
+                    <h3 style="margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: var(--sovereign-white);">What happens when it does not know the answer?</h3>
+                    <p style="margin: 10px 0 0; color: var(--muted-slate); line-height: 1.65;">It returns no answer and says the sources do not cover the question. Declining instead of guessing is the product&#39;s default behavior.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <p class="lead" style="margin-top: 22px;">Answers are never collapsed and carry no outbound link. Every block holds a slug id with <code>scroll-mt</code>; the linked block marks itself with a 2px inset Blueprint Cyan edge and a 4% white wash. Below <code>md</code> the contents collapse into a native <code>&lt;details&gt;</code> summary, with no script involved.</p>
+          </div>
+        </div>
+
+        <div class="component-stage-full">
+          <span class="stage-label">Top Navigation Bar</span>
+          <nav class="ds-nav-demo" aria-label="Sample Navigation">
+            <div class="brand-lockup">
+              <svg width="26" height="25" viewBox="0 0 306 297" aria-hidden="true">
+                <g transform="translate(0,297) scale(0.1,-0.1)" fill="var(--blueprint-cyan)" stroke="none">
+                  <path d="M169 2941 c-42 -43 -41 -93 6 -136 l34 -33 11 -248 c6 -137 15 -341 20 -454 l8 -205 -23 -20 c-51 -44 -57 -85 -20 -139 29 -43 33 -10 -40 -381 -24 -121 -48 -249 -55 -285 -16 -92 -18 -97 -45 -104 -56 -14 -77 -107 -35 -151 28 -30 73 -40 110 -25 25 11 33 9 62 -13 18 -13 159 -110 313 -214 477 -324 435 -292 435 -330 0 -73 84 -116 150 -77 27 16 31 16 156 -31 228 -84 259 -95 279 -94 11 0 108 33 215 73 l194 73 31 -18 c36 -23 57 -24 94 -5 30 16 51 53 52 94 0 23 15 37 102 94 56 37 179 120 272 183 424 290 403 277 439 265 63 -21 126 26 126 93 0 29 -34 75 -65 87 -20 8 -25 25 -50 157 -15 81 -47 245 -70 363 l-43 215 24 28 c36 42 33 96 -7 135 l-32 31 12 273 c6 150 14 355 18 456 l6 183 27 14 c26 13 50 52 50 80 0 48 -52 95 -105 95 -39 0 -85 -50 -85 -92 0 -36 23 -18 -458 -365 -139 -101 -145 -104 -176 -93 -41 13 -76 1 -102 -34 l-19 -26 -173 9 -173 9 -33 36 c-26 28 -41 36 -69 36 -37 0 -87 -32 -87 -56 0 -10 -15 -14 -57 -15 -32 0 -114 -4 -183 -7 l-125 -7 -29 33 c-30 34 -69 42 -107 21 -17 -8 -34 1 -112 58 -51 38 -185 136 -299 218 -198 143 -207 152 -208 183 0 48 -46 92 -95 92 -27 0 -44 -8 -66 -29z m2534 -233 c-22 -34 -64 -106 -95 -158 -30 -52 -112 -189 -180 -305 -172 -289 -228 -385 -228 -390 0 -3 12 -5 28 -5 25 1 40 22 187 273 287 489 382 647 386 643 4 -4 -11 -391 -28 -751 -8 -151 -9 -160 -28 -163 -19 -3 -195 128 -278 206 -28 26 -29 27 -43 8 -8 -11 -14 -22 -14 -25 1 -3 66 -58 145 -120 80 -63 142 -118 138 -121 -5 -4 -82 -3 -173 1 -91 4 -234 8 -318 9 -83 1 -160 4 -170 7 -9 2 -27 18 -39 35 -20 29 -21 32 -6 82 9 28 32 107 52 176 35 119 38 125 68 133 29 9 37 5 115 -57 75 -60 84 -65 95 -49 7 9 13 19 12 22 0 3 -36 34 -80 69 -75 59 -79 65 -79 102 0 38 3 41 98 109 53 39 180 131 282 205 102 73 186 132 188 131 2 -2 -14 -32 -35 -67z m-2132 -105 c127 -93 250 -181 274 -198 42 -28 45 -33 44 -75 0 -44 -2 -46 -74 -103 -77 -60 -86 -75 -60 -97 12 -10 28 -1 94 54 66 55 84 66 105 60 34 -8 40 -18 64 -104 11 -41 33 -116 48 -166 l27 -91 -23 -30 c-22 -31 -22 -31 -148 -37 -70 -3 -224 -8 -342 -11 -177 -5 -212 -4 -199 7 8 7 75 60 147 118 73 57 132 107 132 110 0 3 -7 13 -15 24 -17 22 -2 31 -184 -117 -140 -114 -161 -119 -161 -39 0 26 -7 215 -16 420 -8 205 -14 387 -12 405 4 29 5 30 14 11 5 -11 34 -63 65 -115 114 -189 436 -735 448 -756 8 -16 21 -23 41 -23 17 0 30 2 30 5 0 3 -42 76 -93 163 -52 86 -154 258 -227 382 -73 124 -152 258 -176 298 -24 39 -41 72 -39 72 3 0 109 -75 236 -167z m877 -299 c2 -14 -40 -84 -123 -204 -70 -100 -129 -189 -132 -196 -3 -8 -15 -14 -27 -14 -18 0 -25 13 -50 108 -16 59 -37 134 -47 167 -10 32 -17 60 -16 62 3 2 68 -73 153 -173 20 -24 21 -24 38 -6 16 19 14 23 -74 123 -49 57 -90 112 -90 121 0 14 9 18 38 19 20 1 96 5 167 9 163 9 159 9 163 -16z m480 10 c49 -4 62 -9 62 -22 0 -9 -41 -64 -91 -121 -90 -102 -91 -104 -72 -122 19 -19 20 -18 103 80 47 55 86 99 87 97 2 -1 -18 -78 -44 -169 -43 -152 -50 -167 -70 -167 -18 0 -49 39 -155 197 -73 109 -135 201 -136 206 -2 4 2 15 9 23 11 13 31 15 128 10 64 -4 144 -9 179 -12z m-243 -219 c60 -88 119 -173 131 -190 19 -26 22 -38 17 -90 -5 -54 -3 -62 20 -83 13 -12 40 -25 60 -29 32 -5 41 -1 73 31 l36 36 261 -10 c144 -5 295 -10 335 -10 43 0 72 -4 70 -10 -1 -5 -76 -58 -165 -118 l-162 -108 -106 12 c-58 7 -121 15 -140 18 -40 8 -39 13 12 94 49 76 50 82 17 82 -26 0 -34 -9 -69 -72 -22 -40 -73 -108 -114 -153 -40 -44 -92 -104 -115 -132 -34 -45 -46 -53 -74 -53 -41 0 -77 -23 -92 -60 -15 -36 -5 -67 32 -102 28 -26 30 -31 31 -123 1 -52 0 -95 -3 -95 -3 0 -45 64 -93 143 l-87 142 0 206 0 206 25 13 c33 18 52 78 35 110 -7 13 -8 25 -3 29 5 3 37 37 71 74 52 58 60 72 52 88 -6 10 -15 19 -19 19 -5 0 -38 -35 -74 -77 -64 -75 -66 -77 -112 -78 -47 -1 -48 0 -114 77 -36 43 -69 78 -73 78 -4 0 -12 -8 -17 -18 -8 -15 3 -32 54 -93 63 -72 64 -75 59 -120 -6 -43 -4 -48 30 -81 l36 -35 0 -205 0 -205 106 -169 c58 -93 110 -177 115 -187 9 -16 -3 -17 -196 -17 l-205 0 0 147 0 147 32 27 c28 23 33 33 32 70 -2 55 -37 89 -92 89 -33 0 -42 6 -82 58 -25 31 -75 89 -111 127 -36 39 -85 105 -110 147 -38 67 -48 78 -71 78 -16 0 -28 -4 -28 -8 0 -4 20 -41 45 -82 l44 -75 -24 -7 c-21 -5 -221 -30 -250 -31 -5 0 -84 49 -174 109 l-164 109 44 7 c24 4 175 11 334 16 l290 8 32 -33 c39 -40 86 -44 127 -12 38 30 49 64 35 106 -11 34 -9 38 82 171 165 242 176 256 212 263 17 3 35 3 38 0 3 -3 55 -78 114 -166z m-1197 -496 c196 -131 185 -108 97 -201 -71 -75 -92 -117 -66 -132 4 -3 47 35 94 84 60 63 88 85 95 77 5 -7 39 -65 77 -130 37 -64 74 -122 81 -128 10 -8 57 -8 174 2 88 7 163 9 167 5 4 -4 -24 -37 -62 -74 -39 -36 -123 -117 -187 -181 l-117 -114 -124 123 -124 122 4 42 c4 35 1 45 -22 69 -15 15 -38 27 -51 27 -13 0 -24 1 -24 3 0 1 -36 110 -80 241 -80 239 -85 256 -75 256 3 0 67 -41 143 -91z m2242 83 c0 -5 -36 -116 -79 -248 -74 -222 -81 -239 -104 -242 -14 -2 -38 -15 -52 -30 -23 -23 -26 -33 -22 -68 l4 -42 -123 -123 -124 -124 -57 56 c-267 258 -322 313 -318 318 3 6 109 1 276 -13 l67 -6 44 73 c25 39 62 102 84 139 21 37 42 68 45 68 4 0 22 -17 39 -37 93 -108 133 -145 141 -131 17 26 7 44 -66 123 -41 44 -75 82 -75 85 0 7 302 209 313 210 4 0 7 -4 7 -8z m116 -342 c25 -129 51 -263 59 -297 29 -120 25 -120 -110 22 -120 125 -124 129 -130 102 -6 -24 2 -37 63 -104 39 -43 89 -96 111 -118 25 -23 41 -48 41 -62 0 -13 -1 -23 -2 -23 -2 0 -133 -27 -291 -59 -371 -75 -367 -77 -198 93 l121 121 47 -3 c40 -3 52 0 70 20 33 35 37 67 13 112 l-20 40 76 230 c42 127 79 236 82 241 4 6 10 -10 15 -35 4 -25 28 -151 53 -280z m-2416 -188 c-53 -67 16 -165 102 -147 29 7 37 0 148 -110 71 -71 116 -123 113 -131 -8 -21 -49 -17 -196 15 -72 16 -190 41 -262 56 -118 24 -144 35 -145 58 0 4 35 45 79 90 135 142 144 154 136 185 -7 26 -10 24 -131 -103 -139 -145 -130 -146 -99 10 8 39 35 178 60 310 25 132 48 247 51 255 3 8 41 -93 84 -224 l79 -239 -19 -25z m660 285 c119 -133 134 -156 123 -180 -9 -18 -20 -23 -54 -25 -66 -3 -179 -12 -220 -18 l-37 -5 -76 127 c-42 69 -76 127 -74 129 4 3 226 32 258 34 19 1 38 -14 80 -62z m1105 47 c66 -9 122 -18 124 -20 2 -2 -31 -59 -73 -128 l-77 -125 -67 5 c-241 19 -234 18 -248 40 -13 18 -9 26 42 90 86 105 136 154 159 154 11 0 74 -7 140 -16z m-925 -524 l0 -171 121 -122 120 -122 -4 -58 c-3 -32 -6 -59 -8 -61 -2 -1 -88 -37 -191 -80 -178 -74 -188 -77 -210 -62 -12 9 -34 16 -48 16 -23 0 -35 20 -130 205 l-105 204 70 67 c39 37 136 131 218 210 81 79 152 144 157 144 6 0 10 -65 10 -170z m769 -40 c116 -112 211 -209 211 -215 0 -6 -25 -58 -55 -115 -31 -58 -77 -147 -103 -197 -37 -74 -51 -93 -69 -93 -12 0 -34 -7 -50 -16 -28 -17 -31 -16 -218 64 l-190 80 -3 63 -3 63 120 120 120 121 -1 160 c0 88 1 164 1 168 2 22 43 -13 240 -203z m-1719 -139 c25 -5 113 -23 195 -40 83 -18 168 -35 190 -38 22 -3 46 -10 52 -16 13 -9 205 -378 200 -383 -2 -3 -714 480 -727 492 -3 3 6 3 20 0 14 -4 45 -10 70 -15z m2515 11 c-19 -16 -112 -81 -285 -197 -96 -65 -237 -160 -312 -212 -76 -52 -138 -93 -138 -91 0 2 46 93 103 202 l102 199 255 52 c276 57 289 59 275 47z m-1210 -102 l-90 -90 -82 82 c-46 46 -83 86 -83 89 0 4 78 8 173 8 l172 2 -90 -91z m145 -404 c90 -37 155 -70 155 -78 0 -8 -75 -41 -194 -86 l-194 -72 -146 54 c-80 30 -170 62 -198 72 -29 10 -53 24 -53 30 0 6 62 37 138 69 75 31 164 70 197 85 l60 27 40 -18 c22 -10 110 -48 195 -83z"/>
+                </g>
+              </svg>
+              <span class="brand-wordmark">NodeKAT</span>
+            </div>
+            <div class="ds-nav-links">
+              <a href="#components" class="ds-nav-link ds-nav-link-active" onclick="event.preventDefault(); showToast('Nav: Features')">Features</a>
+              <a href="#components" class="ds-nav-link" onclick="event.preventDefault(); showToast('Nav: Security')">Security</a>
+              <a href="#components" class="ds-nav-link" onclick="event.preventDefault(); showToast('Nav: Pricing')">Pricing</a>
+            </div>
+            <a href="#components" class="ds-btn-outline" onclick="event.preventDefault(); showToast('Nav: Request a Demo')">REQUEST A DEMO</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider section-divider-dark"></div>
+
+    <!-- RULES & GUARDRAILS -->
+    <section id="guardrails" class="section section-dark">
+      <div class="container">
+        <h2>Named Rules &amp; Guardrails</h2>
+        <p class="lead">Normative visual doctrines and GTM-aligned UI constraints.</p>
+
+        <div class="rules-index">
+          <div class="rule-entry">
+            <h3>The Signal-Only Cyan Rule</h3>
+            <p>Reserve Blueprint Cyan (#38bdf8) for primary actions, active states, focus rings, and key brand anchors, never large background fills.</p>
+          </div>
+          <div class="rule-entry">
+            <h3>The Single-Accent Discipline Rule</h3>
+            <p>Do not introduce competing purple, magenta, or rainbow AI gradients into standard UI components.</p>
+          </div>
+          <div class="rule-entry">
+            <h3>The Wordmark Containment Rule</h3>
+            <p>Audiowide is reserved exclusively for the NodeKAT wordmark; never use it for section headings, body copy, or UI labels.</p>
+          </div>
+          <div class="rule-entry">
+            <h3>The Scannable Measure Rule</h3>
+            <p>Narrative paragraphs and subheadings are constrained to max-w-xl to max-w-2xl for effortless scanning.</p>
+          </div>
+          <div class="rule-entry">
+            <h3>The Plain Canvas Rule</h3>
+            <p>Sections sit on clean Slate/Obsidian canvases with -2deg dividers and 1px hairlines; avoid tiled CSS grid-line backgrounds.</p>
+          </div>
+          <div class="rule-entry">
+            <h3>The Flat-At-Rest Rule</h3>
+            <p>Cards and forms carry zero drop shadow at rest; rely on hairline borders and glass translucency until hover or focus.</p>
+          </div>
+        </div>
+
+        <div class="ledger-grid">
+          <div class="ledger-col">
+            <h3 class="ledger-heading" style="color: var(--blueprint-cyan);">Do</h3>
+            <ul class="ledger-list ledger-list-do">
+              <li><strong>Do</strong> preserve the Infrastructure Slate (#1e2125) and Obsidian Void (#0a0a0b) alternating canvas rhythm with skewed dividers.</li>
+              <li><strong>Do</strong> reserve Blueprint Cyan (#38bdf8) for primary CTAs, active states, focus rings, icon wells, and verified signal indicators.</li>
+              <li><strong>Do</strong> respect <code>prefers-reduced-motion: reduce</code> by collapsing animations and transitions.</li>
+              <li><strong>Do</strong> use capability-focused UI copy ("hybrid vector + graph retrieval", "cited answers", "declines what it cannot source").</li>
+            </ul>
+          </div>
+
+          <div class="ledger-col">
+            <h3 class="ledger-heading" style="color: var(--destructive-text);">Don't</h3>
+            <ul class="ledger-list ledger-list-dont">
+              <li><strong>Don't</strong> display unverifiable outcome-metric percentages (e.g., "50% fewer escalations" or "0% hallucination rate") in stat cards or badges.</li>
+              <li><strong>Don't</strong> name internal infrastructure or stack components (FalkorDB, etcd, pydantic-ai) or promise portability/exit guarantees.</li>
+              <li><strong>Don't</strong> use Audiowide for body text, section headings, or buttons; keep it strictly on the NodeKAT wordmark.</li>
+              <li><strong>Don't</strong> add heavy drop shadows to resting cards, decorative eyebrow chips/tags above headings, or generic purple/rainbow AI gradients.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const colorGroups = [
+      {
+        title: "Primary",
+        items: [
+          { key: "blueprint-cyan", name: "Blueprint Cyan", val: "#38bdf8", note: "Primary CTAs, active states, focus rings, wordmark", ramp: ["#082f49", "#0c4a6e", "#075985", "#0284c7", "#38bdf8", "#7dd3fc", "#bae6fd", "#f0f9ff"] },
+          { key: "blueprint-cyan-tint", name: "Blueprint Cyan Tint", val: "rgba(56, 189, 248, 0.1)", note: "Subtle hover washes and back-to-top fill" },
+          { key: "blueprint-cyan-border", name: "Blueprint Cyan Border", val: "rgba(56, 189, 248, 0.25)", isBorder: true, note: "Hovered frames, focus accents, icon borders" }
+        ]
+      },
+      {
+        title: "Surfaces & Borders",
+        items: [
+          { key: "infrastructure-slate", name: "Infrastructure Slate", val: "#1e2125", note: "Primary page & section canvas", ramp: ["#0a0a0b", "#141619", "#1e2125", "#2a2e33", "#374151", "#64748b", "#94a3b8", "#f8fafc"] },
+          { key: "obsidian-void", name: "Obsidian Void", val: "#0a0a0b", note: "Alternating dark sections, contact band, footer", ramp: ["#050506", "#0a0a0b", "#141619", "#1e2125", "#2a2e33", "#475569", "#94a3b8", "#f8fafc"] },
+          { key: "graphite-surface", name: "Graphite Surface", val: "#374151", note: "Secondary neutral fill & inactive icon containers" },
+          { key: "input-surface", name: "Input Surface", val: "rgba(55, 65, 81, 0.5)", note: "Form input & textarea background" },
+          { key: "glass-surface", name: "Glass Surface", val: "rgba(255, 255, 255, 0.03)", note: "Translucent card & modal fill (blur 10px)" },
+          { key: "glass-dropdown", name: "Glass Dropdown", val: "rgba(30, 33, 37, 0.96)", note: "Floating navigation menus & drawers (blur 32px)" },
+          { key: "hairline-border", name: "Hairline Border", val: "rgba(248, 250, 252, 0.1)", isBorder: true, note: "Resting card, input, and divider stroke" },
+          { key: "elevated-border", name: "Elevated Border", val: "rgba(248, 250, 252, 0.2)", isBorder: true, note: "Dropdown panels & elevated containers" }
+        ]
+      },
+      {
+        title: "Text",
+        items: [
+          { key: "sovereign-white", name: "Sovereign White", val: "#f8fafc", note: "15.4:1 on #1e2125 (WCAG AAA) · Primary headings & body" },
+          { key: "muted-slate", name: "Muted Slate", val: "#94a3b8", note: "6.1:1 on #1e2125 (WCAG AA) · Descriptions & labels" },
+          { key: "subtle-slate", name: "Subtle Slate", val: "#64748b", note: "3.0:1 on #1e2125 · Large text, icons & legal metadata only" }
+        ]
+      },
+      {
+        title: "Semantic",
+        items: [
+          { key: "destructive-crimson", name: "Destructive Crimson", val: "oklch(0.58 0.22 27)", note: "Invalid input borders & error surface accents" },
+          { key: "destructive-text", name: "Destructive Text", val: "#f87171", note: "7.2:1 on #1e2125 (WCAG AA) · Inline validation text" }
+        ]
+      }
+    ];
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, label) {
+      const display = label || `Copied ${text}`;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(display);
+          return;
+        }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(display);
+      } catch (_) {
+        showToast("Copy failed: use manual selection");
+      }
+      document.body.removeChild(ta);
+    }
+
+    const colorGroupsEl = document.getElementById("color-groups");
+    colorGroups.forEach((group) => {
+      const heading = document.createElement("h3");
+      heading.className = "group-heading";
+      heading.textContent = group.title;
+      colorGroupsEl.appendChild(heading);
+
+      const grid = document.createElement("div");
+      grid.className = group.items.length === 4 ? "grid-4" : "grid-3";
+
+      group.items.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = "swatch-card";
+
+        const previewHtml = c.isBorder
+          ? `<div class="swatch-preview swatch-preview-border"><div class="swatch-border-sample" style="border: 2px solid ${c.val};"></div></div>`
+          : `<div class="swatch-preview" style="background: ${c.val};"></div>`;
+
+        const rampHtml = c.ramp
+          ? `<div class="ramp">${c.ramp.map(hex => `<button class="ramp-step" type="button" style="background: ${hex}; cursor: pointer; padding: 0;" title="Copy ${hex}" aria-label="Copy ${hex}" data-copy="${hex}"></button>`).join("")}</div>`
+          : "";
+
+        card.innerHTML = `
+          ${previewHtml}
+          <div class="swatch-body">
+            <div class="swatch-name">${c.name}</div>
+            <div class="swatch-val">${c.val}</div>
+            <div class="swatch-note">${c.note}</div>
+            <div class="copy-actions">
+              <button class="copy-btn" type="button" data-copy="var(--${c.key})">var(--${c.key})</button>
+              <button class="copy-btn" type="button" data-copy="${c.val}">Copy value</button>
+            </div>
+            ${rampHtml}
+          </div>
+        `;
+
+        card.querySelectorAll("[data-copy]").forEach((btn) => {
+          btn.addEventListener("click", () => copyText(btn.getAttribute("data-copy")));
+        });
+
+        grid.appendChild(card);
+      });
+
+      colorGroupsEl.appendChild(grid);
+    });
+
+    document.getElementById("copy-all-tokens").addEventListener("click", () => {
+      const items = colorGroups.flatMap(g => g.items);
+      const css = ":root {\n" + items.map(c => `  --${c.key}: ${c.val};`).join("\n") + "\n}";
+      copyText(css, `Copied ${items.length} :root color tokens`);
+    });
+
+    const spacings = [
+      { key: "xs", px: 4 },
+      { key: "sm", px: 8 },
+      { key: "md", px: 16 },
+      { key: "lg", px: 24 },
+      { key: "xl", px: 32 },
+      { key: "2xl", px: 48 },
+      { key: "3xl", px: 80 },
+      { key: "4xl", px: 112 }
+    ];
+
+    const spacingEl = document.getElementById("spacing-scale");
+    spacings.forEach((s) => {
+      const row = document.createElement("div");
+      row.className = "spacing-row";
+      row.innerHTML = `
+        <span class="spacing-label">${s.key} · ${s.px}px</span>
+        <div class="spacing-track"><div class="spacing-bar" style="width: ${Math.round((s.px / 112) * 100)}%;"></div></div>
+      `;
+      spacingEl.appendChild(row);
+    });
+
+    const backToTopBtn = document.getElementById("back-to-top");
+    const toggleBackToTop = () => {
+      backToTopBtn.classList.toggle("is-visible", window.scrollY > 300);
+    };
+    window.addEventListener("scroll", toggleBackToTop, { passive: true });
+    toggleBackToTop();
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Scroll-spy for top navigation
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+    const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((a) => {
+              const active = a.getAttribute("href") === "#" + entry.target.id;
+              a.classList.toggle("is-active", active);
+              if (active) {
+                a.setAttribute("aria-current", "location");
+              } else {
+                a.removeAttribute("aria-current");
+              }
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+
+    // Light / Dark preview toggle
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const themeLabelEl = document.getElementById("theme-label");
+    const applyTheme = (theme) => {
+      const isLight = theme === "light";
+      if (isLight) {
+        document.documentElement.setAttribute("data-theme", "light");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      themeToggleBtn.setAttribute("aria-pressed", String(isLight));
+      themeLabelEl.textContent = isLight ? "Dark Mode" : "Light Mode";
+    };
+    const savedTheme = localStorage.getItem("nodekat-ds-theme");
+    if (savedTheme === "light") applyTheme("light");
+    themeToggleBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      localStorage.setItem("nodekat-ds-theme", next);
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FluidRAG Admin UI — Design System Specimen</title>
+  <style>
+    /* Actual HSL custom properties from FluidRAG/services/admin-ui/src/style.css (snapshot ef38a687) */
+    :root {
+      --background: 0 0% 100%;
+      --foreground: 240 10% 4%;
+      --card: 0 0% 100%;
+      --card-foreground: 240 10% 4%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 240 10% 4%;
+      --primary: 250 95% 65%;
+      --primary-foreground: 0 0% 100%;
+      --secondary: 240 5% 96%;
+      --secondary-foreground: 240 10% 4%;
+      --muted: 240 5% 96%;
+      --muted-foreground: 240 4% 46%;
+      --accent: 250 95% 65%;
+      --accent-foreground: 0 0% 100%;
+      --destructive: 0 84% 60%;
+      --destructive-foreground: 0 0% 100%;
+      --success: 142 71% 45%;
+      --success-foreground: 0 0% 100%;
+      --warning: 38 92% 50%;
+      --warning-foreground: 0 0% 100%;
+      --info: 199 89% 48%;
+      --info-foreground: 0 0% 100%;
+      --border: 240 6% 90%;
+      --input: 240 6% 90%;
+      --ring: 250 95% 65%;
+      --radius: 0.75rem;
+
+      /* Tailwind default stacks; the app imports no webfont */
+      --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      color-scheme: light;
+    }
+
+    .dark {
+      --background: 240 10% 4%;
+      --foreground: 0 0% 98%;
+      --card: 240 10% 6%;
+      --card-foreground: 0 0% 98%;
+      --popover: 240 10% 6%;
+      --popover-foreground: 0 0% 98%;
+      --primary: 250 95% 70%;
+      --primary-foreground: 240 10% 4%;
+      --secondary: 240 4% 15%;
+      --secondary-foreground: 0 0% 98%;
+      --muted: 240 4% 15%;
+      --muted-foreground: 240 5% 65%;
+      --accent: 250 95% 70%;
+      --accent-foreground: 240 10% 4%;
+      --destructive: 0 62% 50%;
+      --destructive-foreground: 0 0% 98%;
+      --success: 142 70% 50%;
+      --success-foreground: 240 10% 4%;
+      --warning: 38 92% 55%;
+      --warning-foreground: 240 10% 4%;
+      --info: 199 89% 55%;
+      --info-foreground: 240 10% 4%;
+      --border: 240 4% 20%;
+      --input: 240 4% 20%;
+      --ring: 250 95% 70%;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: hsl(var(--border));
+    }
+
+    html {
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    svg { display: block; }
+    code { font-family: var(--font-mono); }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+    }
+
+    /* ---------- Specimen chrome ---------- */
+    .spec-top {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: hsl(var(--background) / 0.92);
+      border-bottom: 1px solid hsl(var(--border) / 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .spec-top-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .spec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: hsl(var(--muted-foreground));
+      text-transform: uppercase;
+    }
+    .spec-title {
+      margin: 4px 0 0;
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .spec-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      line-height: 1.1rem;
+      color: hsl(var(--muted-foreground));
+    }
+    .spec-main {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
+    }
+    .spec-footer {
+      border-top: 1px solid hsl(var(--border) / 0.5);
+      padding: 24px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.6;
+      color: hsl(var(--muted-foreground));
+      text-align: center;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid hsl(var(--border) / 0.5);
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: hsl(var(--muted-foreground));
+    }
+    .anno {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.5;
+      color: hsl(var(--muted-foreground));
+    }
+    .anno strong { color: hsl(var(--foreground)); font-weight: 600; }
+    .anno-block {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border: 1px solid hsl(var(--border) / 0.5);
+      border-radius: calc(var(--radius) - 4px);
+      background: hsl(var(--muted) / 0.35);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.6;
+      color: hsl(var(--muted-foreground));
+    }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .mono { font-family: var(--font-mono); }
+    .muted { color: hsl(var(--muted-foreground)); }
+
+    /* ---------- Buttons (cva equivalents) ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      border-radius: calc(var(--radius) - 2px);
+      border: 0;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      font-weight: 500;
+      height: 2.5rem;
+      padding: 0.5rem 1rem;
+      background: transparent;
+      color: inherit;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+      user-select: none;
+    }
+    .btn svg { width: 1rem; height: 1rem; flex-shrink: 0; pointer-events: none; }
+    .btn:disabled { pointer-events: none; opacity: 0.5; }
+    .btn-default { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+    .btn-default:hover { background: hsl(var(--primary) / 0.9); }
+    .btn-destructive { background: hsl(var(--destructive)); color: hsl(var(--destructive-foreground)); }
+    .btn-destructive:hover { background: hsl(var(--destructive) / 0.9); }
+    .btn-outline { border: 1px solid hsl(var(--input)); background: hsl(var(--background)); color: hsl(var(--foreground)); }
+    .btn-outline:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+    .btn-secondary { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); }
+    .btn-secondary:hover { background: hsl(var(--secondary) / 0.8); }
+    .btn-ghost:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+    .btn-link { color: hsl(var(--primary)); text-underline-offset: 4px; }
+    .btn-link:hover { text-decoration: underline; }
+    .btn-sm { height: 2.25rem; padding: 0 0.75rem; }
+    .btn-lg { height: 2.75rem; padding: 0 2rem; }
+    .btn-icon { width: 2.5rem; height: 2.5rem; padding: 0; }
+    .btn-icon-sm { width: 2.25rem; height: 2.25rem; padding: 0; }
+    .btn-icon-lg { width: 2.75rem; height: 2.75rem; padding: 0; }
+    .btn-compact { height: 2rem; padding: 0 0.75rem; font-size: 0.875rem; }
+
+    /* ---------- Badges ---------- */
+    .badge {
+      display: inline-flex;
+      gap: 0.25rem;
+      align-items: center;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      padding: 0.125rem 0.625rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 600;
+      transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+    }
+    .badge svg { width: 0.75rem; height: 0.75rem; flex-shrink: 0; }
+    .badge-default { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+    .badge-secondary { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); }
+    .badge-destructive { background: hsl(var(--destructive)); color: hsl(var(--destructive-foreground)); }
+    .badge-outline { border-color: hsl(var(--border)); color: hsl(var(--foreground)); background: transparent; }
+    .badge-warning { background: #eab308; color: #ffffff; }
+    .badge-sm { padding: 0.125rem 0.5rem; font-weight: 500; }
+    .badge-10 { font-size: 10px; line-height: 1; }
+    .badge-dashed { border-style: dashed; }
+    .badge-blue { border-color: hsl(217 91% 60% / 0.2); background: hsl(217 91% 60% / 0.1); color: #2563eb; }
+    .dark .badge-blue { color: #60a5fa; }
+    .badge-purple { border-color: hsl(271 91% 65% / 0.2); background: hsl(271 91% 65% / 0.1); color: #7c3aed; }
+    .dark .badge-purple { color: #c084fc; }
+    .badge-emerald { border-color: hsl(160 84% 39% / 0.2); background: hsl(160 84% 39% / 0.15); color: #059669; }
+    .dark .badge-emerald { color: #34d399; }
+    .badge-amber { border-color: hsl(38 92% 50% / 0.2); background: hsl(38 92% 50% / 0.15); color: #d97706; }
+    .dark .badge-amber { color: #f59e0b; }
+    .badge-remote { padding: 0 0.375rem; font-size: 10px; line-height: 1rem; font-weight: 500; }
+    .badge-muted { border-color: hsl(var(--border) / 0.5); background: hsl(var(--muted) / 0.5); color: hsl(var(--muted-foreground)); }
+
+    /* ---------- Cards / glass / metric ---------- */
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--card));
+      color: hsl(var(--card-foreground));
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+    .glass {
+      border-color: hsl(var(--border) / 0.5);
+      background: hsl(var(--card) / 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .card-header { display: flex; flex-direction: column; gap: 0.375rem; padding: 1.5rem; }
+    .card-title { margin: 0; font-size: 1.5rem; line-height: 1; font-weight: 600; letter-spacing: -0.025em; }
+    .card-title-sm { font-size: 1rem; line-height: 1.5rem; }
+    .card-title-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .card-desc { margin: 0; font-size: 0.875rem; line-height: 1.25rem; color: hsl(var(--muted-foreground)); }
+    .card-desc-xs { font-size: 0.75rem; line-height: 1rem; }
+    .card-content { padding: 1.5rem; padding-top: 0; }
+    .card-footer { display: flex; align-items: center; padding: 1.5rem; padding-top: 0; }
+    .metric-card {
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border) / 0.5);
+      background: hsl(var(--card) / 0.5);
+      color: hsl(var(--card-foreground));
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .metric-card:hover { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+    .metric-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 1.5rem 1.5rem 0.5rem; }
+    .metric-title { font-size: 0.875rem; font-weight: 500; color: hsl(var(--muted-foreground)); transition: color 0.15s; }
+    .metric-card:hover .metric-title { color: hsl(var(--foreground)); }
+    .metric-icon { padding: 0.5rem; border-radius: var(--radius); background: hsl(var(--primary) / 0.05); color: hsl(var(--primary)); transition: background-color 0.15s; }
+    .metric-card:hover .metric-icon { background: hsl(var(--primary) / 0.1); }
+    .metric-icon svg { width: 1rem; height: 1rem; }
+    .metric-body { padding: 1.5rem; padding-top: 0; }
+    .metric-value { font-size: 1.5rem; line-height: 2rem; font-weight: 700; letter-spacing: -0.025em; }
+    .metric-meta { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.25rem; }
+    .trend-up { color: hsl(var(--success)); }
+    .trend-down { color: hsl(var(--destructive)); }
+    .trend-neutral { color: hsl(var(--muted-foreground)); }
+    .trend { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+    .trend svg { width: 0.75rem; height: 0.75rem; }
+    .metric-reveal {
+      height: 0.25rem;
+      width: 100%;
+      background: linear-gradient(to right, hsl(var(--primary) / 0.4), hsl(var(--primary) / 0.1), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s;
+    }
+    .metric-card:hover .metric-reveal { transform: scaleX(1); }
+
+    /* ---------- Inputs / select / switch / checkbox ---------- */
+    .field { display: flex; flex-direction: column; gap: 0.5rem; }
+    .field-label { font-size: 0.875rem; line-height: 1; font-weight: 500; }
+    .input {
+      display: flex;
+      height: 2.5rem;
+      width: 100%;
+      border-radius: calc(var(--radius) - 2px);
+      border: 1px solid hsl(var(--input));
+      background: hsl(var(--background));
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: hsl(var(--foreground));
+      box-shadow: 0 0 0 0 transparent;
+    }
+    .input::placeholder { color: hsl(var(--muted-foreground)); }
+    .input:focus-visible { box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }
+    .input:disabled { cursor: not-allowed; opacity: 0.5; }
+    .input-compact {
+      height: 2rem;
+      background: hsl(var(--background) / 0.5);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+    .input-compact:disabled { opacity: 0.4; cursor: not-allowed; }
+    .input-mono { font-family: var(--font-mono); }
+    .input-search { padding-left: 2.25rem; }
+    .search-wrap { position: relative; }
+    .search-wrap > svg {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1rem;
+      height: 1rem;
+      color: hsl(var(--muted-foreground));
+    }
+    .select-trigger {
+      display: flex;
+      height: 2.5rem;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: calc(var(--radius) - 2px);
+      border: 1px solid hsl(var(--input));
+      background: hsl(var(--background));
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      text-align: start;
+      color: hsl(var(--foreground));
+      gap: 8px;
+    }
+    .select-trigger:focus-visible { box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }
+    .select-trigger svg { width: 1rem; height: 1rem; opacity: 0.5; flex-shrink: 0; }
+    .select-placeholder { color: hsl(var(--muted-foreground)); }
+    .select-content {
+      margin-top: 4px;
+      border-radius: calc(var(--radius) - 2px);
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--popover));
+      color: hsl(var(--popover-foreground));
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      padding: 0.25rem;
+    }
+    .select-item {
+      position: relative;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      border-radius: calc(var(--radius) - 4px);
+      padding: 0.375rem 0.5rem 0.375rem 2rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      cursor: default;
+    }
+    .select-item svg { position: absolute; left: 0.5rem; width: 1rem; height: 1rem; }
+    .select-item.selected { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+    .switch {
+      display: inline-flex;
+      height: 1.5rem;
+      width: 2.75rem;
+      flex-shrink: 0;
+      align-items: center;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background: hsl(var(--input));
+      padding: 0;
+      transition: background-color 0.15s;
+    }
+    .switch[aria-checked="true"] { background: hsl(var(--primary)); }
+    .switch-thumb {
+      display: block;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 9999px;
+      background: hsl(var(--background));
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      transition: transform 0.15s;
+    }
+    .switch[aria-checked="true"] .switch-thumb { transform: translateX(1.25rem); }
+    .checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 0.875rem;
+    }
+    .checkbox-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+      border-radius: calc(var(--radius) - 4px);
+      border: 1px solid hsl(var(--primary));
+      color: hsl(var(--primary));
+    }
+    .checkbox-box svg { width: 100%; height: 100%; }
+    .checkbox-box.unchecked svg { display: none; }
+
+    /* ---------- Table / tabs ---------- */
+    .table-wrap { border-radius: var(--radius); border: 1px solid hsl(var(--border) / 0.5); overflow-x: auto; }
+    .table { width: 100%; border-collapse: collapse; caption-side: bottom; font-size: 0.875rem; line-height: 1.25rem; }
+    .table th {
+      height: 3rem;
+      padding: 0 1rem;
+      text-align: left;
+      vertical-align: middle;
+      font-weight: 500;
+      color: hsl(var(--muted-foreground));
+      border-bottom: 1px solid hsl(var(--border));
+      white-space: nowrap;
+    }
+    .table td { padding: 1rem; vertical-align: middle; }
+    .table tbody tr { border-bottom: 1px solid hsl(var(--border)); transition: background-color 0.15s; }
+    .table tbody tr:last-child { border-bottom: 0; }
+    .table tbody tr:hover { background: hsl(var(--muted) / 0.5); }
+    .tabs-list {
+      display: inline-flex;
+      height: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: calc(var(--radius) - 2px);
+      background: hsl(var(--muted));
+      padding: 0.25rem;
+      color: hsl(var(--muted-foreground));
+      gap: 0;
+    }
+    .tabs-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      border-radius: calc(var(--radius) - 4px);
+      border: 0;
+      background: transparent;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      font-weight: 500;
+      color: inherit;
+      transition: all 0.15s;
+    }
+    .tabs-trigger[aria-selected="true"] {
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+    .tabs-override { background: hsl(var(--muted) / 0.2); }
+    .tabs-grid { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 400px; }
+    .modal-tabs { display: flex; border-bottom: 1px solid hsl(var(--border)); }
+    .modal-tab {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      font-weight: 500;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: hsl(var(--muted-foreground));
+      margin-bottom: -1px;
+    }
+    .modal-tab.active { border-bottom-color: hsl(var(--primary)); color: hsl(var(--primary)); }
+
+    /* ---------- Dialog / confirm / toast ---------- */
+    .dialog-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border) / 0.5);
+      padding: 36px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: hsl(var(--card));
+      min-height: 300px;
+    }
+    .dialog-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgb(0 0 0 / 0.8);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .dialog-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 425px;
+      display: grid;
+      gap: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      padding: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+    .dialog-title { margin: 0; font-size: 1.125rem; line-height: 1; font-weight: 600; letter-spacing: -0.025em; }
+    .dialog-desc { margin: 0.375rem 0 0; font-size: 0.875rem; line-height: 1.25rem; color: hsl(var(--muted-foreground)); }
+    .dialog-footer { display: flex; flex-direction: row; justify-content: flex-end; gap: 0.5rem; }
+    .dialog-close {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      border: 0;
+      border-radius: calc(var(--radius) - 4px);
+      background: transparent;
+      padding: 0;
+      opacity: 0.7;
+      color: hsl(var(--foreground));
+      transition: opacity 0.15s;
+    }
+    .dialog-close:hover { opacity: 1; }
+    .dialog-close svg { width: 1rem; height: 1rem; }
+    .toast {
+      position: relative;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      overflow: hidden;
+      border-radius: calc(var(--radius) - 2px);
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      padding: 1.5rem 2rem 1.5rem 1.5rem;
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      transition: all 0.2s;
+    }
+    .toast-destructive {
+      border-color: hsl(var(--destructive));
+      background: hsl(var(--destructive));
+      color: hsl(var(--destructive-foreground));
+    }
+    .toast-warning { border-color: #eab308; background: #fefce8; color: #713f12; }
+    .dark .toast-warning { background: #713f12; color: #fefce8; }
+    .toast-title { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+    .toast-desc { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.25rem; opacity: 0.9; }
+    .toast-close {
+      position: absolute;
+      right: 0.5rem;
+      top: 0.5rem;
+      border: 0;
+      border-radius: calc(var(--radius) - 2px);
+      background: transparent;
+      padding: 0.25rem;
+      color: hsl(var(--foreground) / 0.5);
+      opacity: 0;
+      transition: opacity 0.15s, color 0.15s;
+    }
+    .toast:hover .toast-close, .toast:focus-within .toast-close { opacity: 1; }
+    .toast-close svg { width: 1rem; height: 1rem; }
+    .toast-destructive .toast-close { color: hsl(var(--destructive-foreground) / 0.75); }
+    .toast-destructive .toast-close:hover { color: hsl(var(--destructive-foreground)); }
+    .toast-warning .toast-close { color: currentColor; }
+
+    /* ---------- Empty state ---------- */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      text-align: center;
+      border: 2px dashed hsl(var(--border));
+      border-radius: 0.75rem;
+      background: hsl(var(--muted) / 0.05);
+    }
+    .empty-icon {
+      padding: 1rem;
+      border-radius: 9999px;
+      background: hsl(var(--primary) / 0.05);
+      margin-bottom: 1rem;
+    }
+    .empty-icon svg { width: 3rem; height: 3rem; color: hsl(var(--primary) / 0.4); }
+    .empty-title { margin: 0; font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.025em; }
+    .empty-desc { margin: 0.5rem auto 1.5rem; max-width: 20rem; font-size: 0.875rem; line-height: 1.25rem; color: hsl(var(--muted-foreground)); }
+
+    /* ---------- Config field card ---------- */
+    .config-card {
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border) / 0.5);
+      background: hsl(var(--card) / 0.3);
+      color: hsl(var(--foreground));
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: all 0.3s;
+      padding: 1rem;
+    }
+    @media (min-width: 768px) {
+      .config-card { padding: 1.5rem; }
+    }
+    .config-card:hover { border-color: hsl(var(--primary) / 0.2); background: hsl(var(--card) / 0.5); }
+    .config-inner { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; }
+    .config-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+    .config-label-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .config-label { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; letter-spacing: -0.025em; color: hsl(var(--foreground) / 0.9); }
+    .config-key { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1rem; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .config-desc { margin: 0; font-size: 0.75rem; line-height: 1rem; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .config-card:hover .config-desc { white-space: normal; overflow: visible; }
+    .config-gate-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; font-size: 11px; line-height: 1rem; color: hsl(var(--muted-foreground)); }
+    .config-gate-hint button {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: var(--font-mono);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 2px;
+      color: inherit;
+    }
+    .config-gate-hint button:hover { color: hsl(var(--foreground)); text-decoration-color: currentColor; }
+    .config-controls { display: flex; align-items: center; gap: 1rem; min-width: 300px; justify-content: flex-end; }
+    .config-actions { display: flex; gap: 0.25rem; align-items: center; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: calc(var(--radius) - 2px);
+      border: 0;
+      background: transparent;
+      color: hsl(var(--foreground));
+    }
+    .icon-btn svg { width: 0.875rem; height: 0.875rem; }
+    .icon-btn.danger-ghost:hover { background: hsl(var(--destructive) / 0.1); color: hsl(var(--destructive)); }
+    .reset-link {
+      height: 2rem;
+      border: 0;
+      background: transparent;
+      padding: 0 0.75rem;
+      font-size: 10px;
+      font-weight: 700;
+      color: hsl(var(--muted-foreground));
+      border-radius: calc(var(--radius) - 2px);
+    }
+    .reset-link:hover { color: hsl(var(--primary)); }
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: 9999px;
+      border: 1px dashed hsl(var(--border));
+      padding: 0.125rem 0.625rem;
+      font-size: 10px;
+      line-height: 1;
+      color: hsl(var(--muted-foreground));
+      background: transparent;
+    }
+    .gate-badge svg { width: 0.75rem; height: 0.75rem; }
+    .gate-badge .mono { color: inherit; }
+    .gate-badge:hover { color: hsl(var(--foreground)); }
+    .is-disabled .config-label { opacity: 1; }
+
+    /* ---------- App shell sample ---------- */
+    .app-shell {
+      display: flex;
+      height: 640px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border) / 0.5);
+      background: hsl(var(--background));
+    }
+    .app-sidebar {
+      width: 16rem;
+      flex-shrink: 0;
+      background: hsl(var(--card));
+      border-right: 1px solid hsl(var(--border));
+      display: flex;
+      flex-direction: column;
+    }
+    .app-brand {
+      height: 4rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .app-brand h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(to right, hsl(var(--primary)), #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+    .app-nav { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.5rem;
+      width: 100%;
+      height: 2.5rem;
+      padding: 0 1rem;
+      border: 0;
+      border-radius: calc(var(--radius) - 2px);
+      background: transparent;
+      color: hsl(var(--foreground));
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .nav-btn .nav-icon { width: 1rem; height: 1rem; margin-right: 0.75rem; color: hsl(var(--muted-foreground)); flex-shrink: 0; }
+    .nav-btn:hover { background: hsl(var(--accent) / 0.5); color: hsl(var(--accent-foreground)); }
+    .nav-btn.active { background: hsl(var(--primary) / 0.1); color: hsl(var(--primary)); font-weight: 600; }
+    .nav-btn.active .nav-icon { color: hsl(var(--primary)); }
+    .nav-btn.active:hover { background: hsl(var(--primary) / 0.2); color: hsl(var(--accent-foreground)); }
+    .app-sidebar-footer {
+      width: 100%;
+      flex-shrink: 0;
+      padding: 1rem;
+      border-top: 1px solid hsl(var(--border));
+      background: hsl(var(--card) / 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .user-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding: 0 0.5rem; }
+    .avatar {
+      width: 2.25rem;
+      height: 2.25rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      background: hsl(var(--primary) / 0.1);
+      border: 1px solid hsl(var(--primary) / 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: hsl(var(--primary));
+    }
+    .user-name { margin: 0; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .user-email { margin: 0; font-size: 11px; line-height: 1rem; color: hsl(var(--muted-foreground)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .app-header {
+      height: 4rem;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid hsl(var(--border));
+      background: hsl(var(--card) / 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .app-header-left, .app-header-right { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+    .page-crumb { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: hsl(var(--muted-foreground)); white-space: nowrap; }
+    .version-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: calc(var(--radius) - 4px);
+      background: hsl(var(--muted));
+      color: hsl(var(--muted-foreground));
+      border: 1px solid hsl(var(--border) / 0.5);
+      white-space: nowrap;
+    }
+    .hdr-divider { width: 1px; height: 2rem; background: hsl(var(--border)); margin: 0 0.25rem; }
+    .status-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; display: inline-block; }
+    .status-dot.success { background: hsl(var(--success)); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .status-dot.primary { background: hsl(var(--primary)); }
+    .hdr-status { font-size: 0.75rem; line-height: 1rem; font-weight: 500; color: hsl(var(--muted-foreground)); white-space: nowrap; }
+    .app-content { flex: 1; overflow: auto; padding: 1.5rem; }
+    .round-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 9999px;
+      border: 0;
+      background: transparent;
+      color: hsl(var(--foreground));
+    }
+    .round-toggle:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+    .round-toggle svg { width: 1.2rem; height: 1.2rem; }
+    .mini-page-title { margin: 0; font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; letter-spacing: -0.025em; }
+    .mini-page-sub { margin: 0.5rem 0 0; color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.5rem; }
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+
+    /* ---------- Palette / typography / spacing / radii ---------- */
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .swatch {
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border) / 0.5);
+      background: hsl(var(--card) / 0.5);
+    }
+    .swatch-chip { height: 56px; border-bottom: 1px solid hsl(var(--border) / 0.5); display: flex; align-items: flex-end; padding: 8px; }
+    .swatch-body { padding: 8px 10px; }
+    .swatch-name { font-family: var(--font-mono); font-size: 11px; line-height: 1.2; font-weight: 600; }
+    .swatch-val { font-family: var(--font-mono); font-size: 10px; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+    .table-scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid hsl(var(--border) / 0.5); }
+    .token-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 11px; line-height: 1.5; }
+    .token-table th { text-align: left; padding: 8px 10px; font-weight: 600; color: hsl(var(--muted-foreground)); border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--muted) / 0.3); white-space: nowrap; }
+    .token-table td { padding: 7px 10px; border-bottom: 1px solid hsl(var(--border) / 0.5); white-space: nowrap; }
+    .token-table tbody tr:last-child td { border-bottom: 0; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; border: 1px solid hsl(var(--border) / 0.5); }
+    .type-list { border: 1px solid hsl(var(--border) / 0.5); border-radius: var(--radius); overflow: hidden; background: hsl(var(--card) / 0.4); }
+    .type-row { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 16px; border-bottom: 1px solid hsl(var(--border) / 0.5); align-items: baseline; }
+    .type-row:last-child { border-bottom: 0; }
+    .type-meta { font-family: var(--font-mono); font-size: 10px; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+    .type-meta strong { display: block; color: hsl(var(--foreground)); font-family: var(--font-sans); font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+    .type-page { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; letter-spacing: -0.025em; }
+    .type-auth { font-size: 2.25rem; line-height: 2.5rem; font-weight: 900; letter-spacing: -0.05em; }
+    .type-section { font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; letter-spacing: -0.025em; }
+    .type-card { font-size: 1.5rem; line-height: 1; font-weight: 600; letter-spacing: -0.025em; }
+    .type-body { font-size: 1rem; line-height: 1.5rem; }
+    .type-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .type-kicker { font-size: 0.625rem; line-height: 1; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+    .type-mono-key { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1rem; color: hsl(var(--muted-foreground)); }
+    .type-mono-input { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.25rem; }
+    .space-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; }
+    .space-row { display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 11px; color: hsl(var(--muted-foreground)); }
+    .space-label { width: 68px; flex-shrink: 0; color: hsl(var(--foreground)); }
+    .space-bar { height: 12px; border-radius: 2px; background: hsl(var(--primary) / 0.6); flex-shrink: 0; }
+    .radius-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .radius-tile {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      border: 1px solid hsl(var(--border));
+      background: hsl(var(--card) / 0.6);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.4;
+      color: hsl(var(--muted-foreground));
+    }
+    .elev-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border) / 0.5);
+      background: hsl(var(--background));
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .stage-blob {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 9999px;
+      background: hsl(var(--primary) / 0.1);
+      filter: blur(80px);
+      top: -90px;
+      left: -60px;
+      pointer-events: none;
+    }
+    .stage-blob.two { background: #6366f1; opacity: 0.1; left: auto; right: -80px; top: auto; bottom: -120px; filter: blur(90px); }
+    .elev-card {
+      position: relative;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border) / 0.5);
+      background: hsl(var(--card) / 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+    .elev-card:hover { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+    .elev-card.strong {
+      background: hsl(var(--card) / 0.6);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      box-shadow: 0 32px 64px -16px rgb(0 0 0 / 0.2);
+    }
+    .dark .elev-card.strong { box-shadow: 0 32px 64px -16px rgb(0 0 0 / 0.8); }
+    .elev-card.plain { backdrop-filter: none; -webkit-backdrop-filter: none; background: hsl(var(--card)); border-color: hsl(var(--border)); }
+    .elev-card h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+    .elev-card p { margin: 0; font-size: 12px; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+    .gradient-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 18px; }
+    .grad-tile {
+      border: 1px solid hsl(var(--border) / 0.5);
+      border-radius: var(--radius);
+      background: hsl(var(--card) / 0.4);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .auth-icon {
+      width: 5rem;
+      height: 5rem;
+      border-radius: 2rem;
+      background: linear-gradient(to bottom right, hsl(var(--primary)), #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 25px 50px -12px hsl(var(--primary) / 0.3);
+    }
+    .auth-icon svg { width: 2.5rem; height: 2.5rem; }
+    .grad-bar { height: 0.375rem; width: 100%; border-radius: 9999px; background: linear-gradient(to right, hsl(var(--primary)), #6366f1, transparent); }
+    .status-bar { height: 2px; width: 100%; border-radius: 9999px; background: linear-gradient(to right, #10b981, #14b8a6); }
+    .status-bar.sync { background: linear-gradient(to right, #3b82f6, #6366f1); }
+    .status-bar.error { background: linear-gradient(to right, #ef4444, #f43f5e); }
+    .connector-mini {
+      border-radius: var(--radius);
+      border: 1px solid hsl(var(--border) / 0.5);
+      background: hsl(var(--card) / 0.4);
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: all 0.3s;
+    }
+    .connector-mini:hover { border-color: hsl(var(--border)); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .connector-mini .card-header { padding-bottom: 0.75rem; }
+    .connector-mini .card-content { padding-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .connector-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    .connector-id { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .connector-icon { padding: 0.625rem; border-radius: 0.75rem; background: hsl(160 84% 39% / 0.1); color: #10b981; flex-shrink: 0; }
+    .connector-icon svg { width: 1.25rem; height: 1.25rem; }
+    .connector-name { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .stat-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; text-align: center; }
+    .stat-tile { padding: 0.5rem; border-radius: calc(var(--radius) - 4px); background: hsl(var(--muted) / 0.3); }
+    .stat-value { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+    .stat-value.lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 700; }
+    .stat-label { font-size: 10px; line-height: 1; text-transform: uppercase; letter-spacing: 0.025em; color: hsl(var(--muted-foreground)); margin-top: 3px; }
+    .split-actions { display: flex; gap: 0.5rem; padding-top: 0.25rem; }
+    .split-btn { display: flex; flex: 1; }
+    .split-btn .btn:first-child { flex: 1; border-radius: calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px); }
+    .split-btn .btn:last-child { border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0; border-left: 1px solid hsl(var(--primary-foreground) / 0.2); padding: 0 0.5rem; }
+    .spinner { width: 1rem; height: 1rem; border-radius: 9999px; border: 2px solid currentColor; border-top-color: transparent; display: inline-block; animation: spin 1s linear infinite; }
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .config-inner { flex-direction: column; align-items: stretch; }
+      .config-controls { min-width: 0; justify-content: space-between; }
+      .type-row { grid-template-columns: 1fr; gap: 6px; }
+      .app-sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="spec-top">
+  <div class="spec-top-inner">
+    <div>
+      <div class="spec-eyebrow">FluidRAG Admin UI · Deep Slate &amp; Electric Indigo · snapshot ef38a687 · 2026-12-25</div>
+      <h1 class="spec-title">FluidRAG Admin UI Design System Specimen</h1>
+      <p class="spec-sub">Legacy incumbent theme rendered with the actual HSL tokens, Tailwind-equivalent CSS, and default system font stacks. The switch toggles <code>.dark</code> on <code>&lt;html&gt;</code>.</p>
+    </div>
+    <button id="themeToggle" class="btn btn-outline btn-sm" type="button" aria-pressed="true" aria-label="Toggle light and dark mode">
+      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg id="iconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span id="themeLabel">Dark mode</span>
+    </button>
+  </div>
+</header>
+
+<main class="spec-main">
+
+  <!-- ================= COLORS ================= -->
+  <section id="palette">
+    <div class="sec-head">
+      <h2 class="sec-title">Colors</h2>
+      <span class="sec-kicker">src/style.css · :root and .dark · 25 semantic tokens per mode</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="anno-block" style="margin-top:0;">
+        <strong>Light :root</strong> — pure white canvas (0 0% 100%), near-black foreground (240 10% 4%), electric indigo primary (250 95% 65%).
+      </div>
+      <div class="anno-block" style="margin-top:0;">
+        <strong>Dark .dark</strong> — deep slate canvas (240 10% 4%), near-white foreground (0 0% 98%), lighter indigo primary (250 95% 70%).
+      </div>
+    </div>
+
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--background));"></div><div class="swatch-body"><div class="swatch-name">--background</div><div class="swatch-val">light 0 0% 100% (#fff)<br>dark 240 10% 4% (≈#09090b)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--foreground));"></div><div class="swatch-body"><div class="swatch-name">--foreground</div><div class="swatch-val">light 240 10% 4% (≈#09090b)<br>dark 0 0% 98% (≈#fafafa)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--card));"></div><div class="swatch-body"><div class="swatch-name">--card</div><div class="swatch-val">light 0 0% 100% (#fff)<br>dark 240 10% 6% (≈#0e0e11)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--primary));"></div><div class="swatch-body"><div class="swatch-name">--primary</div><div class="swatch-val">light 250 95% 65% (≈#6d51fb)<br>dark 250 95% 70% (≈#826afb)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--secondary));"></div><div class="swatch-body"><div class="swatch-name">--secondary</div><div class="swatch-val">light 240 5% 96% (≈#f4f4f5)<br>dark 240 4% 15% (≈#252528)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--muted));"></div><div class="swatch-body"><div class="swatch-name">--muted</div><div class="swatch-val">light 240 5% 96% (≈#f4f4f5)<br>dark 240 4% 15% (≈#252528)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--muted-foreground));"></div><div class="swatch-body"><div class="swatch-name">--muted-foreground</div><div class="swatch-val">light 240 4% 46% (≈#71717a)<br>dark 240 5% 65% (≈#a1a1aa)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--accent));"></div><div class="swatch-body"><div class="swatch-name">--accent</div><div class="swatch-val">equals --primary<br>light 250 95% 65% · dark 250 95% 70%</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--destructive));"></div><div class="swatch-body"><div class="swatch-name">--destructive</div><div class="swatch-val">light 0 84% 60% (≈#ef4343)<br>dark 0 62% 50% (≈#cf3030)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--success));"></div><div class="swatch-body"><div class="swatch-name">--success</div><div class="swatch-val">light 142 71% 45% (≈#21c45d)<br>dark 142 70% 50% (≈#26d968)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--warning));"></div><div class="swatch-body"><div class="swatch-name">--warning</div><div class="swatch-val">light 38 92% 50% (≈#f59f0a)<br>dark 38 92% 55% (≈#f6a823)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--info));"></div><div class="swatch-body"><div class="swatch-name">--info</div><div class="swatch-val">light 199 89% 48% (≈#0da2e7)<br>dark 199 89% 55% (≈#26b2f2)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:hsl(var(--border));"></div><div class="swatch-body"><div class="swatch-name">--border / --input</div><div class="swatch-val">light 240 6% 90% (≈#e4e4e7)<br>dark 240 4% 20% (≈#313135)</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#818cf8;"></div><div class="swatch-body"><div class="swatch-name">indigo-400 (gradient)</div><div class="swatch-val">#818cf8 · sidebar wordmark stop<br>indigo-500 #6366f1 · indigo-600 #4f46e5</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#eab308;"></div><div class="swatch-body"><div class="swatch-name">yellow-500 (badge warning)</div><div class="swatch-val">#eab308 · hardcoded, not --warning<br>toast warning: yellow-50 / yellow-900</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:linear-gradient(90deg,#10b981,#14b8a6,#3b82f6,#a855f7,#f59e0b,#ef4444);"></div><div class="swatch-body"><div class="swatch-name">hardcoded status hues</div><div class="swatch-val">emerald · teal · blue · purple<br>amber · red · rose</div></div></div>
+    </div>
+
+    <div class="table-scroll" style="margin-top:18px;">
+      <table class="token-table">
+        <thead>
+          <tr><th>Variable</th><th>Light HSL</th><th>Light ≈ hex</th><th>Dark HSL</th><th>Dark ≈ hex</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>--background</td><td>0 0% 100%</td><td>#ffffff</td><td>240 10% 4%</td><td>#09090b</td></tr>
+          <tr><td>--foreground</td><td>240 10% 4%</td><td>#09090b</td><td>0 0% 98%</td><td>#fafafa</td></tr>
+          <tr><td>--card</td><td>0 0% 100%</td><td>#ffffff</td><td>240 10% 6%</td><td>#0e0e11</td></tr>
+          <tr><td>--card-foreground</td><td>240 10% 4%</td><td>#09090b</td><td>0 0% 98%</td><td>#fafafa</td></tr>
+          <tr><td>--popover</td><td>0 0% 100%</td><td>#ffffff</td><td>240 10% 6%</td><td>#0e0e11</td></tr>
+          <tr><td>--popover-foreground</td><td>240 10% 4%</td><td>#09090b</td><td>0 0% 98%</td><td>#fafafa</td></tr>
+          <tr><td>--primary</td><td>250 95% 65%</td><td>#6d51fb</td><td>250 95% 70%</td><td>#826afb</td></tr>
+          <tr><td>--primary-foreground</td><td>0 0% 100%</td><td>#ffffff</td><td>240 10% 4%</td><td>#09090b</td></tr>
+          <tr><td>--secondary</td><td>240 5% 96%</td><td>#f4f4f5</td><td>240 4% 15%</td><td>#252528</td></tr>
+          <tr><td>--secondary-foreground</td><td>240 10% 4%</td><td>#09090b</td><td>0 0% 98%</td><td>#fafafa</td></tr>
+          <tr><td>--muted</td><td>240 5% 96%</td><td>#f4f4f5</td><td>240 4% 15%</td><td>#252528</td></tr>
+          <tr><td>--muted-foreground</td><td>240 4% 46%</td><td>#71717a</td><td>240 5% 65%</td><td>#a1a1aa</td></tr>
+          <tr><td>--accent</td><td>250 95% 65%</td><td>#6d51fb</td><td>250 95% 70%</td><td>#826afb</td></tr>
+          <tr><td>--accent-foreground</td><td>0 0% 100%</td><td>#ffffff</td><td>240 10% 4%</td><td>#09090b</td></tr>
+          <tr><td>--destructive</td><td>0 84% 60%</td><td>#ef4343</td><td>0 62% 50%</td><td>#cf3030</td></tr>
+          <tr><td>--destructive-foreground</td><td>0 0% 100%</td><td>#ffffff</td><td>0 0% 98%</td><td>#fafafa</td></tr>
+          <tr><td>--success</td><td>142 71% 45%</td><td>#21c45d</td><td>142 70% 50%</td><td>#26d968</td></tr>
+          <tr><td>--success-foreground</td><td>0 0% 100%</td><td>#ffffff</td><td>240 10% 4%</td><td>#09090b</td></tr>
+          <tr><td>--warning</td><td>38 92% 50%</td><td>#f59f0a</td><td>38 92% 55%</td><td>#f6a823</td></tr>
+          <tr><td>--warning-foreground</td><td>0 0% 100%</td><td>#ffffff</td><td>240 10% 4%</td><td>#09090b</td></tr>
+          <tr><td>--info</td><td>199 89% 48%</td><td>#0da2e7</td><td>199 89% 55%</td><td>#26b2f2</td></tr>
+          <tr><td>--info-foreground</td><td>0 0% 100%</td><td>#ffffff</td><td>240 10% 4%</td><td>#09090b</td></tr>
+          <tr><td>--border</td><td>240 6% 90%</td><td>#e4e4e7</td><td>240 4% 20%</td><td>#313135</td></tr>
+          <tr><td>--input</td><td>240 6% 90%</td><td>#e4e4e7</td><td>240 4% 20%</td><td>#313135</td></tr>
+          <tr><td>--ring</td><td>250 95% 65%</td><td>#6d51fb</td><td>250 95% 70%</td><td>#826afb</td></tr>
+          <tr><td>--radius</td><td colspan="4">0.75rem (12px) in :root; inherited unchanged in .dark</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="anno-block">
+      <strong>Comment drift:</strong> src/style.css comments label light --primary as <code>#6366f1</code> (actual hsl(250 95% 65%) ≈ #6d51fb) and dark --background as <code>#020617</code> (actual hsl(240 10% 4%) ≈ #09090b). Hex values above are derived from HSL, not from comments. Opacity usage: <code>hsl(var(--primary) / 0.1)</code> in plain CSS, matching Tailwind <code>bg-primary/10</code>.
+    </div>
+  </section>
+
+  <!-- ================= TYPOGRAPHY ================= -->
+  <section id="typography">
+    <div class="sec-head">
+      <h2 class="sec-title">Typography</h2>
+      <span class="sec-kicker">Tailwind default system stacks · no custom font imports</span>
+    </div>
+    <div class="anno-block" style="margin-top:0;margin-bottom:16px;">
+      <strong>Sans:</strong> ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"<br>
+      <strong>Mono:</strong> ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace<br>
+      Verified: no font &lt;link&gt; in index.html, no @font-face/@import in src, no font package in package.json. No Audiowide, IBM Plex, or NodeKAT wordmark in this app.
+    </div>
+    <div class="type-list">
+      <div class="type-row">
+        <div class="type-meta"><strong>Page Title</strong>text-3xl font-bold tracking-tight<br>1.875rem / 700 / 2.25rem<br>-0.025em</div>
+        <div class="type-page">System Overview</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Auth Display</strong>text-4xl font-black tracking-tighter<br>2.25rem / 900 / 2.5rem<br>-0.05em</div>
+        <div class="type-auth">Admin Dashboard</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Section Title</strong>text-xl font-bold tracking-tight<br>1.25rem / 700 / 1.75rem<br>-0.025em</div>
+        <div class="type-section">Version Library</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Card Title default</strong>CardTitle: text-2xl font-semibold<br>leading-none tracking-tight<br>1.5rem / 600 / 1 / -0.025em</div>
+        <div class="type-card">Quick Actions</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Body</strong>text-base<br>1rem / 400 / 1.5rem</div>
+        <div class="type-body">Manage feature flags, search parameters, system limits, and secrets.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Small / Description</strong>text-sm text-muted-foreground<br>0.875rem / 400 / 1.25rem</div>
+        <div class="type-sm muted">Real LLM token consumption per request, rolled up by user and API key (UTC periods).</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Kicker / Micro Label</strong>text-[10px] font-black uppercase tracking-widest<br>0.625rem / 900 / ~0.1em</div>
+        <div class="type-kicker">Security Control Center · Validating Session</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Label</strong>text-sm font-medium leading-none<br>0.875rem / 500 / 1</div>
+        <div class="type-sm" style="font-weight:500;line-height:1;">Allow Live Query</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Mono Key</strong>text-xs font-mono<br>0.75rem / 400 / 1rem</div>
+        <div class="type-mono-key">llm.decision_model · features.enable_label_resolution_gate · chunking.chunk_size</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><strong>Mono Input / Data</strong>text-sm font-mono<br>0.875rem / 400 / 1.25rem</div>
+        <div class="type-mono-input">0 */4 * * * &nbsp; · &nbsp; sha256 9f2c4b7e1a0d3c58… &nbsp; · &nbsp; http://connector-jira:9000</div>
+      </div>
+    </div>
+    <div class="anno-block"><strong>Mono usage:</strong> config keys, secret names, API keys, cron expressions, job/session IDs, hashes, audit keys, tool names, base URLs, raw error strings, ontology change identities. Page title exceptions: Pipeline uses <code>text-2xl</code> (1.5rem); Login uses <code>text-4xl font-black tracking-tighter</code>. Arbitrary micro sizes observed: 110× <code>text-[10px]</code>, 42× <code>text-[9px]</code>, 39× <code>text-[11px]</code>, 1× <code>text-[8px]</code>.</div>
+  </section>
+
+  <!-- ================= SPACING & RADII ================= -->
+  <section id="spacing">
+    <div class="sec-head">
+      <h2 class="sec-title">Spacing &amp; Radii</h2>
+      <span class="sec-kicker">Tailwind default spacing (base 0.25rem) · --radius 0.75rem</span>
+    </div>
+    <div class="space-list" style="margin-bottom:24px;">
+      <div class="space-row"><span class="space-label">1 · 4px</span><span class="space-bar" style="width:4px;"></span><span>0.25rem</span></div>
+      <div class="space-row"><span class="space-label">2 · 8px</span><span class="space-bar" style="width:8px;"></span><span>0.5rem</span></div>
+      <div class="space-row"><span class="space-label">3 · 12px</span><span class="space-bar" style="width:12px;"></span><span>0.75rem</span></div>
+      <div class="space-row"><span class="space-label">4 · 16px</span><span class="space-bar" style="width:16px;"></span><span>1rem</span></div>
+      <div class="space-row"><span class="space-label">6 · 24px</span><span class="space-bar" style="width:24px;"></span><span>1.5rem</span></div>
+      <div class="space-row"><span class="space-label">8 · 32px</span><span class="space-bar" style="width:32px;"></span><span>2rem</span></div>
+      <div class="space-row"><span class="space-label">12 · 48px</span><span class="space-bar" style="width:48px;"></span><span>3rem</span></div>
+      <div class="space-row"><span class="space-label">16 · 64px</span><span class="space-bar" style="width:64px;"></span><span>4rem</span></div>
+    </div>
+    <div class="radius-grid">
+      <div class="radius-tile" style="border-radius:0.25rem;">rounded<br>0.25rem / 4px</div>
+      <div class="radius-tile" style="border-radius:calc(var(--radius) - 4px);">rounded-sm<br>calc(--radius - 4px) = 0.5rem</div>
+      <div class="radius-tile" style="border-radius:calc(var(--radius) - 2px);">rounded-md<br>calc(--radius - 2px) = 0.625rem</div>
+      <div class="radius-tile" style="border-radius:var(--radius);">rounded-lg / xl<br>var(--radius) = 0.75rem</div>
+      <div class="radius-tile" style="border-radius:1rem;">rounded-2xl<br>1rem / 16px</div>
+      <div class="radius-tile" style="border-radius:1.5rem;">rounded-3xl<br>1.5rem / 24px</div>
+      <div class="radius-tile" style="border-radius:2rem;">rounded-[2rem]<br>2rem / 32px</div>
+      <div class="radius-tile" style="border-radius:9999px;">rounded-full<br>9999px</div>
+    </div>
+    <div class="anno-block"><strong>Layout constants:</strong> sidebar <code>w-64</code> = 16rem (256px); header and brand row <code>h-16</code> = 4rem (64px); main padding <code>p-6</code> = 1.5rem (24px); card padding <code>p-6</code>; compact config card <code>p-4</code>. Because sm/md/lg are overridden by calc() while Tailwind's xl stays 0.75rem, <code>rounded-lg</code> and <code>rounded-xl</code> resolve identically. Breakpoints: sm 640, md 768, lg 1024, xl 1280, 2xl 1536 (container adds a 1400px 2xl override, unused by pages).</div>
+  </section>
+
+  <!-- ================= ELEVATION & GLASS ================= -->
+  <section id="elevation">
+    <div class="sec-head">
+      <h2 class="sec-title">Elevation &amp; Glass</h2>
+      <span class="sec-kicker">Hairline borders + translucent card surfaces + blur</span>
+    </div>
+    <div class="elev-stage">
+      <div class="stage-blob"></div>
+      <div class="stage-blob two"></div>
+      <div class="elev-card plain">
+        <h4>Default shadcn Card</h4>
+        <p>Opaque bg-card, border-border, shadow-sm. Base primitive; domain cards usually override it.</p>
+        <div class="anno" style="margin-top:10px;">rounded-lg border bg-card shadow-sm</div>
+      </div>
+      <div class="elev-card">
+        <h4>Glass content card</h4>
+        <p>border-border/50 · bg-card/50 · backdrop-blur-sm · shadow-sm, hover shadow-md.</p>
+        <div class="anno" style="margin-top:10px;">bg-card/50 backdrop-blur-sm</div>
+      </div>
+      <div class="elev-card strong">
+        <h4>Auth card glass</h4>
+        <p>bg-card/60 · backdrop-blur-2xl · arbitrary shadow 0 32px 64px -16px rgba(0,0,0,.2) light / .8 dark.</p>
+        <div class="anno" style="margin-top:10px;">backdrop-blur-2xl shadow-[0_32px_64px_-16px_...]</div>
+      </div>
+    </div>
+    <div class="gradient-demo">
+      <div class="grad-tile">
+        <div class="auth-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+        </div>
+        <div class="anno">Login/auth icon tile: w-20 h-20 rounded-[2rem] bg-gradient-to-br from-primary to-indigo-600 shadow-2xl shadow-primary/30</div>
+      </div>
+      <div class="grad-tile">
+        <div class="grad-bar"></div>
+        <div class="anno">Login card top rule: h-1.5 bg-gradient-to-r from-primary via-indigo-500 to-transparent. Login card also has two blurred blobs: bg-primary/10 and bg-indigo-500/10, blur-[120px].</div>
+      </div>
+      <div class="grad-tile">
+        <div class="status-bar"></div>
+        <div class="status-bar sync"></div>
+        <div class="status-bar error"></div>
+        <div class="anno">ConnectorCard top bar (h-0.5): healthy from-emerald-500 to-teal-500 · syncing from-blue-500 to-indigo-500 · error from-red-500 to-rose-500</div>
+      </div>
+    </div>
+    <div class="anno-block"><strong>Blur scale used:</strong> backdrop-blur-sm 4px (cards, sidebar footer, dialog overlay), backdrop-blur 8px (source table sticky header), backdrop-blur-md 12px (sticky header), backdrop-blur-2xl 40px (login card). Z-index: header z-40, sidebar/dialog/select/dropdown/tooltip z-50, toast viewport z-[100].</div>
+  </section>
+
+  <!-- ================= APP SHELL ================= -->
+  <section id="shell">
+    <div class="sec-head">
+      <h2 class="sec-title">Sidebar / Header Shell</h2>
+      <span class="sec-kicker">AdminLayout.vue · w-64 sidebar · h-16 sticky blurred header · p-6 main</span>
+    </div>
+    <div class="app-shell">
+      <aside class="app-sidebar" aria-label="Sample sidebar">
+        <div class="app-brand">
+          <h3>Admin Dashboard</h3>
+        </div>
+        <nav class="app-nav">
+          <button type="button" class="nav-btn active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8Z"/></svg>Connectors</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Pipeline</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Ontology</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>Canonicalization</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>Ingestion</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5 18 10"/></svg>API Keys</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></svg>Usage</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>Prompts</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36Z"/></svg>Intents</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg>Config</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Health</button>
+          <button type="button" class="nav-btn"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>Audit Log</button>
+        </nav>
+        <div class="app-sidebar-footer">
+          <div class="user-row">
+            <div class="avatar">A</div>
+            <div style="flex:1;min-width:0;">
+              <p class="user-name">Admin User</p>
+              <p class="user-email">admin@example.com</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline" style="width:100%;justify-content:flex-start;color:hsl(var(--destructive));border-color:hsl(var(--destructive) / 0.2);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            Logout
+          </button>
+        </div>
+      </aside>
+      <div class="app-main">
+        <header class="app-header">
+          <div class="app-header-left">
+            <span class="page-crumb">Dashboard</span>
+            <span class="version-pill">v0.7.1</span>
+          </div>
+          <div class="app-header-right">
+            <button type="button" class="round-toggle" aria-label="Toggle theme in sample">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+            <div class="hdr-divider"></div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="hdr-status">System Active</span>
+              <span class="status-dot success"></span>
+            </div>
+            <div class="hdr-divider"></div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+              <span class="hdr-status">Session Active</span>
+              <span class="status-dot primary"></span>
+            </div>
+          </div>
+        </header>
+        <main class="app-content">
+          <h1 class="mini-page-title">System Overview</h1>
+          <p class="mini-page-sub">Welcome to the Admin Dashboard.</p>
+          <div class="mini-grid">
+            <div class="metric-card">
+              <div class="metric-head">
+                <span class="metric-title">System Status</span>
+                <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-value">healthy</div>
+                <div class="metric-meta"><span class="trend trend-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>Online</span><span class="anno">Current health status</span></div>
+              </div>
+              <div class="metric-reveal"></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-head">
+                <span class="metric-title">Extraction</span>
+                <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-value">4/4</div>
+                <div class="metric-meta"><span class="anno">Healthy sources</span></div>
+              </div>
+              <div class="metric-reveal"></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="anno-block"><strong>AdminLayout.vue:</strong> root <code>h-screen bg-background flex overflow-hidden</code>. Sidebar <code>fixed inset-y-0 left-0 z-50 w-64 bg-card border-r transition-all duration-300 ease-in-out</code>; closed state <code>-translate-x-full</code> only applies below <code>lg</code> because of <code>lg:relative lg:translate-x-0</code>; the toggle button is <code>lg:hidden</code> (desktop sidebar never collapses). Header <code>h-16 border-b bg-card/50 backdrop-blur-md sticky top-0 z-40 px-6</code>. Brand <code>text-xl font-bold bg-gradient-to-r from-primary to-indigo-400 bg-clip-text text-transparent</code>. Main <code>flex-1 p-6 overflow-auto animate-fade-in</code>. Version pill sample value is illustrative; version is loaded at runtime by useAppVersion.</div>
+  </section>
+
+  <!-- ================= BUTTONS ================= -->
+  <section id="buttons">
+    <div class="sec-head">
+      <h2 class="sec-title">Button</h2>
+      <span class="sec-kicker">ui/button/index.ts · cva variants and sizes</span>
+    </div>
+    <div class="stack">
+      <div>
+        <div class="anno" style="margin-bottom:8px;">Variants (default size h-10 px-4 py-2, rounded-md = 0.625rem, text-sm font-medium)</div>
+        <div class="row">
+          <button type="button" class="btn btn-default">Default</button>
+          <button type="button" class="btn btn-destructive">Destructive</button>
+          <button type="button" class="btn btn-outline">Outline</button>
+          <button type="button" class="btn btn-secondary">Secondary</button>
+          <button type="button" class="btn btn-ghost">Ghost</button>
+          <button type="button" class="btn btn-link">Link</button>
+        </div>
+      </div>
+      <div>
+        <div class="anno" style="margin-bottom:8px;">Sizes (default, sm h-9, lg h-11, icon 40px, icon-sm 36px, icon-lg 44px)</div>
+        <div class="row">
+          <button type="button" class="btn btn-default">Default (h-10)</button>
+          <button type="button" class="btn btn-default btn-sm">Small (h-9)</button>
+          <button type="button" class="btn btn-default btn-lg">Large (h-11)</button>
+          <button type="button" class="btn btn-outline btn-icon" aria-label="Icon button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="btn btn-outline btn-icon-sm" aria-label="Icon small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></button>
+          <button type="button" class="btn btn-outline btn-icon-lg" aria-label="Icon large"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div>
+        <div class="anno" style="margin-bottom:8px;">States: disabled opacity-50; with leading icon (gap-2, svg size-4); compact card action h-8 px-3; active nav override</div>
+        <div class="row">
+          <button type="button" class="btn btn-default" disabled>Disabled</button>
+          <button type="button" class="btn btn-default"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button>
+          <button type="button" class="btn btn-default btn-sm btn-compact">Save (h-8 override)</button>
+          <button type="button" class="btn btn-ghost" style="background:hsl(var(--primary) / 0.1);color:hsl(var(--primary));font-weight:600;justify-content:flex-start;width:210px;">Active nav item</button>
+          <button type="button" class="btn btn-outline" style="color:hsl(var(--destructive) / 0.85);border-color:hsl(var(--destructive) / 0.25);">Logout</button>
+        </div>
+      </div>
+    </div>
+    <div class="anno-block"><strong>Button cva base:</strong> <code>inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0</code>. Outline and ghost hover use <code>hover:bg-accent hover:text-accent-foreground</code>; because <code>--accent</code> equals <code>--primary</code>, hover fills solid indigo. Sizes: default h-10 px-4 py-2 · sm h-9 px-3 · lg h-11 px-8 · icon h-10 w-10 · icon-sm size-9 · icon-lg size-11.</div>
+  </section>
+
+  <!-- ================= BADGES ================= -->
+  <section id="badges">
+    <div class="sec-head">
+      <h2 class="sec-title">Badge</h2>
+      <span class="sec-kicker">ui/badge/index.ts · rounded-full pills · text-xs font-semibold</span>
+    </div>
+    <div class="stack">
+      <div class="row">
+        <span class="badge badge-default">Default</span>
+        <span class="badge badge-secondary">Secondary</span>
+        <span class="badge badge-destructive">Destructive</span>
+        <span class="badge badge-outline">Outline</span>
+        <span class="badge badge-warning">Warning</span>
+        <span class="badge badge-outline badge-10" style="border-style:dashed;color:hsl(var(--muted-foreground));">Default (dashed 10px)</span>
+      </div>
+      <div class="row">
+        <span class="badge badge-remote badge-blue">Remote v0.7.1</span>
+        <span class="badge badge-remote badge-muted">Local</span>
+        <span class="badge badge-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Live Search</span>
+        <span class="badge badge-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></svg>Extraction</span>
+        <span class="badge badge-emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>Configured</span>
+        <span class="badge badge-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>Unconfigured</span>
+      </div>
+    </div>
+    <div class="anno-block"><strong>Badge base:</strong> <code>inline-flex gap-1 items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold</code>. Variants: default bg-primary · secondary bg-secondary · destructive bg-destructive · outline text-foreground (transparent) · warning <code>bg-yellow-500 text-white hover:bg-yellow-600</code> (hardcoded yellow, not --warning). No <code>success</code> or <code>info</code> variant exists. ConnectorCard remote/local/capability badges add their own blue/purple/emerald/amber utility classes.</div>
+  </section>
+
+  <!-- ================= CARDS & METRIC ================= -->
+  <section id="cards">
+    <div class="sec-head">
+      <h2 class="sec-title">Card &amp; Metric Card</h2>
+      <span class="sec-kicker">ui/card/* · MetricCard.vue · ConnectorCard.vue</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title card-title-lg">Default Card</h3>
+          <p class="card-desc">rounded-lg border bg-card text-card-foreground shadow-sm</p>
+        </div>
+        <div class="card-content">
+          <p class="type-sm muted" style="margin:0;">CardHeader p-6 gap-y-1.5 · CardContent p-6 pt-0 · CardFooter p-6 pt-0. Domain cards override to glass.</p>
+        </div>
+      </div>
+      <div class="card glass">
+        <div class="card-header">
+          <h3 class="card-title card-title-lg">Glass Card</h3>
+          <p class="card-desc">border-border/50 bg-card/50 backdrop-blur-sm</p>
+        </div>
+        <div class="card-content">
+          <p class="type-sm muted" style="margin:0;">Most dashboard, health, canonicalization, and prompts cards use this override. ConfigFieldCard starts at bg-card/30; ConnectorCard at bg-card/40; Login at bg-card/60 backdrop-blur-2xl.</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:20px;">
+      <div class="metric-card">
+        <div class="metric-head">
+          <span class="metric-title">Active Jobs</span>
+          <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        </div>
+        <div class="metric-body">
+          <div class="metric-value">3</div>
+          <div class="metric-meta">
+            <span class="trend trend-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>Running</span>
+            <span class="anno">Across all queues</span>
+          </div>
+        </div>
+        <div class="metric-reveal"></div>
+      </div>
+      <div class="connector-mini">
+        <div class="status-bar"></div>
+        <div class="card-header">
+          <div class="connector-head">
+            <div class="connector-id">
+              <div class="connector-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+              <div>
+                <h4 class="connector-name">GitHub <span class="badge badge-remote badge-blue">Remote v0.7.1</span></h4>
+                <p class="card-desc card-desc-xs">Fetch issues, pull requests, and repository documents.</p>
+              </div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Enable connector"><span class="switch-thumb"></span></button>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="row" style="gap:8px;">
+            <span class="badge badge-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></svg>Extraction</span>
+            <span class="badge badge-emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>Configured</span>
+          </div>
+          <div class="stat-tiles">
+            <div class="stat-tile"><div class="stat-value lg">1,284</div><div class="stat-label">Items</div></div>
+            <div class="stat-tile"><div class="stat-value">12m ago</div><div class="stat-label">Last Sync</div></div>
+            <div class="stat-tile"><div class="stat-value">Healthy</div><div class="stat-label">Status</div></div>
+          </div>
+          <div class="split-actions">
+            <div class="split-btn">
+              <button type="button" class="btn btn-default btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>Sync Now</button>
+              <button type="button" class="btn btn-default btn-sm" aria-label="Sync options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm btn-compact">Configure</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anno-block"><strong>MetricCard:</strong> glass card bg-card/50 backdrop-blur-sm hover:shadow-md; title text-sm font-medium text-muted-foreground; icon well p-2 rounded-lg bg-primary/5 text-primary; value text-2xl font-bold tracking-tight; trend up text-success / down text-destructive / neutral muted; bottom reveal h-1 bg-gradient-to-r from-primary/40 via-primary/10 to-transparent scale-x-0 group-hover:scale-x-100 duration-500. <strong>ConnectorCard:</strong> bg-card/40 backdrop-blur-sm, top h-0.5 status gradient, disabled cards opacity-70, split Sync Now + dropdown, 3-column stat tiles bg-muted/30.</div>
+  </section>
+
+  <!-- ================= INPUT / SELECT ================= -->
+  <section id="inputs">
+    <div class="sec-head">
+      <h2 class="sec-title">Input, Select, Switch &amp; Checkbox</h2>
+      <span class="sec-kicker">ui/input · ui/select · ui/switch · ui/checkbox</span>
+    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <div class="field">
+          <label class="field-label" for="spec-search">Search configuration keys</label>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="spec-search" class="input input-search" placeholder="Search configuration keys..." />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="spec-key">Default Input (h-10, rounded-md)</label>
+          <input id="spec-key" class="input" value="llm.decision_model" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="spec-compact">Compact config Input (h-8, bg-background/50, mono)</label>
+          <input id="spec-compact" class="input input-compact" value="gpt-4o-mini" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="spec-secret">Secret Input (masked, mono, h-8)</label>
+          <input id="spec-secret" class="input input-compact" type="password" value="secret-value-123" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="spec-disabled">Disabled / gated Input (opacity-40)</label>
+          <input id="spec-disabled" class="input input-compact" value="512" disabled />
+        </div>
+      </div>
+      <div class="stack">
+        <div class="field">
+          <label class="field-label" id="cycle-label">Cycle</label>
+          <button type="button" class="select-trigger" aria-labelledby="cycle-label">
+            <span>Every 4 hours</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="select-content" role="listbox" aria-label="Cycle options">
+            <div class="select-item" role="option" aria-selected="false">Every hour</div>
+            <div class="select-item selected" role="option" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Every 4 hours
+            </div>
+            <div class="select-item" role="option" aria-selected="false">Daily at midnight</div>
+            <div class="select-item" role="option" aria-selected="false">Custom cron</div>
+          </div>
+        </div>
+        <div class="row" style="gap:24px;align-items:flex-start;">
+          <div class="field">
+            <span class="field-label">Switch</span>
+            <div class="row" style="gap:12px;">
+              <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Enabled switch"><span class="switch-thumb"></span></button>
+              <span class="type-sm muted">Enabled</span>
+              <button type="button" class="switch" role="switch" aria-checked="false" aria-label="Disabled switch"><span class="switch-thumb"></span></button>
+              <span class="type-sm muted">Disabled</span>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Checkbox</span>
+            <label class="checkbox"><span class="checkbox-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="type-sm">Checked</span></label>
+            <label class="checkbox"><span class="checkbox-box unchecked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="type-sm muted">Unchecked</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anno-block"><strong>Input:</strong> flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm; placeholder muted; focus-visible ring 2 ring-ring offset 2; disabled opacity-50. Compound config override: h-8 bg-background/50 font-mono disabled:opacity-40. <strong>SelectTrigger:</strong> h-10 px-3 py-2 rounded-md border-input bg-background, ChevronDown 16px opacity-50. <strong>SelectContent:</strong> rounded-md border bg-popover p-1 shadow-md; items py-1.5 pl-8 pr-2 rounded-sm, focus/selected bg-accent (indigo). <strong>Switch:</strong> h-6 w-11 rounded-full, checked bg-primary / unchecked bg-input, thumb h-5 w-5 bg-background shadow-lg translate-x-5. <strong>Checkbox:</strong> custom 16px rounded-sm border-primary box with no fill; check SVG in text-primary.</div>
+  </section>
+
+  <!-- ================= TABLE & TABS ================= -->
+  <section id="table-tabs">
+    <div class="sec-head">
+      <h2 class="sec-title">Table &amp; Tabs</h2>
+      <span class="sec-kicker">ui/table/* · ui/tabs/* · ConnectorConfigModal custom tab strip</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="anno" style="margin-bottom:8px;">Table (shadcn-vue): th h-12 px-4 font-medium muted, row hover bg-muted/50</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Queue</th><th>Queued</th><th>Running</th><th>Failed</th><th>Workers</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono" style="font-size:12px;">extraction</td><td>2</td><td>1</td><td>0</td><td>2</td></tr>
+              <tr><td class="mono" style="font-size:12px;">ingestion</td><td>0</td><td>3</td><td>1</td><td>4</td></tr>
+              <tr><td class="mono" style="font-size:12px;">canonicalization</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="stack">
+        <div>
+          <div class="anno" style="margin-bottom:8px;">Tabs (default): h-10 rounded-md bg-muted p-1, active bg-background shadow-sm</div>
+          <div class="tabs-list" role="tablist" aria-label="Configuration tabs">
+            <button type="button" class="tabs-trigger" role="tab" aria-selected="true">Configuration</button>
+            <button type="button" class="tabs-trigger" role="tab" aria-selected="false">Secrets</button>
+          </div>
+        </div>
+        <div>
+          <div class="anno" style="margin-bottom:8px;">Page override: bg-muted/20, icon + label</div>
+          <div class="tabs-list tabs-override" role="tablist" aria-label="Pipeline tabs">
+            <button type="button" class="tabs-trigger" role="tab" aria-selected="true">Overview</button>
+            <button type="button" class="tabs-trigger" role="tab" aria-selected="false">Extraction</button>
+          </div>
+          <div class="tabs-list tabs-override tabs-grid" role="tablist" aria-label="Pipeline grid tabs" style="margin-top:10px;">
+            <button type="button" class="tabs-trigger" role="tab" aria-selected="true">Overview</button>
+            <button type="button" class="tabs-trigger" role="tab" aria-selected="false">Extraction</button>
+          </div>
+        </div>
+        <div>
+          <div class="anno" style="margin-bottom:8px;">ConnectorConfigModal custom tab strip: border-b-2 active border-primary text-primary</div>
+          <div class="modal-tabs" role="tablist" aria-label="Connector config tabs">
+            <button type="button" class="modal-tab active" role="tab" aria-selected="true">Overview</button>
+            <button type="button" class="modal-tab" role="tab" aria-selected="false">Credentials</button>
+            <button type="button" class="modal-tab" role="tab" aria-selected="false">Source Config</button>
+            <button type="button" class="modal-tab" role="tab" aria-selected="false">Uploads</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anno-block"><strong>Table classes:</strong> wrapper <code>relative w-full overflow-auto</code>; <code>table.w-full.caption-bottom.text-sm</code>; head cell <code>h-12 px-4 text-left align-middle font-medium text-muted-foreground</code>; row <code>border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted</code>; cell <code>p-4 align-middle</code>. <strong>Tabs:</strong> list <code>inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground</code>; trigger <code>rounded-sm px-3 py-1.5 text-sm font-medium</code>, active <code>bg-background text-foreground shadow-sm</code>. ConfigPage uses a nested category Tabs inside its filter card with <code>bg-muted/20</code>.</div>
+  </section>
+
+  <!-- ================= DIALOG / CONFIRM ================= -->
+  <section id="dialog">
+    <div class="sec-head">
+      <h2 class="sec-title">Dialog &amp; Confirm</h2>
+      <span class="sec-kicker">ui/dialog/* · ConfirmDialog.vue · sm:max-w-[425px]</span>
+    </div>
+    <div class="dialog-stage">
+      <div class="dialog-backdrop"></div>
+      <div class="dialog-content" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <button type="button" class="dialog-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div>
+          <h3 class="dialog-title" id="confirm-title">Unregister connector</h3>
+          <p class="dialog-desc">Remove the remote registration for 'github'? The local plugin (if any) re-appears.</p>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn btn-ghost">Cancel</button>
+          <button type="button" class="btn btn-destructive">Unregister</button>
+        </div>
+      </div>
+    </div>
+    <div class="anno-block"><strong>Dialog:</strong> overlay <code>fixed inset-0 z-50 bg-black/80 backdrop-blur-sm</code>; content centered via translate 50%, <code>w-full max-w-lg gap-4 border bg-background p-6 shadow-lg sm:rounded-lg</code>; title <code>text-lg font-semibold leading-none tracking-tight</code>; description <code>text-sm text-muted-foreground</code>; footer <code>flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2</code>. <strong>ConfirmDialog:</strong> <code>sm:max-w-[425px]</code>, Cancel is ghost, confirm uses <code>variant</code> default or destructive; loading shows inline spinner <code>h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent</code>. <strong>AgentConfigDrawer</strong> reuses DialogContent as a right sheet: <code>sm:max-w-[480px] h-[100dvh] sm:rounded-l-2xl sm:rounded-r-none</code> with slide-in-from-right. <strong>ConnectorConfigModal:</strong> <code>sm:max-w-[550px] max-h-[85vh]</code>.</div>
+  </section>
+
+  <!-- ================= STATUS BADGES ================= -->
+  <section id="status">
+    <div class="sec-head">
+      <h2 class="sec-title">Status Badge</h2>
+      <span class="sec-kicker">StatusBadge.vue · domain status mapping</span>
+    </div>
+    <div class="stack">
+      <div class="row">
+        <span class="badge badge-sm badge-outline" style="gap:0.375rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <span style="text-transform:capitalize;">Healthy</span>
+        </span>
+        <span class="badge badge-sm badge-destructive" style="gap:0.375rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+          <span style="text-transform:capitalize;">Unhealthy</span>
+        </span>
+        <span class="badge badge-sm badge-destructive" style="gap:0.375rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+          <span style="text-transform:capitalize;">Error</span>
+        </span>
+        <span class="badge badge-sm badge-warning" style="gap:0.375rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span style="text-transform:capitalize;">Warning</span>
+        </span>
+        <span class="badge badge-sm badge-secondary" style="gap:0.375rem;">
+          <svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span style="text-transform:capitalize;">Pending</span>
+        </span>
+      </div>
+      <div class="row">
+        <span class="badge badge-sm badge-outline" style="gap:0.375rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span style="text-transform:capitalize;">Info</span>
+        </span>
+        <span class="badge badge-sm badge-outline" style="gap:0.375rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span style="text-transform:capitalize;">Custom status</span>
+        </span>
+      </div>
+    </div>
+    <div class="anno-block"><strong>As implemented:</strong> mapping is healthy→CheckCircle + variant "success"; unhealthy/error→XCircle + "destructive"; warning→AlertCircle + "warning"; pending→Clock + "secondary" (icon animate-spin); info→Info + "info"; default→Info + "outline". Label defaults to raw status with CSS capitalize. Because <code>badgeVariants</code> defines only default/secondary/destructive/outline/warning, <strong>healthy and info fall through with base badge classes only</strong> (no fill), as shown above. That is why the healthy/info examples look like dashed-less outline pills. Tests assert warning has <code>bg-yellow-500</code>, destructive has <code>bg-destructive</code>, pending has <code>bg-secondary</code>.</div>
+  </section>
+
+  <!-- ================= CONFIG FIELD ================= -->
+  <section id="config-field">
+    <div class="sec-head">
+      <h2 class="sec-title">Config Field Card</h2>
+      <span class="sec-kicker">ConfigFieldCard.vue · ConfigFieldLabel.vue · ConfigGateBadge.vue</span>
+    </div>
+    <div class="stack">
+      <div class="config-card">
+        <div class="config-inner">
+          <div class="config-left">
+            <div class="config-label-row">
+              <span class="config-label">Chunk Size</span>
+              <span class="config-key">chunking.chunk_size</span>
+              <span class="badge badge-outline badge-10 badge-dashed" style="color:hsl(var(--muted-foreground));">Default</span>
+              <button type="button" style="border:0;background:transparent;padding:0;color:hsl(var(--muted-foreground) / 0.6);" aria-label="More info: Chunk Size">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              </button>
+            </div>
+            <p class="config-desc">Maximum characters per indexed chunk before overlap is applied.</p>
+          </div>
+          <div class="config-controls">
+            <input class="input input-compact" style="width:6rem;text-align:right;" value="512" aria-label="Chunk size" />
+            <div class="config-actions">
+              <button type="button" class="btn btn-ghost btn-icon danger-ghost" aria-label="Reset draft">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+              <button type="button" class="btn btn-default btn-sm btn-compact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <div class="config-inner">
+          <div class="config-left">
+            <div class="config-label-row">
+              <span class="config-label">Decision Model</span>
+              <span class="config-key">llm.decision_model</span>
+              <button type="button" class="gate-badge" aria-label="Disabled by features.enable_decision_layer. Go to the setting that controls it.">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Disabled by <span class="mono">features.enable_decision_layer</span>
+              </button>
+              <span class="badge badge-sm badge-warning badge-10" style="gap:0.375rem;">Restart Required</span>
+            </div>
+            <p class="config-desc">Model used for typed claim-judge decisions when the decision layer is enabled.</p>
+            <p class="config-gate-hint">
+              <span>Ignored while off:</span>
+              <button type="button">features.enable_decision_layer</button>
+            </p>
+          </div>
+          <div class="config-controls">
+            <input class="input input-compact" value="gpt-4o-mini" disabled aria-label="Decision model" aria-describedby="spec-gate-note" />
+            <div class="config-actions">
+              <button type="button" class="reset-link">Reset</button>
+              <button type="button" class="btn btn-default btn-sm btn-compact" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anno-block" id="spec-gate-note"><strong>ConfigFieldCard:</strong> border-border/50 bg-card/30 backdrop-blur-sm hover:border-primary/20 hover:bg-card/50 p-4 md:p-6. Label row: text-sm font-semibold label + text-xs mono key + dashed Default badge (when not overridden) + gate badge + warning Restart Required badge. Description is <code>line-clamp-1 group-hover:line-clamp-none</code>. Gated controls set disabled + opacity-40 and point aria-describedby at the ConfigGateBadge button. Save button is size sm with h-8 override and disabled unless changed and not saving/gated. Highlighted target adds <code>ring-2 ring-primary ring-offset-2 ring-offset-background</code>.</div>
+  </section>
+
+  <!-- ================= EMPTY STATE ================= -->
+  <section id="empty">
+    <div class="sec-head">
+      <h2 class="sec-title">Empty State</h2>
+      <span class="sec-kicker">EmptyState.vue · border-2 dashed · p-12</span>
+    </div>
+    <div class="empty-state">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>
+      </div>
+      <h3 class="empty-title">No audit entries found</h3>
+      <p class="empty-desc">No changes have been recorded matching your current filter criteria.</p>
+      <button type="button" class="btn btn-outline" style="box-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);">Clear filters</button>
+    </div>
+    <div class="anno-block"><strong>Wrapper:</strong> <code>flex flex-col items-center justify-center p-12 text-center border-2 border-dashed rounded-xl bg-muted/5</code>. Icon well <code>p-4 rounded-full bg-primary/5 mb-4</code>; icon <code>w-12 h-12 text-primary/40</code>. Title <code>text-lg font-semibold tracking-tight</code>; description <code>text-sm text-muted-foreground max-w-xs mx-auto mt-2 mb-6</code>; optional outline Button <code>shadow-sm</code>.</div>
+  </section>
+
+  <!-- ================= TOAST ================= -->
+  <section id="toast">
+    <div class="sec-head">
+      <h2 class="sec-title">Toast</h2>
+      <span class="sec-kicker">ui/toast/index.ts · Toaster mounted in AdminLayout · TOAST_LIMIT 1</span>
+    </div>
+    <div class="grid-2">
+      <div class="toast">
+        <div>
+          <div class="toast-title">Success</div>
+          <div class="toast-desc">Configuration updated successfully.</div>
+        </div>
+        <button type="button" class="toast-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="toast toast-destructive">
+        <div>
+          <div class="toast-title">Update Failed</div>
+          <div class="toast-desc">Validation error from admin API detail.</div>
+        </div>
+        <button type="button" class="toast-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="toast toast-warning">
+        <div>
+          <div class="toast-title">Restart Required</div>
+          <div class="toast-desc">Change saved. Please restart to apply.</div>
+        </div>
+        <button type="button" class="toast-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="anno-block"><strong>Toast variants:</strong> base <code>rounded-md border p-6 pr-8 shadow-lg transition-all</code>; default <code>border bg-background text-foreground</code>; destructive <code>border-destructive bg-destructive text-destructive-foreground</code>; warning <code>border-yellow-500 bg-yellow-50 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-50</code>. Title <code>text-sm font-semibold</code>; description <code>text-sm opacity-90</code>; close X sits <code>right-2 top-2</code> at <code>opacity-0</code> until hover/focus. Viewport: <code>fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]</code>. <code>TOAST_LIMIT = 1</code>; <code>TOAST_REMOVE_DELAY = 1000000</code> ms. Toaster is only in AdminLayout, so login/auth pages rely on inline errors.</div>
+  </section>
+
+</main>
+
+<footer class="spec-footer">
+  FluidRAG Admin UI specimen · snapshot FluidRAG@ef38a687 · generated 2026-12-25 · tokens: FluidRAG/services/admin-ui/src/style.css · tailwind: FluidRAG/services/admin-ui/tailwind.config.js · components: FluidRAG/services/admin-ui/src/components/ui/* and src/components/*.vue · legacy indigo/gradient/glass theme documented as-is, no redesign.
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+    var sun = document.getElementById('iconSun');
+    var moon = document.getElementById('iconMoon');
+
+    function sync() {
+      var isDark = root.classList.contains('dark');
+      label.textContent = isDark ? 'Dark mode' : 'Light mode';
+      btn.setAttribute('aria-pressed', String(isDark));
+      sun.classList.toggle('hidden', !isDark);
+      moon.classList.toggle('hidden', isDark);
+    }
+
+    btn.addEventListener('click', function () {
+      root.classList.toggle('dark');
+      sync();
+    });
+
+    sync();
+  })();
+</script>
+</body>
+</html>
